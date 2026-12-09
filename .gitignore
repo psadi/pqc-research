@@ -5,5 +5,6 @@ dist/
 !.desloppify/config.json
 .content-index.json
 .firecrawl/
+/opencode.json
 
 __pycache__/

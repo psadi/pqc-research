@@ -91,8 +91,9 @@ regenerates the PDF, and opens a **review pull request** (never pushes to
    chat/PRs, or store it as a plain variable (variables are visible).
 2. Optional: set an Actions **variable** `OPENCODE_MODEL`
    (default `opencode-go/muse-ember-1.1-free`), and optionally a secret
-   `FIRECRAWL_API_KEY` so the agent can use the Firecrawl skill/CLI for deep
-   web research (without it, built-in web tools are used).
+   `FIRECRAWL_API_KEY` so CI can configure the hosted Firecrawl MCP server
+   (Bearer header, CI-only generated config) for targeted scrapes within a
+   strict credit budget - built-in web tools remain the default.
 
 **Running it:**
 

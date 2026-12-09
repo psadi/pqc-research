@@ -20,7 +20,7 @@ on:
       brief:
         description: "Research brief for the agent (topic, sources, what to update)"
         required: false
-        default: "Research the latest post-quantum cryptography developments since the last update: NIST standards and deprecation timelines, NSA/CISA deadlines, IETF protocol work (TLS/IPsec/SSH), browser/cloud/vendor PQC rollouts, and any notable attacks or claims. Update the guide and evidence analysis only where a primary or credible source supports a change, with new references linked and numbered."
+        default: "Using Firecrawl only when needed (credit budget: at most 8 calls this run), look up the latest PQC news, feeds, articles and PDFs from major cybersecurity organizations - NIST, CISA, NSA, IETF and peer standards bodies. Orchestrate the update yourself: read .content-index.json and the knowledge graph first, update existing sections, sources and graph nodes in place, avoid duplicate content, and keep the knowledge base current. Do basic web research with built-in tools first; spend Firecrawl credits only on targeted scrapes built-ins cannot handle."
       model:
         description: "OpenCode model (provider/model). Defaults to the OPENCODE_MODEL variable or opencode-go/muse-ember-1.1-free."
         required: false
@@ -66,7 +66,7 @@ jobs:
           if [ -n "$BRIEF_INPUT" ]; then
             printf '%s' "$BRIEF_INPUT" > brief.txt
           else
-            printf '%s' 'Research the latest post-quantum cryptography developments since the last update: NIST standards and deprecation timelines, NSA/CISA deadlines, IETF protocol work (TLS/IPsec/SSH), browser/cloud/vendor PQC rollouts, and any notable attacks or claims. Update the guide and evidence analysis only where a primary or credible source supports a change, with new references linked and numbered.' > brief.txt
+            printf '%s' 'Using Firecrawl only when needed (credit budget: at most 8 calls this run), look up the latest PQC news, feeds, articles and PDFs from major cybersecurity organizations - NIST, CISA, NSA, IETF and peer standards bodies. Orchestrate the update yourself: read .content-index.json and the knowledge graph first, update existing sections, sources and graph nodes in place, avoid duplicate content, and keep the knowledge base current. Do basic web research with built-in tools first; spend Firecrawl credits only on targeted scrapes built-ins cannot handle.' > brief.txt
           fi
           echo "Brief resolved ($(wc -c < brief.txt) bytes)."
 
@@ -85,17 +85,31 @@ jobs:
           node --version
           opencode --version
 
-      - name: Install Firecrawl skill + CLI (optional research tooling)
-        continue-on-error: true
+      # CI-only Firecrawl MCP config (generated in the runner, never committed,
+      # never used locally). Non-OAuth endpoint + Bearer header from the
+      # FIRECRAWL_API_KEY secret; without a key the hosted endpoint runs
+      # keyless (search/scrape/parse only, rate-limited).
+      - name: Configure Firecrawl MCP (CI only, generated)
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
-          npx -y skills add firecrawl/skills --skill firecrawl --agent opencode -y --copy
-          if [ -d .agents/skills/firecrawl ]; then
-            mkdir -p .opencode/skills
-            cp -r .agents/skills/firecrawl .opencode/skills/firecrawl
-          fi
-          npm install -g firecrawl-cli@latest
-          firecrawl --status || echo "firecrawl CLI present but unauthenticated - agent will fall back to built-in web tools"
-          ls .opencode/skills/firecrawl/SKILL.md .agents/skills/firecrawl/SKILL.md 2>/dev/null || true
+          python3 - <<'PY'
+          import json, os, pathlib
+          server = {
+              "type": "remote",
+              "url": "https://mcp.firecrawl.dev/v2/mcp",
+              "oauth": False,
+          }
+          if os.environ.get("FIRECRAWL_API_KEY"):
+              server["headers"] = {"Authorization": "Bearer {env:FIRECRAWL_API_KEY}"}
+              mode = "api-key header from secret"
+          else:
+              mode = "keyless (rate-limited search/scrape/parse only)"
+          cfg = {"$schema": "https://opencode.ai/config.json", "mcp": {"servers": {"firecrawl": server}}}
+          pathlib.Path("opencode.json").write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+          print(f"firecrawl MCP configured: {server['url']} mode={mode}")
+          PY
+          opencode mcp list 2>&1 | head -n 20 || true
 
       - name: Index existing content (agent map - reuse before creating)
         run: |
@@ -103,6 +117,7 @@ jobs:
           echo "Existing content indexed: headings, [S#] sources with URLs, graph nodes/edges, PDF editions."
 
       - name: Run OpenCode agent (research + edit)
+        continue-on-error: true
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
@@ -124,7 +139,7 @@ jobs:
             echo "6. Write AGENT_SUMMARY.md at the repo root: sources consulted (with links), changes per file, deliberate non-changes and why, and anything needing human judgement. Do not commit secrets or scratch files."
             echo "7. CONTENT REUSE: read .content-index.json before writing (existing headings, [S#] sources with URLs, graph nodes/edges, PDFs). If the topic already has a section, source, or graph node, update that entry in place. Add a new heading, [S#] source, or graph node only for genuinely new material - never duplicate an existing heading title, source URL, or node."
             echo "8. Run python3 scripts/content-index.py and python3 scripts/check-dedupe.py. Fix every dedupe failure before finishing."
-            echo "9. WEB RESEARCH TOOLING: a firecrawl skill may be installed (.opencode/skills/firecrawl or .agents/skills/firecrawl) with the firecrawl CLI on PATH. Run 'firecrawl --status' first. If authenticated (or keyless tier works), use the firecrawl skill for search/scrape/map of sources and save raw outputs under .firecrawl/ (scratch, never committed). Auth or credit errors are terminal for firecrawl: stop, fall back to built-in websearch/webfetch tools, and note it in AGENT_SUMMARY.md. Never print API keys."
+            echo "9. WEB RESEARCH (credit-frugal, CI only): built-in websearch/webfetch are the DEFAULT for basic research - prefer direct webfetch of known primary-source URLs (NIST, CISA, IETF) and use websearch sparingly. A Firecrawl MCP server (opencode.json, generated in CI) may be available as tools.firecrawl.* - use it ONLY when needed: JS-heavy pages, bulk scrape of known primary URLs, site-map discovery, or when built-in fetch fails. Budget: at most 8 Firecrawl calls per run (the monthly pool is only 1025 credits), check .firecrawl/ cache before re-fetching, never crawl whole sites, never scrape the same URL twice in one run, and make every call earn an update or a verified non-change in AGENT_SUMMARY.md. Auth or credit errors are terminal for Firecrawl: stop, fall back to built-ins, note it in the summary. Orchestrate the whole update yourself: content index first, dedupe check last, knowledge graph updated with any new concept/source/verdict. Never print API keys."
           } > .agentic-prompt.txt
           set +e
           opencode run --standalone --auto --model "$MODEL" --title "Agentic PQC content update" --file brief.txt "$(cat .agentic-prompt.txt)"
@@ -135,6 +150,20 @@ jobs:
             code=$?
           fi
           exit $code
+
+      # The free model can exit 1 after finishing (observed: a cancelled
+      # web-search input request at the very end). Treat a written
+      # AGENT_SUMMARY.md as completion evidence; the build + dedupe gates
+      # below are the real quality gates. No summary means no success.
+      - name: Verify agent produced its summary
+        if: always()
+        run: |
+          if [ ! -f AGENT_SUMMARY.md ]; then
+            echo "::error::Agent produced no AGENT_SUMMARY.md - treating the run as failed."
+            exit 1
+          fi
+          echo "Agent summary present ($(wc -c < AGENT_SUMMARY.md) bytes). Continuing to validation gates."
+          git status --short | head -n 30
 
       - name: Validate site build
         run: |
