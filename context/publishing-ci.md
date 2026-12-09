@@ -27,7 +27,8 @@ workflow text, a second place to keep in sync with local practice.
 
 **Id:** 6ca5ba02-6ff2-43bb-b5cd-aed78c926868
 **Type:** decision
-**Status:** active
+**Status:** superseded
+**Superseded by:** 577a8a00-0913-4e08-a64f-71b74bf74b4f
 **Evidence:** confirmed
 **Source:** maintainer direction, Dec 2026 (self-improving KB requirement)
 **Revisit when:** the agent earns merge rights through a track record of
@@ -55,3 +56,33 @@ and unacceptable for a site whose whole value is sourced claims.
 direct CLI gives control over timeouts, credential lifetime, branch
 naming, and the build/PDF gates without trusting another action with the
 repo token.
+
+## Agentic workflow pushes directly to main (docs collation, no MR)
+
+**Id:** 577a8a00-0913-4e08-a64f-71b74bf74b4f
+**Type:** decision
+**Status:** active
+**Evidence:** confirmed
+**Source:** maintainer direction, Dec 2026
+**See:** publishing-ci.md#the-agentic-workflow-opens-a-pr-and-never-pushes-to-main - 6ca5ba02-6ff2-43bb-b5cd-aed78c926868 - as of 2026-12-10
+
+**Decision:** the agentic workflow commits validated content updates
+directly to `main` in the same run, with no pull request gate. The gates
+before that push are unchanged: content index consulted first, dedupe
+check, site build, PDF regeneration, allow-listed paths only, agent runs
+without persisted credentials, token attached only for the push.
+
+**Reason:** this repository is public documentation collation. Agents
+gather, deduplicate, and link already-published sources. There is no
+product code to protect, and a review queue on every weekly cycle costs
+more than the rare correction it would catch - the machine gates catch
+mechanical errors, and git history makes any bad push revertible in one
+commit. Observed in a live test run: the free-model agent completed a
+corrections-only pass with no edits, then exited 1 on a cancelled
+web-search input request, so the workflow now treats a written
+AGENT_SUMMARY.md plus passing gates as completion evidence.
+
+**Rejected alternative:** the PR gate from the superseded entry above.
+Right instinct for code, wrong ceremony for docs collation. Revisit if
+the repo grows executable product code, or if an agent error reaches the
+live site and a human gate would plausibly have caught it.
