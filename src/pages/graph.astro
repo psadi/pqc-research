@@ -45,14 +45,14 @@ for e in g["edges"]:
   <h2>For AI agents: how to use this graph</h2>
   <p>
     This page is the human view. The same data at <a href={`${base}/graph.json`}><code>/graph.json</code></a> is the agent view:
-    stable node ids, typed nodes, and edges labelled with the <em>why</em> (breaks, replaces, standardised by, assessed, mitigated by).
+    stable node ids, typed nodes plus edges labelled with the <em>why</em> (breaks, replaces, standardised by, assessed, mitigated by).
     Every node links to the guide section or primary source that substantiates it.
   </p>
   <pre class="agent-code"><code>{agentSnippet}</code></pre>
   <ul>
     <li><strong>Start from a node id</strong> (for example <code>mlkem</code>, <code>dec2026</code>, <code>verdict</code>), then walk labelled edges instead of scraping prose.</li>
     <li><strong>Follow <code>node.url</code></strong> for the cited section text. Preserve qualifiers in edge labels (for example “targets (impractical)” is not “breaks”).</li>
-    <li><strong>Use <a href={`${base}/search-index.json`}><code>/search-index.json</code></a> plus <a href={`${base}/llms.txt`}><code>/llms.txt</code></a></strong> to jump straight to headings, sources, and raw Markdown instead of crawling HTML.</li>
+    <li><strong>Use <a href={`${base}/search-index.json`}><code>/search-index.json</code></a> plus <a href={`${base}/llms.txt`}><code>/llms.txt</code></a></strong> to jump straight to headings plus sources plus raw Markdown instead of crawling HTML.</li>
   </ul>
 
   <div class="graph-controls">
@@ -95,8 +95,8 @@ for e in g["edges"]:
   </div>
 
   <p class="meta">
-    How to read it: solid lines are relationships, labels say why (for example “Shor — breaks (on a CRQC) → RSA”,
-    “ML-KEM — replaces → ECC”, “CIRG — assessed impractical → Anthropic lattice papers”).
+    How to read it: solid lines are relationships, labels say why (for example “Shor - breaks (on a CRQC) → RSA”,
+    “ML-KEM - replaces → ECC”, “CIRG - assessed impractical → Anthropic lattice papers”).
     Every node links to the guide section or primary source that substantiates it.
   </p>
 

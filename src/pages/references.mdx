@@ -1,6 +1,6 @@
 ---
 layout: ../layouts/BaseLayout.astro
-title: "References - Post-Quantum Cryptography bibliography [S1]-[S31] plus [A1]-[A51]"
+title: "References - Post-Quantum Cryptography bibliography [S1]-[S36] plus [A1]-[A51]"
 description: "Full bibliography for the PQC industry guide: NIST, NSA/CISA, IETF, company statements, vendor engineering sources, books and videos, with [S#] numbering matching in-text citations."
 ---
 
@@ -34,6 +34,7 @@ Direction first, details below. Numbers in brackets are the bibliography keys fo
   <div class="tl-item"><span class="tl-date">3 Dec 2026</span><div><strong>NIST holds confidence, promises tighter timeline</strong><p>Standards stand. A more aggressive deprecation timeline is announced as forthcoming. [S11]</p></div></div>
   <div class="tl-item"><span class="tl-date">5 Dec 2026</span><div><strong>Undisclosed weaknesses reported</strong><p>Anthropic plus OpenAI confirm separate findings in some current cryptography. Methods withheld. [S12]</p></div></div>
   <div class="tl-item"><span class="tl-date">8 Dec 2026</span><div><strong>Anthropic bars cryptanalysis assistance</strong><p>Usage policy plus safeguards block new ways to break widely used cryptography, for all customers. [S13]</p></div></div>
+  <div class="tl-item"><span class="tl-date">19 Dec 2026</span><div><strong>FAR Council proposed-rule target</strong><p>Frontier Signal standards tracker lists 19 Dec 2026 as the target date for a proposed FAR rule on PQC-capable covered contractors, derived from EO 14412. [A16]</p></div></div>
 </div>
 
 ## Bibliography
@@ -129,15 +130,69 @@ Sources that belong only to the [Evidence Analysis](/pqc-research/analysis/) pag
 
 ## Further reading collated from sister projects
 
-Discovery provenance: these primary papers plus notes were collated from sister projects that curate the same space. Summaries below are our own one-line gap notes. Originals remain their authors' work - follow each link for the authoritative text.
+Discovery provenance: these primary papers plus notes were collated from sister projects that curate the same space (Awesome PQC paper list, Paper Signal daily hardware archive, Antelope research notes, Frontier Signal evidence trackers, plus the Chhetri et al. survey). Summaries below are our own one-line gap notes. Originals remain their authors' work - follow each link for the authoritative text. arXiv entries are preprints unless a journal or conference venue is named. Entries were deduped against the numbered bibliography above: anything already covered under an [S#] or [A#] key is cited there instead of being listed twice here. Sister-project items that failed verification, duplicated an existing entry, or sat outside PQC scope (QKD-only networking, FHE-only systems, generic AI frameworks) were left out deliberately.
 
-- **[A Survey of Post-Quantum Cryptography Support in Cryptographic Libraries](https://arxiv.org/abs/2508.16078)** (arXiv:2508.16078). Library adoption survey behind the Layer 5 library guidance. Via [Awesome PQC](https://github.com/AI-in-Transportation-Lab/awesome-pqc).
-- **[Ciphertext Malleability in Lattice-Based KEMs as a Countermeasure to Side Channel Analysis](https://arxiv.org/abs/2409.16107)** (arXiv:2409.16107). Implementation-security depth for ML-KEM deployments. Via Awesome PQC.
-- **[A Comparative Performance Evaluation of Kyber, sntrup761, and FrodoKEM](https://arxiv.org/abs/2508.10023)** (arXiv:2508.10023). Benchmark comparison data for KEM selection. Via Awesome PQC.
+### Migration, inventory plus governance
+
+- **[Are Enterprises Ready for Quantum-Safe Cybersecurity?](https://arxiv.org/abs/2509.01731)** (arXiv:2509.01731). Enterprise readiness assessment. Via [Awesome PQC](https://github.com/AI-in-Transportation-Lab/awesome-pqc).
+- **[Future-Proofing Cloud Security Against Quantum Attacks: Risk, Transition plus Mitigation Strategies](https://arxiv.org/abs/2509.15653)** (arXiv:2509.15653). Cloud migration risk framing. Via Awesome PQC.
+- **[The Post-Quantum Cryptography Transition: Making Progress, But Still a Long Road Ahead](https://arxiv.org/abs/2503.04806)** (arXiv:2503.04806). Transition progress assessment. Via Awesome PQC.
+- **[A Global Readiness and Sovereignty Capability Model for Post-Quantum Cryptography Migration](https://arxiv.org/abs/2609.18477)** (arXiv:2609.18477). Readiness model with sovereignty dimension. Via Awesome PQC.
+- **[Post-Quantum Discovery as a Governance Capability: Evidence-Based Cryptographic Visibility and Exposure Prioritisation in a Critical Service Provider](https://arxiv.org/abs/2605.16549)** (arXiv:2605.16549). Discovery as an ongoing governance function, not a one-off scan. Via Awesome PQC.
+- **[Can AI Migrate Us to the Post-Quantum Era? A Survey of Trustworthy Cryptographic Asset Discovery plus Migration](https://arxiv.org/abs/2612.11211)** (arXiv:2612.11211). Survey of automated asset discovery plus migration assurance. Via Awesome PQC.
+- **[Toward Quantum-Safe Software Engineering: A Vision for Post-Quantum Cryptography Migration](https://arxiv.org/abs/2602.05759)** (arXiv:2602.05759). Software-engineering lifecycle framing for migration programmes. Via Awesome PQC.
+- **[SoK: Assessing Post-Quantum Cryptography Adoption in Software Development](https://arxiv.org/abs/2611.08442)** (arXiv:2611.08442). Systematisation of adoption evidence across standards, lifecycle coverage plus deployment maturity. Via Awesome PQC (listed twice there under variant titles - counted once here).
+
+### Protocols: TLS, PKI, IPsec plus DNSSEC
+
+- **[Layered Performance Analysis of TLS 1.3 Handshakes: Classical, Hybrid plus Pure Post-Quantum Key Exchange](https://arxiv.org/abs/2603.11006)** (arXiv:2603.11006). Handshake performance by layer. Via Awesome PQC.
+- **[Network Impact of Post-Quantum Certificate Chain sizes on Time to First Byte in TLS Deployments](https://arxiv.org/abs/2604.24869)** (arXiv:2604.24869). Certificate-chain size effect measured as time to first byte. Via Awesome PQC.
+- **[PQC Migration: End-to-End Performance Profiling of Post Quantum Cryptographic Algorithms in mTLS](https://arxiv.org/abs/2611.21206)** (arXiv:2611.21206). Mutual TLS profiling data. Via Awesome PQC.
+- **[On the Security Implications of PQC in TLS: Handshake Exhaustion and IDS Degradation](https://arxiv.org/abs/2607.12504)** (arXiv:2607.12504). Denial-of-service plus detection-degradation caution for large handshakes. Via Awesome PQC.
+- **[PQC Migration of IPsec: Reliable Composite Key Sharing Mechanisms in IKEv2](https://arxiv.org/abs/2610.25799)** (arXiv:2610.25799). Composite key sharing for IKEv2 migration. Via Awesome PQC.
+- **[Implementing and Evaluating Post-Quantum DNSSEC in CoreDNS](https://arxiv.org/abs/2507.09301)** (arXiv:2507.09301). DNSSEC deployment evaluation. Via Awesome PQC.
+- **[A Comparative Study of Hybrid Post-Quantum Cryptographic X.509 Certificate Schemes](https://arxiv.org/abs/2511.00111)** (arXiv:2511.00111). Hybrid certificate scheme comparison. Via Awesome PQC.
+- **[Applied Post Quantum Cryptography: A Practical Approach for Generating Certificates in Industrial Environments](https://arxiv.org/abs/2505.04333)** (arXiv:2505.04333). Industrial certificate generation practice. Via Awesome PQC.
 - **[Hybrid Schemes of NIST Post-Quantum Cryptography Standard Algorithms and Quantum Key Distribution](https://arxiv.org/abs/2510.02379)** (arXiv:2510.02379). Hybrid design space including QKD complementarity - this site stays PQC-first per agency guidance. Via Awesome PQC.
-- **[Are Enterprises Ready for Quantum-Safe Cybersecurity?](https://arxiv.org/abs/2509.01731)** (arXiv:2509.01731). Enterprise readiness assessment. Via Awesome PQC.
-- **[Future-Proofing Cloud Security Against Quantum Attacks: Risk, Transition, and Mitigation Strategies](https://arxiv.org/abs/2509.15653)** (arXiv:2509.15653). Cloud migration risk framing. Via Awesome PQC.
+
+### Implementation, hardware plus side-channels
+
+- **[A Survey of Post-Quantum Cryptography Support in Cryptographic Libraries](https://arxiv.org/abs/2508.16078)** (arXiv:2508.16078). Library adoption survey behind the Layer 5 library guidance. Via Awesome PQC.
+- **[Ciphertext Malleability in Lattice-Based KEMs as a Countermeasure to Side Channel Analysis](https://arxiv.org/abs/2409.16107)** (arXiv:2409.16107). Implementation-security depth for ML-KEM deployments. Via Awesome PQC.
+- **[Kyber, sntrup761, FrodoKEM: A Comparative Performance Evaluation](https://arxiv.org/abs/2508.10023)** (arXiv:2508.10023). Benchmark comparison data for KEM selection. Via Awesome PQC.
+- **[Evaluating Post-Quantum Cryptographic Algorithms on Resource-Constrained Devices](https://arxiv.org/abs/2507.08312)** (arXiv:2507.08312). Constrained-device evaluation. Via Awesome PQC.
+- **[Energy Consumption Framework and Analysis of Post-Quantum Key-Generation on Embedded Devices](https://arxiv.org/abs/2505.16614)** (arXiv:2505.16614). Embedded energy measurement framework. Via Awesome PQC.
+- **[Comparative Performance Analysis of NIST PQC Standards: From STM32 Software Limitations to FPGA-SoC Acceleration](https://arxiv.org/abs/2606.15744)** (arXiv:2606.15744). Software-to-accelerator performance range. Via Awesome PQC.
+- **[Simple Power Analysis of Polynomial Multiplication in HQC](https://arxiv.org/abs/2601.07634)** (arXiv:2601.07634). Side-channel caution for HQC implementations. Via Awesome PQC.
+- **[SLasH-DSA: Breaking SLH-DSA Using an Extensible End-To-End Rowhammer Framework](https://arxiv.org/abs/2509.13048)** (arXiv:2509.13048). Fault-attack result against SLH-DSA implementations - platform mitigations matter, the standard itself is not thereby broken. Via Awesome PQC.
+- **[A Framework for Designing High-Order Side-Channel Protected Hardware Implementations of ML-KEM](https://doi.org/10.46586/tches.v2026.i2.272-295)** (IACR Transactions on Cryptographic Hardware and Embedded Systems, 2026). Masked ML-KEM hardware design framework. Via [Paper Signal](https://github.com/Agus76677/paper-signal) daily archive (8 Dec 2026 cards).
+- **[PHOENIX: Crypto-Agile Hardware Sharing for ML-KEM and HQC](https://doi.org/10.46586/tches.v2026.i3.1228-1255)** (TCHES, 2026). Shared hardware with algorithm swapping built in. Via Paper Signal archive.
+- **[Improving ML-KEM and ML-DSA on OpenTitan: Efficient Multiplication Vector Instructions for OTBN](https://doi.org/10.46586/tches.v2026.i2.495-519)** (TCHES, 2026). OpenTitan-class root-of-trust implementation data. Via Paper Signal archive.
+- **[FalconSign: An Efficient and High-Throughput Hardware Architecture for Falcon Signature Generation](https://doi.org/10.46586/tches.v2025.i1.203-226)** (TCHES, 2025). Falcon signing hardware. Via Paper Signal archive.
+- **[High-Performance FPGA Accelerator for the Post-Quantum Signature Scheme CROSS](https://doi.org/10.46586/tches.v2026.i3.98-121)** (TCHES, 2026). CROSS accelerator reference point outside the FIPS set. Via Paper Signal archive.
+- **[Hardware Implementation and Security Analysis of Local-Masked NTT for CRYSTALS-Kyber](https://doi.org/10.1109/TC.2026.3729145)** (IEEE Transactions on Computers, 2026). Masked number-transform hardware plus analysis. Via Paper Signal archive.
+- **[Fault-Detection Architecture for ML-KEM Polynomial Multiplication using the Redundant Residue Number System](https://eprints.whiterose.ac.uk/id/eprint/248171/)** (university repository record). Fault-detection design for ML-KEM multiplication. Via Paper Signal archive.
+
+### Sector deployments plus blockchains
+
 - **[AI-Driven Post-Quantum Cryptography for Cyber-Resilient V2X Communication](https://arxiv.org/abs/2510.08496)** (arXiv:2510.08496). Transportation sector case study from the Awesome PQC lab itself. Via Awesome PQC.
-- **[PQC upgrade paths for Antelope](https://github.com/includenull/antelope-pqc-research/blob/main/antelope-pqc-upgrade-paths.md)**. Blockchain-ecosystem migration analysis, plus signature-scheme comparison in the same repo. Via [Antelope PQC Research](https://github.com/includenull/antelope-pqc-research).
-- **Discovery feeds behind Paper Signal:** [IACR ePrint Archive](https://eprint.iacr.org) plus [arXiv cs.CR recent listings](https://arxiv.org/list/cs.CR/recent) - the indexes feeding the daily hardware-paper cards at [Paper Signal](https://github.com/Agus76677/paper-signal), whose permanent seen-paper ledger mirrors this site dedupe rule.
-- **[Chhetri et al., Post-Quantum Cryptography and Quantum-Safe Security: A Comprehensive Survey](https://arxiv.org/abs/2510.10436)** (arXiv:2510.10436, rev. Jun 2026, preprint under peer review). Taxonomy across six algorithm families plus protocol, PKI, plus deployment guidance. Companion paper to Awesome PQC.
+- **[Analysis of Post-Quantum Cryptography in User Equipment in 5G and Beyond](https://arxiv.org/abs/2507.17074)** (arXiv:2507.17074). 5G user-equipment deployment analysis. Via Awesome PQC.
+- **[Quantum-safe IPsec in the banking industry](https://arxiv.org/abs/2604.12985)** (arXiv:2604.12985). Banking-sector IPsec migration case. Via Awesome PQC.
+- **[Post-Quantum Cryptography Migration in Australian Real-Time Payment Infrastructure: A Monte Carlo Simulation Study of the New Payments Platform](https://arxiv.org/abs/2605.02276)** (arXiv:2605.02276). Payments-infrastructure migration simulation. Via Awesome PQC.
+- **[Assessing the Impact of Post-Quantum Digital Signature Algorithms on Blockchains](https://arxiv.org/abs/2510.09271)** (arXiv:2510.09271). Signature-size impact on chain parameters. Via Awesome PQC.
+- **[Towards Post-Quantum Blockchain Migration: Benchmarking ML-DSA, FN-DSA plus SLH-DSA in Polkadot Substrate](https://arxiv.org/abs/2612.13109)** (arXiv:2612.13109). Benchmarking across lattice plus hash-based signatures. Via Paper Signal archive (9 Dec 2026 cards).
+- **[Current Cryptography in Antelope](https://github.com/includenull/antelope-pqc-research/blob/main/antelope-cryptography.md)**. Baseline key plus signature inventory for the Antelope ecosystem. Via [Antelope PQC Research](https://github.com/includenull/antelope-pqc-research).
+- **[PQC upgrade paths for Antelope](https://github.com/includenull/antelope-pqc-research/blob/main/antelope-pqc-upgrade-paths.md)**. Contract-level plus hybrid native permission upgrade paths, with bypass plus recovery caveats spelled out. Via Antelope PQC Research.
+- **[Comparing Post-Quantum Signature Schemes](https://github.com/includenull/antelope-pqc-research/blob/main/pqc-signature-schemes.md)**. Scheme comparison table by basis, NIST category plus key/signature sizes. Via Antelope PQC Research.
+- **[Cross-Chain Post-Quantum Adoption](https://github.com/includenull/antelope-pqc-research/blob/main/cross-chain-pqc-adoption.md)**. Rollout status across chains checked 8 Dec 2026. Via Antelope PQC Research.
+
+### Vendor deployment primaries via Frontier Signal
+
+- **[AWS Security Blog, Using ML-KEM keys in AWS KMS to replace RSA encryption](https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption)** (vendor primary). Key-management deployment of ML-KEM. Surfaced via [Frontier Signal](https://github.com/raybeecham/quantum-research-scout) PQC signal tracker (7 Dec 2026 evidence).
+- **[PQCA Blog, Post-Quantum Cryptography Migration Explained - and How PQCA Helps](https://pqca.org/blog/2026/post-quantum-cryptography-migration-explained-and-how-pqca-helps)** (Linux Foundation PQCA project). Migration tooling guidance. Via Frontier Signal tracker.
+- **[Frontier Signal standards plus migration timeline tracker](https://raw.githubusercontent.com/raybeecham/quantum-research-scout/main/reports/standards-timeline.md)**. Maintained milestone table (15 entries at 8 Dec 2026) behind the FAR Council target note in the timeline above. Tracker only - every milestone there resolves to a primary source already cited here.
+
+### Surveys plus discovery feeds
+
+- **[Chhetri et al., Post-Quantum Cryptography and Quantum-Safe Security: A Comprehensive Survey](https://arxiv.org/abs/2510.10436)** (arXiv:2510.10436, rev. Jun 2026, preprint under peer review). Taxonomy across six algorithm families plus protocol, PKI, plus deployment guidance. Companion paper to Awesome PQC. Full text in sections: [HTML version](https://arxiv.org/html/2510.10436v2) (taxonomy, algorithm families, performance, system considerations, domain implications, comparative analysis, open problems, plus a 192-entry bibliography).
+- **Discovery feeds behind Paper Signal:** [IACR ePrint Archive](https://eprint.iacr.org) plus [arXiv cs.CR recent listings](https://arxiv.org/list/cs.CR/recent) - the indexes feeding the daily hardware-paper cards at [Paper Signal](https://github.com/Agus76677/paper-signal), whose permanent seen-paper ledger mirrors this site dedupe rule. Paper Signal archive cards (2-9 Dec 2026) were deduped to 18 unique papers; the 13 PQC-hardware entries are listed under Implementation above. FHE-only entries were left out as out of scope.

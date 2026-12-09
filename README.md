@@ -77,7 +77,7 @@ Good for audience/discovery and comments, but weaker for this content: long refe
 
 ## Agentic updates (OpenCode in CI)
 
-Workflow: `.github/workflows/agentic-update.yml` — an agent researches the
+Workflow: `.github/workflows/agentic-update.yml` - an agent researches the
 latest PQC market developments, edits the MDX pages, validates the build,
 regenerates the PDFs, and pushes the validated result **directly to
 `main`** (public docs collation - build plus dedupe plus PDF gates run

@@ -1,4 +1,4 @@
-# Specification — PQC Research Blog and Agentic Update System
+# Specification - PQC Research Blog and Agentic Update System
 
 Status: living document. Owner: repo maintainer (human reviewer).
 Last reviewed: 2026-12-10. Companion files: `AGENTS.md` (agent guardrails),
@@ -16,7 +16,7 @@ for executives and engineers:
 1. Has RSA been broken? (evidence verdict, updated as facts change)
 2. What actually happened in December 2026 (Anthropic/OpenAI findings, the
    NSA/CISA warning, NIST's response, the "harness" claim)?
-3. How does industry enable post-quantum cryptography (PQC) — algorithms,
+3. How does industry enable post-quantum cryptography (PQC) - algorithms,
    products, network security, and every layer from application to hardware?
 
 Success means a reader can act on the site without trusting the author:
@@ -59,7 +59,7 @@ Invariants:
    security vendors, standards-body announcements.
 3. **Peer-reviewed or formal research:** journal/conference papers, CIRG-style
    expert reviews, arXiv preprints (labelled preprint), university analyses.
-4. **Reputable reporting:** Reuters, TechCrunch, The Verge, Nature news —
+4. **Reputable reporting:** Reuters, TechCrunch, The Verge, Nature news -
    attributed, with the underlying primary source linked where possible.
 5. **Explainervideos and social posts (lowest trust):** discovery aids only.
    Annotate what they are good for, flag errors, and never cite them as the
@@ -103,7 +103,7 @@ Standing verdicts (change only on tier 1–3 evidence):
 - ✓ RSA-2048 is not publicly broken (quantum, classical, or AI) as of the
   last verified date. RSA-1024-class challenges are classically feasible.
 - ✓ NIST FIPS 203/204/205 are final and deployable. FN-DSA and HQC are
-  selected but unpublished — design for them, do not depend on drafts.
+  selected but unpublished - design for them, do not depend on drafts.
 - ✓ AES-256/SHA-384+ remain sound; update implementations, not algorithms.
 - ✓ Harvest-now-decrypt-later exposure exists today for long-lived secrets
   protected by classical key exchange, whether or not any specific
