@@ -1,13 +1,18 @@
 ---
+import Icon from '../components/Icon.astro';
+
 interface Props {
   title?: string;
   description?: string;
+  headings?: Array<{ depth: number; slug: string; text: string }>;
 }
 const {
   title = 'Post-Quantum Cryptography — Industry Guide, Videos and Evidence Analysis',
   description = 'Plain-language guide to post-quantum cryptography: what is happening, which algorithms to use, annotated videos on the December 2026 RSA scare, and a fully referenced evidence analysis.',
+  headings = [],
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 <!doctype html>
 <html lang="en">
@@ -16,25 +21,53 @@ const base = import.meta.env.BASE_URL;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = stored || (prefersDark ? 'dark' : 'light');
+        } catch (e) { document.documentElement.dataset.theme = 'light'; }
+      })();
+    </script>
     <style>
       :root {
-        --ink: #22303f; --muted: #61748a; --navy: #0b3d66; --blue: #075e8a;
-        --teal: #0e7c7b; --line: #d5dee6; --soft: #f2f6f9; --warn: #c47b12;
+        --bg: #ffffff; --surface: #ffffff; --soft: #f2f6f9;
+        --ink: #22303f; --muted: #61748a; --heading: #0b3d66;
+        --navy: #0b3d66; --blue: #075e8a; --teal: #0e7c7b;
+        --line: #d5dee6; --callout: #eef7f6; --warn: #fdf3e3; --link: #075e8a;
+        --shadow: 0 1px 4px rgba(11,61,102,.07);
+      }
+      html[data-theme="dark"] {
+        --bg: #0d1622; --surface: #152437; --soft: #1a2c42;
+        --ink: #dbe7f2; --muted: #9db2c6; --heading: #8fd0f0;
+        --navy: #164e7a; --blue: #6fc3ff; --teal: #3ec6c2;
+        --line: #2a415b; --callout: #123038; --warn: #3a2c14; --link: #6fc3ff;
+        --shadow: 0 1px 4px rgba(0,0,0,.35);
       }
       * { box-sizing: border-box; }
-      body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: #fff; line-height: 1.62; font-size: 17px; }
-      .site-header { background: linear-gradient(135deg, var(--navy), var(--blue) 55%, var(--teal)); color: #fff; }
-      .site-header .inner { max-width: 920px; margin: 0 auto; padding: 34px 22px 28px; }
-      .site-title { font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #bfe3e2; }
-      nav { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
-      nav a { color: #fff; text-decoration: none; font-weight: 600; }
-      nav a:hover { text-decoration: underline; }
-      main { max-width: 920px; margin: 0 auto; padding: 28px 22px 56px; }
-      h1 { font-size: 34px; line-height: 1.18; color: var(--navy); margin: 6px 0 14px; }
-      h2 { font-size: 24px; color: var(--navy); border-bottom: 3px solid var(--teal); padding-bottom: 6px; margin: 40px 0 14px; }
-      h3 { font-size: 18px; color: var(--blue); margin: 26px 0 8px; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.62; font-size: 17px; transition: background .25s, color .25s; }
+      a { color: var(--link); }
+      #progress { position: fixed; inset: 0 auto auto 0; height: 4px; width: 0; background: linear-gradient(90deg, var(--blue), var(--teal)); z-index: 60; }
+      .site-header { position: sticky; top: 0; z-index: 50; background: linear-gradient(135deg, #0b3d66, #075e8a 55%, #0e7c7b); color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+      .site-header .inner { max-width: 1240px; margin: 0 auto; padding: 12px 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .02em; }
+      .brand .mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,.16); }
+      nav { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-left: auto; align-items: center; }
+      nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border-radius: 8px; }
+      nav a:hover { background: rgba(255,255,255,.16); }
+      .theme-btn { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+      .theme-btn:hover { background: rgba(255,255,255,.28); }
+      html[data-theme="light"] .icon-moon, html[data-theme="dark"] .icon-sun { display: none; }
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 26px 22px 56px; display: grid; grid-template-columns: minmax(0, 1fr) 262px; gap: 36px; align-items: start; }
+      .wrap.no-toc { grid-template-columns: minmax(0, 1fr); }
+      .wrap.no-toc main { max-width: 920px; width: 100%; margin: 0 auto; }
+      main { min-width: 0; max-width: 920px; width: 100%; }
+      h1 { font-size: 34px; line-height: 1.18; color: var(--heading); margin: 6px 0 14px; }
+      h2 { font-size: 24px; color: var(--heading); border-bottom: 3px solid var(--teal); padding-bottom: 6px; margin: 42px 0 14px; scroll-margin-top: 110px; }
+      h3 { font-size: 18px; color: var(--blue); margin: 26px 0 8px; scroll-margin-top: 110px; }
       p { margin: 0 0 14px; }
-      a { color: var(--blue); }
       ul, ol { margin: 0 0 16px 22px; padding: 0; }
       li { margin-bottom: 7px; }
       table { border-collapse: collapse; width: 100%; margin: 14px 0 22px; font-size: 15px; display: block; overflow-x: auto; }
@@ -42,50 +75,152 @@ const base = import.meta.env.BASE_URL;
       td { border-bottom: 1px solid var(--line); padding: 9px 12px; vertical-align: top; }
       tr:nth-child(even) td { background: var(--soft); }
       .fig { margin: 20px 0; }
-      .fig svg { width: 100%; height: auto; }
+      .fig svg { width: 100%; height: auto; background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
       .fig figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
-      .callout { border-left: 5px solid var(--teal); background: #eef7f6; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 18px 0; }
-      .callout.warn { border-left-color: var(--warn); background: #fdf3e3; }
-      .callout strong:first-child { display: block; color: var(--navy); margin-bottom: 4px; }
-      .video-card { display: flex; gap: 18px; border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 18px 0; background: #fff; box-shadow: 0 1px 4px rgba(11,61,102,.07); }
-      .video-card img { width: 210px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; flex: none; background: #000; }
+      .callout { border-left: 5px solid var(--teal); background: var(--callout); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 18px 0; display: flex; gap: 12px; }
+      .callout.warn { border-left-color: #c47b12; background: var(--warn); }
+      .callout .callout-icon { color: var(--teal); flex: none; margin-top: 2px; }
+      .callout.warn .callout-icon { color: #c47b12; }
+      .callout strong:first-child { display: block; color: var(--heading); margin-bottom: 2px; }
+      .video-card { display: flex; gap: 18px; border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 18px 0; background: var(--surface); box-shadow: var(--shadow); }
+      .thumb-wrap { position: relative; flex: none; }
+      .thumb-wrap img { width: 210px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; display: block; background: #000; }
+      .thumb-wrap .play-badge { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 46px; height: 46px; border-radius: 50%; background: rgba(11,61,102,.78); color: #fff; display: grid; place-items: center; pointer-events: none; }
       .video-card h3 { margin: 0 0 4px; font-size: 17px; }
       .video-card p { margin: 0 0 7px; font-size: 15px; }
       .video-card .meta { color: var(--muted); font-size: 13px; }
-      @media (max-width: 640px) { .video-card { flex-direction: column; } .video-card img { width: 100%; } h1 { font-size: 28px; } }
       .btn { display: inline-block; background: var(--teal); color: #fff !important; text-decoration: none; padding: 10px 18px; border-radius: 7px; font-weight: 600; margin: 4px 8px 4px 0; }
       .btn.alt { background: var(--blue); }
-      .card { border: 1px solid var(--line); border-radius: 12px; padding: 22px; margin: 20px 0; box-shadow: 0 1px 4px rgba(11,61,102,.07); }
+      .card { border: 1px solid var(--line); border-radius: 12px; padding: 22px; margin: 20px 0; background: var(--surface); box-shadow: var(--shadow); }
       .card h2 { border: none; margin-top: 0; }
+      .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 20px 0; }
+      .feature { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: var(--surface); box-shadow: var(--shadow); }
+      .feature .ficon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; margin-bottom: 10px; }
+      .feature h3 { margin: 0 0 6px; }
+      .feature p { font-size: 15px; margin: 0; }
       .meta { color: var(--muted); font-size: 14px; }
       code { background: var(--soft); padding: 1px 6px; border-radius: 5px; font-size: 0.92em; }
       pre { background: #0b3d66; color: #eaf4fb; padding: 16px; border-radius: 8px; overflow-x: auto; }
       pre code { background: transparent; color: inherit; }
+      aside.toc { position: sticky; top: 92px; max-height: calc(100vh - 120px); overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--surface); box-shadow: var(--shadow); }
+      aside.toc h2 { font-size: 15px; border: none; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; color: var(--heading); }
+      aside.toc ol { list-style: none; margin: 0; padding: 0; }
+      aside.toc li { margin: 0 0 3px; }
+      aside.toc a { text-decoration: none; color: var(--muted); font-size: 14px; display: block; padding: 5px 9px; border-radius: 7px; border-left: 3px solid transparent; }
+      aside.toc a:hover { background: var(--soft); color: var(--ink); }
+      aside.toc a.active { background: var(--callout); color: var(--heading); font-weight: 700; border-left-color: var(--teal); }
+      aside.toc a.d3 { padding-left: 22px; font-size: 13px; }
+      details.toc-mobile { display: none; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-bottom: 20px; background: var(--surface); }
+      details.toc-mobile summary { font-weight: 700; color: var(--heading); cursor: pointer; display: flex; align-items: center; gap: 8px; }
+      details.toc-mobile ol { list-style: none; margin: 10px 0 0; padding: 0; }
+      details.toc-mobile a { text-decoration: none; color: var(--link); display: block; padding: 4px 0; font-size: 15px; }
+      details.toc-mobile a.d3 { padding-left: 18px; font-size: 14px; }
+      #toTop { position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--teal); color: #fff; display: none; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); z-index: 55; }
+      #toTop.show { display: grid; }
       footer { border-top: 1px solid var(--line); }
-      footer .inner { max-width: 920px; margin: 0 auto; padding: 20px 22px 34px; color: var(--muted); font-size: 14px; }
+      footer .inner { max-width: 1240px; margin: 0 auto; padding: 20px 22px 34px; color: var(--muted); font-size: 14px; }
+      @media (max-width: 1020px) {
+        .wrap { grid-template-columns: minmax(0, 1fr); }
+        aside.toc { display: none; }
+        details.toc-mobile { display: block; }
+      }
+      @media (max-width: 640px) {
+        .video-card { flex-direction: column; } .thumb-wrap img { width: 100%; }
+        h1 { font-size: 28px; } body { font-size: 16px; }
+        nav a span { display: none; } nav a { padding: 8px; }
+      }
     </style>
   </head>
   <body>
+    <div id="progress"></div>
     <header class="site-header">
       <div class="inner">
-        <div class="site-title">Post-Quantum Cryptography</div>
-        <nav>
-          <a href={`${base}/`}>Home</a>
-          <a href={`${base}/guide/`}>Industry Guide</a>
-          <a href={`${base}/analysis/`}>Evidence Analysis</a>
-          <a href={`${base}/guide/#watch`}>Videos</a>
-          <a href={`${base}/post-quantum-cryptography-industry-guide.pdf`}>PDF</a>
+        <div class="brand">
+          <span class="mark"><Icon name="shield" size={22} /></span>
+          <span>Post-Quantum<br />Cryptography</span>
+        </div>
+        <nav aria-label="Main">
+          <a href={`${base}/`}><Icon name="home" size={17} /><span>Home</span></a>
+          <a href={`${base}/guide/`}><Icon name="book" size={17} /><span>Guide</span></a>
+          <a href={`${base}/analysis/`}><Icon name="search" size={17} /><span>Evidence</span></a>
+          <a href={`${base}/guide/#watch`}><Icon name="play" size={17} /><span>Videos</span></a>
+          <a href={`${base}/post-quantum-cryptography-industry-guide.pdf`}><Icon name="download" size={17} /><span>PDF</span></a>
+          <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light/dark mode">
+            <span class="icon-sun"><Icon name="sun" size={16} /></span>
+            <span class="icon-moon"><Icon name="moon" size={16} /></span>
+            <span>Theme</span>
+          </button>
         </nav>
       </div>
     </header>
-    <main>
-      <slot />
-    </main>
+    <div class:list={['wrap', { 'no-toc': toc.length === 0 }]}>
+      <main>
+        {toc.length > 0 && (
+          <details class="toc-mobile">
+            <summary><Icon name="list" size={18} /> Table of contents</summary>
+            <ol>
+              {toc.map((h) => (
+                <li><a class:list={[{ d3: h.depth === 3 }]} href={`#${h.slug}`}>{h.text}</a></li>
+              ))}
+            </ol>
+          </details>
+        )}
+        <slot />
+      </main>
+      {toc.length > 0 && (
+        <aside class="toc" aria-label="Table of contents">
+          <h2><Icon name="list" size={17} /> On this page</h2>
+          <ol>
+            {toc.map((h) => (
+              <li><a class:list={[{ d3: h.depth === 3 }]} data-toc={h.slug} href={`#${h.slug}`}>{h.text}</a></li>
+            ))}
+          </ol>
+        </aside>
+      )}
+    </div>
+    <button id="toTop" type="button" aria-label="Back to top"><Icon name="arrowUp" size={20} /></button>
     <footer>
       <div class="inner">
         Vendor-neutral research blog. RSA-2048 has not been publicly broken as of December 2026; migration to NIST PQC standards is a 2030–2035 programme.
         Every claim links to its primary source — see the guide bibliography.
       </div>
     </footer>
+    <script is:inline>
+      (function () {
+        var toggle = document.getElementById('themeToggle');
+        if (toggle) toggle.addEventListener('click', function () {
+          var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+        var bar = document.getElementById('progress');
+        var toTop = document.getElementById('toTop');
+        function onScroll() {
+          var h = document.documentElement;
+          var max = h.scrollHeight - h.clientHeight;
+          if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+          if (toTop) toTop.classList.toggle('show', h.scrollTop > 600);
+        }
+        document.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+        if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        var links = document.querySelectorAll('[data-toc]');
+        if ('IntersectionObserver' in window && links.length) {
+          var byId = {};
+          links.forEach(function (a) { byId[a.getAttribute('data-toc')] = a; });
+          var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                links.forEach(function (a) { a.classList.remove('active'); });
+                var a = byId[en.target.id]; if (a) a.classList.add('active');
+              }
+            });
+          }, { rootMargin: '-90px 0px -70% 0px' });
+          links.forEach(function (a) {
+            var t = document.getElementById(a.getAttribute('data-toc'));
+            if (t) obs.observe(t);
+          });
+        }
+      })();
+    </script>
   </body>
 </html>

@@ -1,0 +1,40 @@
+---
+import { readFileSync } from 'node:fs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Analysis from '../../post-quantum-cryptography-analysis.md';
+
+// Build the TOC headings from the Markdown source itself (Astro does not
+// expose imported-Markdown headings to the layout), using GitHub-style
+// slugs so they match the ids rendered by the Markdown pipeline.
+const raw = readFileSync(new URL('../../post-quantum-cryptography-analysis.md', import.meta.url), 'utf-8');
+const seen = new Map<string, number>();
+const slugify = (text: string) => {
+  const base = text
+    .toLowerCase()
+    .trim()
+    .replace(/[*_`~]/g, '')
+    .replace(/[^\w\s-]/g, '')
+    .replace(/\s+/g, '-');
+  const n = seen.get(base) ?? 0;
+  seen.set(base, n + 1);
+  return n === 0 ? base : `${base}-${n}`;
+};
+const headings = raw
+  .split('\n')
+  .map((line) => line.match(/^(#{2,3})\s+(.+?)\s*$/)?.slice(1) as [string, string] | undefined)
+  .filter((x): x is [string, string] => Boolean(x))
+  .map(([hashes, rawText]) => {
+    const text = rawText
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/[*_`~]/g, '')
+      .trim();
+    return { depth: hashes.length, slug: slugify(text), text };
+  });
+---
+<BaseLayout
+  title="Evidence Analysis — Has RSA Been Broken? What Did Anthropic Actually Find?"
+  description="Claim-by-claim fact check of the December 2026 RSA scare: quantum resource estimates, RSA-896, Anthropic/OpenAI undisclosed findings, the harness claim, and the documented attack record."
+  headings={headings}
+>
+  <Analysis />
+</BaseLayout>

@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
   title?: string;
   tone?: 'info' | 'warn';
@@ -6,6 +8,9 @@ interface Props {
 const { title, tone = 'info' } = Astro.props;
 ---
 <aside class:list={['callout', tone]}>
-  {title && <strong>{title}</strong>}
-  <slot />
+  <span class="callout-icon"><Icon name={tone === 'warn' ? 'alert' : 'info'} size={20} /></span>
+  <div>
+    {title && <strong>{title}</strong>}
+    <slot />
+  </div>
 </aside>

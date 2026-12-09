@@ -1,18 +1,23 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
-  /** YouTube video ID */
+  /** YouTube video ID (or playlist ID when `playlist` is true) */
   id: string;
   title: string;
   meta?: string;
   good?: string;
   careful?: string;
+  playlist?: boolean;
 }
-const { id, title, meta, good, careful } = Astro.props;
-const href = `https://www.youtube.com/watch?v=${id}`;
+const { id, title, meta, good, careful, playlist = false } = Astro.props;
+const href = playlist ? `https://www.youtube.com/playlist?list=${id}` : `https://www.youtube.com/watch?v=${id}`;
+const thumb = playlist ? null : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 ---
 <article class="video-card">
-  <a href={href} aria-label={`Watch: ${title}`}>
-    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={`Thumbnail for ${title}`} loading="lazy" />
+  <a class="thumb-wrap" href={href} aria-label={`Watch: ${title}`}>
+    {thumb ? <img src={thumb} alt={`Thumbnail for ${title}`} loading="lazy" /> : <span class="thumb-ph"><Icon name="play" size={28} /></span>}
+    <span class="play-badge"><Icon name="play" size={20} /></span>
   </a>
   <div>
     <h3><a href={href}>{title}</a></h3>
@@ -21,3 +26,7 @@ const href = `https://www.youtube.com/watch?v=${id}`;
     {careful && <p><strong>Careful:</strong> {careful}</p>}
   </div>
 </article>
+<style>
+  .thumb-ph { width: 210px; aspect-ratio: 16/9; border-radius: 8px; background: #0b3d66; color: #fff; display: grid; place-items: center; }
+  @media (max-width: 640px) { .thumb-ph { width: 100%; } }
+</style>

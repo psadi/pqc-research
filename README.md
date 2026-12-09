@@ -34,7 +34,7 @@ static blog, deployed to GitHub Pages with no server.
 
 - `src/pages/index.mdx` — landing page (cards + featured videos)
 - `src/pages/guide.mdx` — the industry guide post (components: `Callout`, `VideoCard`, `LayerStack`, `HandshakeSizes`, `Roadmap`, `Timeline`)
-- `src/pages/analysis.mdx` — imports `post-quantum-cryptography-analysis.md` and renders it with the same styles
+- `src/pages/analysis.astro` — imports `post-quantum-cryptography-analysis.md`, derives TOC headings from its `##`/`###` lines at build time (so the scroll-spy sidebar works), and renders it with the same styles
 - `src/layouts/BaseLayout.astro` — header/nav/footer + global CSS
 - `src/components/` — MDX components (callouts, video cards, extracted SVG figures)
 - `public/` — static assets copied verbatim (the PDF lives here)
