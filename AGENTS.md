@@ -2,6 +2,9 @@
 
 This file is read by OpenCode/AI agents working in this repo (locally and in
 the `Agentic content update` GitHub Actions workflow). Follow it exactly.
+The product/research contract is `spec.md` — read it before any research
+update. If this file and `spec.md` disagree, `spec.md` wins on scope and
+evidence, this file wins on editing mechanics.
 
 ## What this site is
 

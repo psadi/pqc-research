@@ -1,0 +1,165 @@
+# Specification — PQC Research Blog and Agentic Update System
+
+Status: living document. Owner: repo maintainer (human reviewer).
+Last reviewed: 2026-12-10. Companion files: `AGENTS.md` (agent guardrails),
+`README.md` (publishing + setup).
+
+This spec defines what the site is, what counts as a correct update, and how
+the CI agent must research and edit it. If this spec and a research brief
+conflict, the spec wins unless the brief explicitly says otherwise.
+
+## 1. Purpose
+
+A vendor-neutral, fully referenced public blog that answers three questions
+for executives and engineers:
+
+1. Has RSA been broken? (evidence verdict, updated as facts change)
+2. What actually happened in December 2026 (Anthropic/OpenAI findings, the
+   NSA/CISA warning, NIST's response, the "harness" claim)?
+3. How does industry enable post-quantum cryptography (PQC) — algorithms,
+   products, network security, and every layer from application to hardware?
+
+Success means a reader can act on the site without trusting the author:
+every load-bearing claim links to a primary or credible source.
+
+## 2. Audience and tone
+
+- Primary: security leaders, architects, network/platform engineers.
+- Reading level: plain language first. Define jargon on first use, then use
+  the term. Short paragraphs. Tables and diagrams over dense prose.
+- English only. No em dash character (use `-`). No `, and` constructions.
+  No marketing voice. Vendor material is labelled as such and generalised.
+
+## 3. Content model
+
+| Surface | File(s) | Role | Update trigger |
+|---|---|---|---|
+| Landing page | `src/pages/index.mdx` | Cards, featured videos, entry points | New headline content or video |
+| Industry Guide | `src/pages/guide.mdx` | Main post: developments, algorithms, layers, rollout, videos, appendices, bibliography `[S#]` | Market moves, standards, deadlines, videos |
+| Evidence Analysis | `post-quantum-cryptography-analysis.md` | Long-form fact check with verdicts and records | Any verdict-affecting evidence |
+| PDF edition | `pdf-source/pqc-industry-guide.html` → `public/*.pdf` | Print/download mirror of the guide | Regenerated every content change |
+| Figures | `src/components/*.astro` | Layer stack, handshake sizes, roadmap, timeline SVGs | Only when facts behind a figure change |
+
+Invariants:
+
+- Guide and PDF carry the same claims. Never ship one without the other.
+- Bibliography numbers `[S#]` are stable once published. New sources take the
+  next free number. Never renumber existing sources.
+- Verdicts (section 6) change only on primary-source evidence, never on
+  headlines, social posts, or video titles alone.
+
+## 4. Source hierarchy (use in this order)
+
+1. **Standards and government (highest trust):** NIST (FIPS, IR 8547,
+   statements), NSA/CISA/ONCD, IETF RFCs, NCSC/BSI/ANSSI/ASD guidance.
+2. **Company primary statements:** Anthropic, OpenAI, Google, cloud and
+   security vendors, standards-body announcements.
+3. **Peer-reviewed or formal research:** journal/conference papers, CIRG-style
+   expert reviews, arXiv preprints (labelled preprint), university analyses.
+4. **Reputable reporting:** Reuters, TechCrunch, The Verge, Nature news —
+   attributed, with the underlying primary source linked where possible.
+5. **Explainervideos and social posts (lowest trust):** discovery aids only.
+   Annotate what they are good for, flag errors, and never cite them as the
+   sole support for a claim.
+
+Vendor engineering blogs (for example Zscaler, Palo Alto Networks
+Cyberpedia) and vendor videos are acceptable for deployment experience
+(visibility logging, handshake fragmentation, inspection patterns) when
+labelled vendor material and generalised in the prose.
+
+## 5. Research protocol for updates
+
+For each update cycle (manual brief or weekly schedule):
+
+1. **Diff against current content.** List claims in the affected sections
+   that new evidence could overturn, update, or retire. Start there.
+2. **Search breadth first, depth second.** Check: NIST PQC + IR 8547
+   amendments, NSA/CISA advisories, IETF LAMPS/TLS/IPsec work, CNSA 2.0
+   FAQ revisions, browser/cloud PQC rollouts, frontier AI-lab cryptography
+   statements, factoring records, quantum hardware milestones (peer-reviewed
+   only for verdict changes).
+3. **Verify load-bearing facts twice.** Dates, deadlines, parameter sizes,
+   and "broken/not broken" verdicts need a primary source or two independent
+   credible sources. Open the source; do not trust search snippets.
+4. **Date-stamp the change.** New or revised claims carry their source date
+   in prose ("on 3 Dec 2026 NIST stated…"). Retire stale claims explicitly
+   instead of silently deleting context readers may have cited.
+5. **Classify every finding** as verified, reported, preprint/projection,
+   or debunked, and write it that way. Uncertainty is content, not failure.
+6. **Videos:** add only videos that exist at a verified URL. Record channel,
+   date, what it is good for, and known errors or dated numbers. Pair each
+   video link with the primary source it discusses.
+7. **Write the agent summary** (`AGENT_SUMMARY.md`, not committed): sources
+   consulted with links, changes per file, deliberate non-changes, open
+   questions for the human reviewer.
+
+## 6. Verdict policy
+
+Standing verdicts (change only on tier 1–3 evidence):
+
+- ✓ RSA-2048 is not publicly broken (quantum, classical, or AI) as of the
+  last verified date. RSA-1024-class challenges are classically feasible.
+- ✓ NIST FIPS 203/204/205 are final and deployable. FN-DSA and HQC are
+  selected but unpublished — design for them, do not depend on drafts.
+- ✓ AES-256/SHA-384+ remain sound; update implementations, not algorithms.
+- ✓ Harvest-now-decrypt-later exposure exists today for long-lived secrets
+  protected by classical key exchange, whether or not any specific
+  collection campaign is proven.
+- ✗ "Q-Day" date predictions are forecasts, not knowledge. Planning dates
+  are the official deadlines (2030 deprecate, 2035 disallow; federal key
+  establishment 2030, signatures 2031), not a predicted break date.
+
+## 7. Agentic CI workflow (contract)
+
+- Workflow: `.github/workflows/agentic-update.yml`.
+- Triggers: manual dispatch with a brief, or weekly schedule.
+- Credential: repository secret `OPENCODE_API_KEY` only. Variables hold no
+  secrets. The key is scoped to the agent step, with a spend limit set by
+  the owner in the OpenCode console.
+- Model: `OPENCODE_MODEL` variable, default
+  `opencode-go/deepseek-v4.1-flash`.
+- Blast radius: the agent runs with `persist-credentials: false`; the
+  workflow token is attached only afterwards to push one branch named
+  `agentic/update-YYYYMMDD-HHMM`. Nothing pushes to `main` directly.
+- Gates before a PR exists: Markdown/MDX editor rules in `AGENTS.md`,
+  `npm run build` passes, PDF regenerated, allow-listed paths only.
+- Output: one pull request with the agent summary, changed-file list, and a
+  reviewer checklist. Auto-merge only when the dispatch input is set and
+  repository settings allow it.
+- Failure behaviour: missing secret → fast fail with setup instructions, no
+  changes. Build failure → no PR. No evidence-supported changes → no PR, job
+  summary says so. Partial PDF failure → content PR still opens with a
+  warning in the body.
+
+## 8. Acceptance criteria for an update PR
+
+- [ ] Every new factual claim links to a tier 1–4 source in section 4.
+- [ ] Bibliography `[S#]` numbers are new, unique, cited inline, and sorted.
+- [ ] Style greps pass: no em dash, no `, and`, English only.
+- [ ] `npm run build` passes and the PDF was regenerated from the updated
+      print source where guide content changed.
+- [ ] Verdict changes (section 6) cite tier 1–3 evidence explicitly.
+- [ ] Diff is minimal and scoped to the brief. No workflow, layout, package,
+      or secret changes ride along without explicit instruction.
+- [ ] Agent summary honestly lists uncertainty and non-changes.
+
+## 9. Visual and UX specification
+
+- Graphite palette from the iTerm2 Graphite scheme (dark values direct;
+  light mode derived). Source:
+  https://github.com/mbadolato/iTerm2-Color-Schemes/blob/master/schemes/Graphite.itermcolors
+- Layout (Ghostty-docs pattern): sticky top bar, fixed left navigation
+  sidebar, centered content column (max 760px), sticky right TOC rail with
+  scroll-spy markers (active section underlined/highlighted).
+- Search: header search button (`Ctrl K` / `⌘K`) opening an overlay over a
+  build-time index at `/search-index.json` (headings, excerpts, videos).
+- Theme: light/dark toggle, system default, persisted in `localStorage`.
+- Favicon: `public/favicon.svg` (Graphite shield).
+- Unicode typography where it aids scanning: ✓ ✗ → ↑ ↓ › · ⌘. No emoji.
+
+## 10. Non-goals
+
+- No personalised advice, compliance certification, or vendor recommendation.
+- No auto-merging research into `main` without the PR gate.
+- No scraping behind logins, paywall circumvention, or unattributed copying.
+  Summarise and link; quote sparingly.
