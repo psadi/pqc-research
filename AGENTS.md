@@ -1,0 +1,79 @@
+# Agent instructions — pqs-research (Astro + MDX blog)
+
+This file is read by OpenCode/AI agents working in this repo (locally and in
+the `Agentic content update` GitHub Actions workflow). Follow it exactly.
+
+## What this site is
+
+A vendor-neutral, fully referenced blog about post-quantum cryptography (PQC):
+what is happening, which NIST algorithms to use, and how to enable quantum-safe
+security at every layer. Two content surfaces must stay in sync:
+
+- **Web (Astro + MDX):** `src/pages/index.mdx`, `src/pages/guide.mdx`
+  (components in `src/components/`), and `post-quantum-cryptography-analysis.md`
+  rendered by `src/pages/analysis.astro`.
+- **PDF:** `pdf-source/pqc-industry-guide.html` → rendered to
+  `post-quantum-cryptography-industry-guide.pdf` and copied to `public/`.
+  If you change guide content in MDX, make the matching change in the PDF
+  source HTML.
+
+## Hard style rules (checked before merge)
+
+- Respond and write in **English only**.
+- **No em dash character.** Use a plain hyphen `-` instead.
+- **No `, and` constructions and no `and,`** in prose. Rewrite the sentence
+  instead (split it, or use a list).
+- Plain language first, jargon second: define a term where a non-specialist
+  would stumble, then use it.
+- Vendor-neutral: describe industry patterns; name a vendor product only as a
+  labelled example with a source link, never as narration or endorsement.
+
+## Evidence rules
+
+- Every factual claim about the market, standards, deadlines, attacks, or
+  company announcements needs a **source link** (primary source preferred:
+  NIST, NSA/CISA, IETF RFCs, company statements) added to the guide
+  bibliography with the next free `[S#]` number, cited inline at the claim.
+- Distinguish **verified** (primary source), **reported** (credible secondary
+  reporting) and **debunked/rumour**. Never present a rumour, headline, or
+  social post as fact. Never invent dates, figures, quotes, or URLs.
+- "Has RSA been broken?" and similar verdicts must follow the evidence
+  analysis document, not headlines.
+
+## MDX pitfalls (build will fail otherwise)
+
+- In `.mdx` prose, avoid raw `<` (write `&lt;` or "under"), raw `{`/`}`,
+  and `|` inside table cells.
+- Use components (`Callout`, `VideoCard`, `LayerStack`, `HandshakeSizes`,
+  `Roadmap`, `Timeline`, `Icon`) instead of new inline HTML where possible.
+- Headings become the scroll-spy TOC automatically — keep heading text stable
+  unless the section really changes; do not rename headings casually.
+
+## Scope of edits
+
+Allowed: `src/pages/*.mdx`, `src/components/*.astro` (content figures only),
+`post-quantum-cryptography-analysis.md`, `pdf-source/pqc-industry-guide.html`,
+`README.md` (when setup facts change).
+
+Not allowed without explicit human instruction in the brief: workflows
+(`.github/workflows/`), `astro.config.mjs`, `package.json`, layouts, CI
+secrets/variables, git history. Never commit secrets, API keys, auth exports,
+`AGENT_SUMMARY.md`, or prompt/brief scratch files.
+
+## Verify before finishing
+
+```bash
+npm ci            # first time only
+npm run build     # must pass; fix MDX errors you introduced
+python3 -m weasyprint pdf-source/pqc-industry-guide.html \
+  post-quantum-cryptography-industry-guide.pdf   # if PDF source changed
+cp post-quantum-cryptography-industry-guide.pdf public/
+grep -rn "—" src post-quantum-cryptography-analysis.md README.md \
+  pdf-source/pqc-industry-guide.html   # must print nothing
+grep -rn ", and " src/pages post-quantum-cryptography-analysis.md  # must print nothing
+```
+
+Write `AGENT_SUMMARY.md` at the repo root summarising: what you researched
+(with source links), what you changed per file, what you deliberately did
+not change and why, and anything needing human judgement. The workflow uses
+it for the pull request body and does not commit it.

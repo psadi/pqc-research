@@ -69,6 +69,36 @@ alternative is also included - `.gitlab-ci.yml` - but the live site uses GitHub.
 
 Good for audience/discovery and comments, but weaker for this content: long reference tables, SVG diagrams, a downloadable PDF are first-class here, while blog platforms compress or strip them and lock your archive to their platform. Recommended pattern if you want both: **publish canonical on GitHub/GitLab Pages, cross-post an excerpt on a blog platform linking back.**
 
+## Agentic updates (OpenCode in CI)
+
+Workflow: `.github/workflows/agentic-update.yml` — an agent researches the
+latest PQC market developments, edits the MDX pages, validates the build,
+regenerates the PDF, and opens a **review pull request** (never pushes to
+`main` directly). Guardrails for the agent live in `AGENTS.md`.
+
+**One-time setup (required before the first run):**
+
+1. Create/paste your OpenCode Go API key (https://opencode.ai/console) as a
+   repository **secret** named exactly `OPENCODE_API_KEY`:
+   repo *Settings → Secrets and variables → Actions → New repository secret*.
+   Use a dedicated key with a spend limit. Never commit the key, paste it in
+   chat/PRs, or store it as a plain variable (variables are visible).
+2. Optional: set an Actions **variable** `OPENCODE_MODEL`
+   (default `opencode-go/deepseek-v4.1-flash`).
+
+**Running it:**
+
+- Manual: *Actions → Agentic content update (OpenCode) → Run workflow*,
+  paste a research brief (topic, sources to check, sections to update),
+  optionally tick auto-merge.
+- Scheduled: Mondays 03:17 UTC with the default brief.
+
+**Safety:** the job runs with a 60-minute timeout, `persist-credentials: false`
+while the agent works (token is only attached afterwards to push its branch),
+only allow-listed content paths are committed, a failed `npm run build`
+blocks the PR, and a human reviews sources before merging. Until the secret
+exists the workflow fails fast with a setup message and changes nothing.
+
 ## Maintenance
 
 - Re-render the PDF after editing the print source:

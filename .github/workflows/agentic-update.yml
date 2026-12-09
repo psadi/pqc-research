@@ -1,0 +1,179 @@
+# Agentic content update — OpenCode researches the latest PQC market
+# developments, updates the MDX pages, validates the build, and opens a
+# review pull request (it never pushes directly to main).
+#
+# Required repository secret (Settings > Secrets and variables > Actions):
+#   OPENCODE_API_KEY  — your OpenCode Go API key (https://opencode.ai/console).
+#                       Use a dedicated key with a spend limit; never commit it,
+#                       never paste it into code, PR bodies, or logs.
+# Optional repository variable:
+#   OPENCODE_MODEL    — e.g. opencode-go/deepseek-v4.1-flash (default below).
+#
+# Triggers: manually (Actions tab > Run workflow, with a research brief) or
+# weekly on Mondays 03:17 UTC.
+
+name: Agentic content update (OpenCode)
+
+on:
+  workflow_dispatch:
+    inputs:
+      brief:
+        description: "Research brief for the agent (topic, sources, what to update)"
+        required: false
+        default: "Research the latest post-quantum cryptography developments since the last update: NIST standards and deprecation timelines, NSA/CISA deadlines, IETF protocol work (TLS/IPsec/SSH), browser/cloud/vendor PQC rollouts, and any notable attacks or claims. Update the guide and evidence analysis only where a primary or credible source supports a change, with new references linked and numbered."
+      model:
+        description: "OpenCode model (provider/model). Defaults to the OPENCODE_MODEL variable or opencode-go/deepseek-v4.1-flash."
+        required: false
+        default: ""
+      auto_merge:
+        description: "Auto-merge the PR after required checks (needs repo allow auto-merge)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: agentic-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MODEL: ${{ inputs.model || vars.OPENCODE_MODEL || 'opencode-go/deepseek-v4.1-flash' }}
+      BRIEF_INPUT: ${{ inputs.brief }}
+    steps:
+      - name: Checkout (no persisted credentials during agent run)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Resolve research brief (default when scheduled)
+        run: |
+          if [ -n "$BRIEF_INPUT" ]; then
+            printf '%s' "$BRIEF_INPUT" > brief.txt
+          else
+            printf '%s' 'Research the latest post-quantum cryptography developments since the last update: NIST standards and deprecation timelines, NSA/CISA deadlines, IETF protocol work (TLS/IPsec/SSH), browser/cloud/vendor PQC rollouts, and any notable attacks or claims. Update the guide and evidence analysis only where a primary or credible source supports a change, with new references linked and numbered.' > brief.txt
+          fi
+          echo "Brief resolved ($(wc -c < brief.txt) bytes)."
+
+      - name: Check OpenCode secret is configured
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+        run: |
+          if [ -z "$OPENCODE_API_KEY" ]; then
+            echo "::error::OPENCODE_API_KEY secret is not set. Add it under Settings > Secrets and variables > Actions (value: your OpenCode Go API key from https://opencode.ai/console). Do not commit the key anywhere."
+            exit 1
+          fi
+          echo "OpenCode secret present. Model: $MODEL"
+
+      - name: Install OpenCode CLI (pinned)
+        run: |
+          npm install -g @opencode/cli@2.5.0
+          opencode --version
+
+      - name: Run OpenCode agent (research + edit)
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+        run: |
+          {
+            echo "You are the maintainer agent for this Astro + MDX blog. Read AGENTS.md first and follow it exactly (style bans, evidence rules, MDX pitfalls, allowed files)."
+            echo
+            echo "Research brief (also attached as brief.txt):"
+            echo "----------------------------------------"
+            cat brief.txt
+            echo "----------------------------------------"
+            echo
+            echo "Instructions:"
+            echo "1. Research the brief using web search/fetch tools. Prefer primary sources (NIST, NSA/CISA, IETF, company statements). Verify every load-bearing claim; label reported or rumoured items as such; never invent dates, figures, quotes, or URLs."
+            echo "2. Update src/pages/guide.mdx, src/pages/index.mdx and/or post-quantum-cryptography-analysis.md only where the evidence supports a change. Add new sources to the guide bibliography with the next free [S#] numbers and cite them inline."
+            echo "3. If guide content changes, mirror the change in pdf-source/pqc-industry-guide.html."
+            echo "4. Style: English only, no em-dash character (use -), no ', and' or 'and,' constructions, vendor-neutral, minimal diffs. In MDX avoid raw < and braces in prose."
+            echo "5. Run: npm ci && npm run build. Fix any errors you introduced. Do not edit workflows, package files, layouts, or secrets."
+            echo "6. Write AGENT_SUMMARY.md at the repo root: sources consulted (with links), changes per file, deliberate non-changes and why, and anything needing human judgement. Do not commit secrets or scratch files."
+          } > .agentic-prompt.txt
+          opencode run --standalone --auto --model "$MODEL" --title "Agentic PQC content update" --file brief.txt "$(cat .agentic-prompt.txt)"
+
+      - name: Validate site build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Regenerate PDF from print source
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core >/dev/null
+          python3 -m pip install --quiet weasyprint
+          python3 -m weasyprint pdf-source/pqc-industry-guide.html post-quantum-cryptography-industry-guide.pdf
+          cp post-quantum-cryptography-industry-guide.pdf public/
+          echo "PDF regenerated. Pages: $(pdfinfo post-quantum-cryptography-industry-guide.pdf 2>/dev/null | awk '/^Pages/{print $2}')"
+
+      - name: Commit changes to a branch
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/pages src/components post-quantum-cryptography-analysis.md pdf-source README.md public/post-quantum-cryptography-industry-guide.pdf post-quantum-cryptography-industry-guide.pdf
+          if git diff --cached --quiet; then
+            echo "No content changes — nothing to commit."
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          BRANCH="agentic/update-$(date +%Y%m%d-%H%M)"
+          git checkout -b "$BRANCH"
+          git commit -m "content: agentic PQC research update ($(date +%Y-%m-%d))"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          git show --stat --oneline HEAD | head -n 30
+
+      - name: Push branch and open pull request
+        if: steps.commit.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push -u origin "${{ steps.commit.outputs.branch }}"
+          {
+            echo "## Agentic PQC content update"
+            echo
+            echo "Opened by the scheduled/manual **Agentic content update (OpenCode)** workflow — not pushed directly to \`main\`."
+            echo
+            echo "- **Model:** \`$MODEL\`"
+            echo "- **Brief:** $(cat brief.txt)"
+            echo
+            echo "## Agent summary"
+            echo "_(from AGENT_SUMMARY.md in the workflow workspace; see the run logs for the full agent output)_"
+            echo "_(Reviewer: verify each new claim against its linked source before merging.)_"
+            echo
+            echo "## Changed files"
+            echo '```'
+            git diff --name-only origin/main...HEAD
+            echo '```'
+            echo
+            echo "## Reviewer checklist"
+            echo "- [ ] New claims trace to linked primary/credible sources; rumours labelled as such"
+            echo "- [ ] No em-dash characters, no \`, and\` constructions (see AGENTS.md)"
+            echo "- [ ] Bibliography [S#] numbers unique and cited inline"
+            echo "- [ ] PDF regenerated (check the workflow log) or follow-up issued"
+          } > .agentic-pr-body.md
+          gh pr create \
+            --base main \
+            --head "${{ steps.commit.outputs.branch }}" \
+            --title "content: agentic PQC research update ($(date +%Y-%m-%d))" \
+            --body-file .agentic-pr-body.md
+          if [ "${{ inputs.auto_merge }}" = "true" ]; then
+            PR_URL="$(gh pr view "${{ steps.commit.outputs.branch }}" --json url --jq .url)"
+            gh pr merge --auto --squash "$PR_URL" || echo "::warning::Auto-merge could not be enabled (repo setting or required checks). PR left open for review."
+          fi
