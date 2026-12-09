@@ -68,6 +68,11 @@ edition already on the site. Rules:
   URL, or a near-duplicate graph node.
 - New heading, `[S#]` key, source URL, or graph node only when the index
   shows no equivalent. New graph nodes need why-labelled edges.
+- Web research tooling: CI installs the Firecrawl skill (`firecrawl/skills`)
+  plus the `firecrawl-cli` package for OpenCode. Use it when
+  `firecrawl --status` shows auth (or the keyless tier works); on auth or
+  credit errors, fall back to the built-in websearch/webfetch tools. Save
+  scrape outputs under `.firecrawl/` (scratch, never committed).
 - Before finishing, run `python3 scripts/check-dedupe.py`. It fails on
   duplicate heading titles/slugs per page, duplicate `[S#]` keys or source
   URLs, and duplicate/dangling graph nodes or edges. Fix failures; do not

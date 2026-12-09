@@ -117,8 +117,11 @@ Standing verdicts (change only on tier 1–3 evidence):
   secrets. The key is scoped to the agent step, with a spend limit set by
   the owner in the OpenCode console.
 - Model: `OPENCODE_MODEL` variable, default
-  `opencode-go/muse-ember-1.1-free`. Tool versions (Node, OpenCode) are
-  pinned in `mise.toml` and installed in CI via `jdx/mise-action`.
+  `opencode-go/muse-ember-1.1-free` (free model). Tool versions (Node,
+  OpenCode, Python) are pinned in `mise.toml` and installed in CI via
+  `jdx/mise-action`. Optional secret `FIRECRAWL_API_KEY` enables the
+  Firecrawl skill/CLI for deep web research in the agent step; without it
+  the agent falls back to built-in web tools.
 - Blast radius: the agent runs with `persist-credentials: false`; the
   workflow token is attached only afterwards to push one branch named
   `agentic/update-YYYYMMDD-HHMM`. Nothing pushes to `main` directly.

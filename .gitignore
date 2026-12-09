@@ -4,5 +4,6 @@ dist/
 .desloppify/*
 !.desloppify/config.json
 .content-index.json
+.firecrawl/
 
 __pycache__/
