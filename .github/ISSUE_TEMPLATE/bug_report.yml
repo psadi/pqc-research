@@ -1,0 +1,34 @@
+name: Bug or correction
+description: Report a wrong claim, stale fact, or broken link on the site
+title: "Correction: "
+labels: ["bug"]
+body:
+  - type: input
+    id: page-section
+    attributes:
+      label: Page plus section
+      description: e.g. Industry Guide, Layer 4 - Identity and PKI
+      placeholder: Guide / References / Evidence Analysis + heading
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or stale
+      description: Quote the current wording, then say what should change.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source link
+      description: NIST, NSA/CISA, IETF, standards body, or the organisation statement that proves the correction. See spec.md section 4 for the source hierarchy.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix (optional)
+      description: Your proposed replacement wording, if you have one.
+    required: false
