@@ -319,6 +319,56 @@ Synthesis of NIST IR 8547, CNSA 2.0 FAQ, NCSC/BSI/ANSSI/ASD guidance as summaris
 - [ ] Every fixed-root device classified: updatable / gateway-wrapped / funded replacement - with dates.
 - [ ] Procurement template updated: PQC roadmap, agility, CBOM, validation evidence, change notification.
 
+## Appendix C - Terms, attribution and credits
+
+This guide is a synthesis written in its own words from the referred materials credited below. The original authors and publishers retain full credit for their work. Every factual claim traces to a numbered source on the [References](/pqs-research/references/) page - follow those links for the authoritative originals, and cite the originals (not this guide) when you reuse a fact, figure, or quote.
+
+### C1. Terms used in this guide
+
+| Term | Plain meaning |
+|---|---|
+| PQC | Post-quantum cryptography. New encryption maths designed to resist quantum and classical computers. Runs as ordinary software on existing machines. |
+| CRQC | Cryptographically relevant quantum computer. A quantum machine big enough plus stable enough to break RSA or ECC in practice. No such machine is public today. |
+| Q-Day | Shorthand for the day a CRQC first works. The date is unknown. Forecasts cluster in the 2030s, so plan on official deadlines instead. |
+| Shor algorithm | Quantum method that factors numbers plus solves ECC discrete logs in polynomial time on a large fault-tolerant machine. |
+| Grover algorithm | Quantum search speedup. It halves effective key strength instead of breaking AES outright, so AES-256 stays comfortable. |
+| ML-KEM (FIPS 203) | NIST standard for secret sharing (key exchange), based on module lattices. |
+| ML-DSA (FIPS 204) | NIST standard for digital signatures, based on module lattices. |
+| SLH-DSA (FIPS 205) | Hash-based backup signatures. Tiny public keys, very large signatures, slow signing. |
+| HQC | Code-based backup key exchange selected by NIST in 2025. The FIPS standard is not yet published. |
+| FN-DSA (Falcon) | Compact lattice signatures selected by NIST. The FIPS standard is still in development. |
+| Hybrid | Classical plus PQC algorithms in one handshake. Secure if at least one half holds. |
+| Forward secrecy | Stealing a long-term server key later does not unlock recorded past sessions. Handshake design (ephemeral keys) provides it. |
+| HNDL / SNDL | Harvest now, decrypt later (store now, decrypt later). Record ciphertext today, read it once a CRQC exists. |
+| CBOM | Crypto bill of materials. A complete inventory of algorithms, keys, certificates, libraries, owners plus data lifetimes. |
+| Crypto-agility | Ability to swap algorithms by configuration update instead of rearchitecture. Rehearse the swap before you need it. |
+| CNSA 2.0 | NSA algorithm suite for US national security systems. Pure ML-KEM-1024 plus ML-DSA-87 profiles, LMS/XMSS for firmware signing. |
+| PPK | Post-quantum pre-shared key mixed into IKEv2 key derivation (RFC 8784). Interim IPsec protection with no handshake growth. |
+| KEM | Key encapsulation mechanism. The ML-KEM style way to agree a secret without Diffie-Hellman exchange. |
+| ClientHello / MTU | The TLS opening message / largest single Ethernet packet (usually 1500 bytes). Hybrid key shares can exceed it, so the message fragments across packets. |
+
+### C2. Attribution - original authors and publishers
+
+✓ = primary source. Video and reporting credits are labelled as such.
+
+| Source or author | Material drawn on | Original |
+|---|---|---|
+| ✓ NIST PQC team | FIPS 203/204/205, IR 8547 transition plan, 3 Dec 2026 statement, migration guidance | [nist.gov/pqc](https://www.nist.gov/pqc) |
+| ✓ NSA, CISA, ONCD | Joint statement of 2 Dec 2026, CNSA 2.0 suite plus FAQ, Immediate Actions advisory | [CISA statement](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) |
+| ✓ Anthropic | Lattice research papers (Nov 2026), Mythos cryptanalysis research (Jul 2026), Dec 2026 statements, harness guidance | [anthropic.com/news](https://www.anthropic.com/news/joint-statement-cryptography) |
+| ✓ OpenAI | Joint cryptography statement with Anthropic (5 Dec 2026) | [openai.com](https://openai.com/index/joint-statement-recent-advances-cryptography/) |
+| ✓ Google Cloud, Chris Betz (CISO) | Enterprise PQC preparation roadmap plus customer capabilities (4 Dec 2026) | [cloud.google.com](https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now) |
+| Zscaler engineering authors: Satish Madraju, Brendon Macaraeg, Yaroslav Rosomakho, Vivek Ganti, Ismeet Singh | PQC visibility logging, hybrid inline inspection, handshake fragmentation, IPsec PPK, key exchange explainer, white paper *Challenges and Opportunities* (vendor material, generalised in prose) | [Zscaler PQC](https://www.zscaler.com/zpedia/what-is-post-quantum-cryptography-pqc) |
+| Palo Alto Networks Cyberpedia + Unit 42 | NIST PQC standards explainer, global policy comparison, readiness checklists | [paloaltonetworks.in/cyberpedia](https://www.paloaltonetworks.in/cyberpedia/pqc-standards) |
+| ✓ IETF RFC authors/editors | RFC 10024 hybrid TLS, RFC 8784 IKEv2 PPK, RFC 9980 OpenPGP PQC | [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc10024) |
+| ✓ Cryptography Incident Review Group (CIRG) | Expert assessment of Anthropic lattice results (30 Nov 2026) | [cirg.org/statements/1](https://cirg.org/statements/1/) |
+| ✓ Craig Gidney (Google Quantum AI) | RSA-2048 quantum resource estimates (2019 journal version, 2025 preprint) | [arXiv 2505.15917](https://arxiv.org/abs/2505.15917) |
+| Stephen Weis; Eric Lu | Classical factoring records RSA-896 (Sep 2026) plus RSA-260 (Sep 2026) | [saweis.net](https://saweis.net/posts/rsa-896.html) |
+| Video creators: Fireship; KryptoMindz Technologies; Anastasia Marchenkova; Palo Alto Networks | Annotated videos in the Watch section (explainers only, checked against primary sources) | [Watch section](#watch---videos-on-the-december-2026-rsa-scare-annotated) |
+| Reporting: Reuters, TechCrunch, The Verge, New York Times, Nature | Contemporaneous coverage of Dec 2026 events, used only where labelled reported | [References](/pqs-research/references/) |
+
+Trademarks belong to their owners. This guide paraphrases and synthesises the referred materials above. Where any summary here differs from an original, the original wins - follow the link and cite it.
+
 ## Sources and further reading
 
 All numbered references [S1]-[S28] cited in this guide live on their own page: [References](/pqs-research/references/). Keep that tab open when fact-checking any claim here - verdicts, deadlines and figures each trace to the numbered source cited beside them.

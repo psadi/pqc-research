@@ -372,6 +372,50 @@ PQC is ordinary software maths running on today's computers. Quantum key distrib
 <div class="callout"><span class="t">How to cite videos in your own writing</span>
 Link the video <em>and</em> the primary source it discusses (e.g., Fireship [S21] → Anthropic/OpenAI statement [S12] → NSA/CISA statement [S8]). A video title like “Did AI just crack…?” is a question engineered for clicks; the answer inside is usually “no - here is the evidence trail.” Repeating the title without the answer is how the December rumour propagated in the first place.</div>
 
+<h2>Appendix C - Terms, attribution and credits</h2>
+<p>This guide is a synthesis written in its own words from the referred materials credited below. The original authors and publishers retain full credit for their work. Every factual claim traces to a numbered source in the bibliography at the back of this PDF (and on the References tab of the web edition). Cite the originals, not this guide, when you reuse a fact, figure, or quote.</p>
+<h3>C1. Terms used in this guide</h3>
+<table>
+<tr><th>Term</th><th>Plain meaning</th></tr>
+<tr><td>PQC</td><td>Post-quantum cryptography. New encryption maths designed to resist quantum and classical computers. Runs as ordinary software on existing machines.</td></tr>
+<tr><td>CRQC</td><td>Cryptographically relevant quantum computer. A quantum machine big enough plus stable enough to break RSA or ECC in practice. No such machine is public today.</td></tr>
+<tr><td>Q-Day</td><td>Shorthand for the day a CRQC first works. The date is unknown. Forecasts cluster in the 2030s, so plan on official deadlines instead.</td></tr>
+<tr><td>Shor algorithm</td><td>Quantum method that factors numbers plus solves ECC discrete logs in polynomial time on a large fault-tolerant machine.</td></tr>
+<tr><td>Grover algorithm</td><td>Quantum search speedup. It halves effective key strength instead of breaking AES outright, so AES-256 stays comfortable.</td></tr>
+<tr><td>ML-KEM (FIPS 203)</td><td>NIST standard for secret sharing (key exchange), based on module lattices.</td></tr>
+<tr><td>ML-DSA (FIPS 204)</td><td>NIST standard for digital signatures, based on module lattices.</td></tr>
+<tr><td>SLH-DSA (FIPS 205)</td><td>Hash-based backup signatures. Tiny public keys, very large signatures, slow signing.</td></tr>
+<tr><td>HQC</td><td>Code-based backup key exchange selected by NIST in 2025. The FIPS standard is not yet published.</td></tr>
+<tr><td>FN-DSA (Falcon)</td><td>Compact lattice signatures selected by NIST. The FIPS standard is still in development.</td></tr>
+<tr><td>Hybrid</td><td>Classical plus PQC algorithms in one handshake. Secure if at least one half holds.</td></tr>
+<tr><td>Forward secrecy</td><td>Stealing a long-term server key later does not unlock recorded past sessions. Handshake design (ephemeral keys) provides it.</td></tr>
+<tr><td>HNDL / SNDL</td><td>Harvest now, decrypt later (store now, decrypt later). Record ciphertext today, read it once a CRQC exists.</td></tr>
+<tr><td>CBOM</td><td>Crypto bill of materials. A complete inventory of algorithms, keys, certificates, libraries, owners plus data lifetimes.</td></tr>
+<tr><td>Crypto-agility</td><td>Ability to swap algorithms by configuration update instead of rearchitecture. Rehearse the swap before you need it.</td></tr>
+<tr><td>CNSA 2.0</td><td>NSA algorithm suite for US national security systems. Pure ML-KEM-1024 plus ML-DSA-87 profiles, LMS/XMSS for firmware signing.</td></tr>
+<tr><td>PPK</td><td>Post-quantum pre-shared key mixed into IKEv2 key derivation (RFC 8784). Interim IPsec protection with no handshake growth.</td></tr>
+<tr><td>KEM</td><td>Key encapsulation mechanism. The ML-KEM style way to agree a secret without Diffie-Hellman exchange.</td></tr>
+<tr><td>ClientHello / MTU</td><td>The TLS opening message / largest single Ethernet packet (usually 1500 bytes). Hybrid key shares can exceed it, so the message fragments across packets.</td></tr>
+</table>
+<h3>C2. Attribution - original authors and publishers</h3>
+<p>✓ = primary source. Video plus reporting credits are labelled as such.</p>
+<table>
+<tr><th>Source or author</th><th>Material drawn on</th><th>Original</th></tr>
+<tr><td>✓ NIST PQC team</td><td>FIPS 203/204/205, IR 8547 transition plan, 3 Dec 2026 statement, migration guidance</td><td><a href="https://www.nist.gov/pqc">nist.gov/pqc</a></td></tr>
+<tr><td>✓ NSA, CISA, ONCD</td><td>Joint statement of 2 Dec 2026, CNSA 2.0 suite plus FAQ, Immediate Actions advisory</td><td><a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">CISA statement</a></td></tr>
+<tr><td>✓ Anthropic</td><td>Lattice research papers (Nov 2026), Mythos cryptanalysis research (Jul 2026), Dec 2026 statements, harness guidance</td><td><a href="https://www.anthropic.com/news/joint-statement-cryptography">anthropic.com/news</a></td></tr>
+<tr><td>✓ OpenAI</td><td>Joint cryptography statement with Anthropic (5 Dec 2026)</td><td><a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">openai.com</a></td></tr>
+<tr><td>✓ Google Cloud, Chris Betz (CISO)</td><td>Enterprise PQC preparation roadmap plus customer capabilities (4 Dec 2026)</td><td><a href="https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now">cloud.google.com</a></td></tr>
+<tr><td>Zscaler engineering authors: Satish Madraju, Brendon Macaraeg, Yaroslav Rosomakho, Vivek Ganti, Ismeet Singh</td><td>PQC visibility logging, hybrid inline inspection, handshake fragmentation, IPsec PPK, key exchange explainer, white paper (vendor material, generalised in prose)</td><td><a href="https://www.zscaler.com/zpedia/what-is-post-quantum-cryptography-pqc">Zscaler PQC</a></td></tr>
+<tr><td>Palo Alto Networks Cyberpedia + Unit 42</td><td>NIST PQC standards explainer, global policy comparison, readiness checklists</td><td><a href="https://www.paloaltonetworks.in/cyberpedia/pqc-standards">paloaltonetworks.in/cyberpedia</a></td></tr>
+<tr><td>✓ IETF RFC authors/editors</td><td>RFC 10024 hybrid TLS, RFC 8784 IKEv2 PPK, RFC 9980 OpenPGP PQC</td><td><a href="https://www.rfc-editor.org/rfc/rfc10024">rfc-editor.org</a></td></tr>
+<tr><td>✓ Cryptography Incident Review Group (CIRG)</td><td>Expert assessment of Anthropic lattice results (30 Nov 2026)</td><td><a href="https://cirg.org/statements/1/">cirg.org/statements/1</a></td></tr>
+<tr><td>✓ Craig Gidney (Google Quantum AI)</td><td>RSA-2048 quantum resource estimates (2019 journal version, 2025 preprint)</td><td><a href="https://arxiv.org/abs/2505.15917">arXiv 2505.15917</a></td></tr>
+<tr><td>Stephen Weis; Eric Lu</td><td>Classical factoring records RSA-896 (Sep 2026) plus RSA-260 (Sep 2026)</td><td><a href="https://saweis.net/posts/rsa-896.html">saweis.net</a></td></tr>
+<tr><td>Video creators: Fireship; KryptoMindz Technologies; Anastasia Marchenkova; Palo Alto Networks</td><td>Annotated videos in the Watch section (explainers only, checked against primary sources)</td><td><a href="https://www.youtube.com/watch?v=_uakNjlJ718">Watch section videos</a></td></tr>
+<tr><td>Reporting: Reuters, TechCrunch, The Verge, New York Times, Nature</td><td>Contemporaneous coverage of Dec 2026 events, used only where labelled reported</td><td>Bibliography at the back of this PDF</td></tr>
+</table>
+<p>Trademarks belong to their owners. This guide paraphrases and synthesises the referred materials above. Where any summary here differs from an original, the original wins - follow the link and cite it.</p>
 <h2>Sources and further reading</h2>
 <p><small>Numbering matches in-text citations. Vendor blogs are cited for published engineering experience; product capabilities should be re-verified with the vendor. All links accessed December 2026.</small></p>
 <ol class="refs">
