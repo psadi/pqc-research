@@ -3,3 +3,5 @@ dist/
 .astro/
 .desloppify/
 .content-index.json
+
+__pycache__/
