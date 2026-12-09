@@ -103,7 +103,11 @@ jobs:
           else:
               mode = "keyless (rate-limited search/scrape/parse only)"
           cfg = {"$schema": "https://opencode.ai/config.json", "mcp": {"servers": {"firecrawl": server}}}
-          pathlib.Path("opencode.json").write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+          # NOTE: opencode 2.4.x discovers project MCP config under
+          # .opencode/opencode.json, not a root opencode.json (verified live).
+          out = pathlib.Path(".opencode/opencode.json")
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
           print(f"firecrawl MCP configured: {server['url']} mode={mode}")
           PY
           opencode mcp list 2>&1 | head -n 20 || true

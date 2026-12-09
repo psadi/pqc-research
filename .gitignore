@@ -6,5 +6,6 @@ dist/
 .content-index.json
 .firecrawl/
 /opencode.json
+/.opencode/opencode.json
 
 __pycache__/
