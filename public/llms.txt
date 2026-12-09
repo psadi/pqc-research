@@ -14,7 +14,7 @@ verified, reported and debunked material - preserve those labels when quoting.
 - [Home](https://psadi.github.io/pqc-research/): landing page with entry points to the guide, evidence analysis, videos and PDFs.
 - [Industry Guide](https://psadi.github.io/pqc-research/guide/): main post - developments, algorithms, layer stack, handshake sizes, enablement steps, network operations, myths vs facts, annotated videos, appendices with rollout checklists, terms and attribution.
 - [Evidence Analysis](https://psadi.github.io/pqc-research/analysis/): claim-by-claim fact check - RSA factoring records (RSA-250/260/896), quantum resource estimates (Gidney 2019/2025), Anthropic/OpenAI December 2026 findings, the harness-claim post-mortem, attack record (Salt Typhoon, implementation CVEs).
-- [References](https://psadi.github.io/pqc-research/references/): full bibliography [S1]-[S28] with direct original-source links.
+- [References](https://psadi.github.io/pqc-research/references/): full grouped bibliography - guide keys [S1]-[S28] plus evidence-analysis keys [A1]-[A51] on one page, with direct original-source links. Duplicate URLs share one entry.
 - [Knowledge Graph](https://psadi.github.io/pqc-research/graph/): interactive graph of concepts, algorithms, sources, events and verdicts with labelled why-edges. Drag, search, filter by type, click a node for detail and neighbours.
 
 ## PDF editions (text-selectable)
@@ -48,4 +48,4 @@ verified, reported and debunked material - preserve those labels when quoting.
 ## Citation guidance
 
 Cite the original sources linked from the References page, not this index.
-Bibliography numbering [S1]-[S28] matches the Industry Guide.
+Bibliography numbering: [S1]-[S28] matches the Industry Guide; [A1]-[A51] covers evidence-analysis-only sources on the same References page.

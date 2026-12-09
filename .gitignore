@@ -9,3 +9,5 @@ dist/
 /.opencode/opencode.json
 
 __pycache__/
+
+AUDIT_REPORT.md

@@ -66,7 +66,7 @@ def references_of(path: pathlib.Path):
         return []
     text = path.read_text(encoding="utf-8")
     items = []
-    for m in re.finditer(r"^-\s+\*\*\[(S\d+)\]\s*(.*?)(?=^\-\s+\*\*\[|\Z)", text, flags=re.M | re.S):
+    for m in re.finditer(r"^-\s+\*\*\[((?:S|A)\d+)\]\s*(.*?)(?=^\-\s+\*\*\[|\Z)", text, flags=re.M | re.S):
         body = re.sub(r"\s+", " ", m.group(2)).strip()
         urls = re.findall(r"https?://[^\s)]+", body)
         items.append({"key": m.group(1), "title": body[:120], "urls": urls})

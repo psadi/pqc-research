@@ -119,8 +119,10 @@ Mechanics that prevent the known failure modes:
   Headlines plus market moves plus video titles never move a verdict alone.
 - **Bibliography discipline:** `[S#]` numbers are stable once published.
   New sources take the next free number. Never renumber, never reuse a
-  retired number, never cite the same URL under two keys. The dedupe
-  checker enforces this - do not work around it.
+  retired number, never cite the same URL under two keys. Evidence-analysis
+  sources use [A#] keys on the same References page under the same rule.
+  The dedupe checker enforces this for both key families - do not work
+  around it.
 - **Videos:** verify the video exists at the stated URL first. Record
   channel, date, what it is good for, plus known errors or dated numbers.
   Note pre-existing guide inaccuracies a video exposes as follow-ups in the
