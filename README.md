@@ -102,17 +102,17 @@ before the push, in the same job). Guardrails for the agent live in `AGENTS.md`.
   paste a research brief (topic, sources to check, sections to update),
   optionally tick auto-merge.
 - Scheduled: Mondays 03:17 UTC with the default brief.
-- Code health: the Desloppify workflow (`.github/workflows/desloppify.yml`)
-  runs the mechanical CI profile on push/PR/weekly, uploads the scorecard,
-  and can enforce an objective-score gate via repo variable
-  `DESLOPPIFY_GATE=true` (threshold `DESLOPPIFY_MIN_OBJECTIVE`, default 75).
-  Local loop: `mise run desloppify`.
+- Code health: Desloppify runs **locally only** (`mise run desloppify`).
+  There is no Desloppify CI workflow on GitHub; local state under
+  `.desloppify/` plus the project skill under `.opencode/skills/desloppify/`
+  are gitignored and never committed.
 
 **Safety:** the job runs with a 60-minute timeout, `persist-credentials: false`
-while the agent works (token is only attached afterwards to push its branch),
-only allow-listed content paths are committed, a failed `npm run build`
-blocks the PR, and a human reviews sources before merging. Until the secret
-exists the workflow fails fast with a setup message and changes nothing.
+while the agent works (token is only attached afterwards for the direct push
+to `main`), only allow-listed content paths are committed, and a failed
+build, dedupe check, or summary gate blocks the push. Until the
+`OPENCODE_API_KEY` secret exists the workflow fails fast with a setup
+message and changes nothing.
 
 ## Related projects (GitHub only, not on the website)
 

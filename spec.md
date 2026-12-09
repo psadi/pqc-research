@@ -136,9 +136,9 @@ Standing verdicts (change only on tier 1–3 evidence):
   `npm run build` passes, content dedupe check passes (no duplicate
   headings, bibliography keys/URLs, or graph nodes - see
   `scripts/check-dedupe.py`, fed by `scripts/content-index.py`), PDF
-  regenerated, allow-listed paths only. Desloppify CI
-  (`.github/workflows/desloppify.yml`, mechanical profile) runs on push/PR
-  and gates on the objective score when `DESLOPPIFY_GATE=true`.
+  regenerated, allow-listed paths only. Desloppify is local-only by owner
+  decision (`mise run desloppify`): no CI workflow, no tracked state under
+  `.desloppify/` or `.opencode/skills/desloppify/`.
 - Output: one direct commit on `main`, with the agent summary and
   changed-file list in the job summary. No pull request.
 - Failure behaviour: missing secret → fast fail with setup instructions, no
