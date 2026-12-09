@@ -143,3 +143,39 @@ the scroll-spy TOC for a gloss that belongs in the opening line.
 page. The home page pitches plain language to everyone landing from
 search. Exempting the front door undermines the promise made in the title
 plus lede.
+
+## PDF editions are generated into public/ only, guide PDF from the built page
+
+**Id:** 350b0a06-be71-444b-adc3-abc2c30f314f
+**Type:** decision
+**Status:** active
+**Evidence:** confirmed
+**Source:** repo hygiene pass, 10 Dec 2026 (build-pdfs.py generation spike plus visual QA of cover, figures, tables, video cards)
+**Revisit when:** the built-page markup grows print-hostile structure, or a second hand-authored PDF edition joins the guide
+
+**Decision:** PDF builds write only into `public/` (the site-served copies);
+the duplicate repo-root PDFs are retired. The guide PDF body generates
+from the built MDX page (`dist/guide/index.html`) inside
+`scripts/build-pdfs.py`, prepending the print cover plus a generated
+contents list from `pdf-source/pqc-industry-guide.html`, which now keeps
+only CSS plus cover as a print template. `mise run pdf` is self-contained:
+it pip-installs the pinned `requirements.txt` plus runs `npm run build`
+before generating. The agentic workflow churn guard now watches guide plus
+component sources, so the guide PDF regenerates whenever they change.
+
+**Reason:** hand-mirroring guide text plus inline figure SVGs into a second
+HTML file taxed every change twice (31 figure mirrors in one session) plus
+drifted silently. Generation makes web plus PDF parity automatic. Single
+public copies halve tracked-binary churn in git history. Pinned
+requirements end the undocumented system-python dependency.
+
+**Rejected alternative:** keep hand-mirrored PDF source. Full design control
+per page, at permanent double-edit cost plus drift risk.
+
+**Rejected alternative:** drop the PDFs entirely. The three editions are a
+core content surface readers download; the website alone loses the
+shareable print artefact.
+
+**Rejected alternative:** keep repo-root duplicate PDFs. GitHub blob views
+of the root copies were the only benefit, outweighed by doubled binary
+churn on every rebuild.

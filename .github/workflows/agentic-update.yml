@@ -134,7 +134,7 @@ jobs:
             echo "Instructions:"
             echo "1. Research the brief using web search/fetch tools. Prefer primary sources (NIST, NSA/CISA, IETF, company statements). Verify every load-bearing claim; label reported or rumoured items as such; never invent dates, figures, quotes, or URLs."
             echo "2. Update src/pages/guide.mdx, src/pages/index.mdx and/or post-quantum-cryptography-analysis.md only where the evidence supports a change. Add new sources to the guide bibliography with the next free [S#] numbers and cite them inline."
-            echo "3. If guide content changes, mirror the change in pdf-source/pqc-industry-guide.html."
+            echo "3. Guide PDF generates from the built page - no manual PDF mirroring needed."
             echo "4. Style: English only, no em-dash character (use -), no ', and' or 'and,' constructions, vendor-neutral, minimal diffs. In MDX avoid raw < and braces in prose."
             echo "5. Run: npm ci && npm run build. Fix any errors you introduced. Do not edit workflows, package files, layouts, or secrets."
             echo "6. Write AGENT_SUMMARY.md at the repo root: sources consulted (with links), changes per file, deliberate non-changes and why, and anything needing human judgement. Do not commit secrets or scratch files."
@@ -192,7 +192,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Avoid byte-only PDF churn: keep regenerated PDFs only when a PDF source changed this run
-          if git diff --quiet -- pdf-source/pqc-industry-guide.html pdf-source/executive-brief.html post-quantum-cryptography-analysis.md; then
+          if git diff --quiet -- src/pages/guide.mdx src/components pdf-source/pqc-industry-guide.html pdf-source/executive-brief.html post-quantum-cryptography-analysis.md; then
             git checkout -- public/post-quantum-cryptography-industry-guide.pdf public/post-quantum-cryptography-executive-brief.pdf public/post-quantum-cryptography-analysis.pdf 2>/dev/null || true
             echo "PDF sources unchanged - restored committed PDFs (no byte churn)."
           fi

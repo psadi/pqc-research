@@ -58,8 +58,8 @@ Content surfaces that must stay in sync:
   Built only by `mise run pdf` (`scripts/build-pdfs.py`) from
   `pdf-source/pqc-industry-guide.html`, `pdf-source/executive-brief.html`,
   plus `post-quantum-cryptography-analysis.md`. Outputs land in the repo
-  `public/` only. Never hand-edit a PDF. If guide MDX changes, mirror
-  it in the guide PDF source. If a verdict or deadline changes, update the
+  `public/` only. Never hand-edit a PDF. The guide PDF generates from
+  the built MDX page, so guide edits flow through automatically. If a verdict or deadline changes, update the
   executive brief too. The analysis PDF rebuilds from Markdown alone.
 - **Machine-readability:** `public/llms.txt`, `public/robots.txt`,
   sitemap (Astro integration), `/search-index.json`, `/graph.json`.
@@ -222,7 +222,7 @@ already exists". Rules:
   verdict = update the claim node description plus its edges in the same
   run. Run the dedupe checker - it validates ids, labels, endpoints, and
   duplicate edges.
-- PDF parity: guide MDX and guide PDF source carry the same claims.
+- PDF parity: the guide PDF generates from the built guide page, so parity is automatic. Executive brief stays hand-authored - sync verdicts plus deadlines manually.
   Executive brief carries verdicts plus deadlines - update it when either
   changes. Analysis PDF follows the analysis Markdown automatically.
 - Before finishing, run `python3 scripts/check-dedupe.py`. It fails on
@@ -243,7 +243,7 @@ already exists". Rules:
 - Shared slug logic lives in `src/lib/headings.ts`. Never copy a second
   slugifier into a page. One factory instance per document.
 - Figure SVGs are extracted components. Edit diagram data in the component
-  plus the mirrored PDF-source SVG in the same change.
+  plus the mirrored PDF-source SVG in the same change. Guide figure edits flow into the PDF on the next `mise run pdf` (generation reads the built page).
 - `src/pages/search-index.json.ts` resolves source files from the project
   root at build time. Keep its candidate-path fallback intact when editing.
 

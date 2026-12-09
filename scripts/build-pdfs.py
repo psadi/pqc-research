@@ -30,6 +30,58 @@ def build_from_html(source: pathlib.Path, out_name: str) -> pathlib.Path:
     return out
 
 
+GUIDE_EXTRA_CSS = """
+.video-card { border: 0.8pt solid #c9d6e2; border-radius: 2.5mm; padding: 4mm; margin: 4mm 0; page-break-inside: avoid; }
+.video-card img { max-width: 38mm; }
+.fig svg { width: 100%; }
+"""
+
+
+def build_guide_pdf() -> pathlib.Path:
+    """Generate the guide PDF from the built MDX page (dist/guide/index.html).
+
+    The brief PDF stays hand-authored HTML; the guide body now comes from the
+    same rendered markup as the website, so web plus PDF parity is automatic.
+    Run `npm run build` first (mise run pdf does this). The template file
+    pdf-source/pqc-industry-guide.html supplies only the print CSS plus cover.
+    """
+    import re
+
+    dist_page = ROOT / "dist" / "guide" / "index.html"
+    if not dist_page.exists():
+        raise SystemExit("dist/guide/index.html missing - run `npm run build` first (mise run pdf does).")
+    template = (ROOT / "pdf-source" / "pqc-industry-guide.html").read_text(encoding="utf-8")
+    css = re.search(r"<style>(.*?)</style>", template, re.S).group(1)
+    cover_start = template.index('<div class="cover">')
+    cover_end = template.index("<h2>Contents</h2>") if "<h2>Contents</h2>" in template else template.index("</body>")
+    cover = template[cover_start:cover_end].rstrip()
+
+    page = dist_page.read_text(encoding="utf-8")
+    main = re.search(r"<main>(.*?)</main>", page, re.S).group(1)
+    # Drop web-only chrome that lives inside <main>: breadcrumb plus mobile TOC.
+    main = re.sub(r'<nav class="crumbs".*?</nav>', "", main, flags=re.S)
+    main = re.sub(r'<details class="toc-mobile".*?</details>', "", main, flags=re.S)
+    main = re.sub(r"<script.*?</script>", "", main, flags=re.S)
+
+    toc_items = "".join(
+        f"<li>{re.sub(r'^\d+\.\s*', '', re.sub(r'<[^>]+>', '', h).strip())}</li>"
+        for h in re.findall(r"<h2[^>]*>(.*?)</h2>", main, re.S)
+    )
+    contents = f"<h2>Contents</h2><ol>{toc_items}</ol>"
+
+    doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Post-Quantum Cryptography: A Plain-Language Guide for Industry</title>
+<style>{css}{GUIDE_EXTRA_CSS}</style></head><body>
+{cover}
+{contents}
+{main}
+</body></html>"""
+    out = PUBLIC / GUIDE_PDF
+    HTML(string=doc, base_url=str(ROOT / "dist")).write_pdf(str(out))
+    print(f"built {GUIDE_PDF} ({out.stat().st_size // 1024} KB)")
+    return out
+
+
 ANALYSIS_CSS = """
 @page { size: A4; margin: 18mm 16mm 18mm 16mm;
   @bottom-left { content: "PQC - Readiness, Where We Are - Evidence Analysis"; font-size: 8pt; color: #61748a; }
@@ -72,7 +124,7 @@ def build_analysis_pdf() -> pathlib.Path:
 
 
 if __name__ == "__main__":
-    build_from_html(ROOT / "pdf-source" / "pqc-industry-guide.html", GUIDE_PDF)
+    build_guide_pdf()
     build_from_html(ROOT / "pdf-source" / "executive-brief.html", BRIEF_PDF)
     build_analysis_pdf()
     print("All PDF editions built into public/.")

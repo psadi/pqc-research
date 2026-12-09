@@ -24,7 +24,7 @@ run = "npm run preview"
 
 [tasks.pdf]
 description = "Rebuild all three PDF editions into public/ (pip-installs requirements.txt into the mise python env; Linux also needs libpango system libraries)"
-run = "python3 -m pip install -q -r requirements.txt && python3 scripts/build-pdfs.py"
+run = "python3 -m pip install -q -r requirements.txt && npm run build && python3 scripts/build-pdfs.py"
 
 [tasks.check]
 description = "Build plus style greps from AGENTS.md (no em dash, no comma-and in content)"
