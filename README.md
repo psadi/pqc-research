@@ -114,6 +114,31 @@ only allow-listed content paths are committed, a failed `npm run build`
 blocks the PR, and a human reviews sources before merging. Until the secret
 exists the workflow fails fast with a setup message and changes nothing.
 
+## Related projects (GitHub only, not on the website)
+
+Comparable efforts this site learns from and links to. No content is copied
+from them; primary sources discovered through them are collated into the
+References page with per-entry credit.
+
+- [Frontier Signal](https://github.com/raybeecham/quantum-research-scout) -
+  emerging-technology intelligence desk with hourly collection plus patents
+  and federal tracking.
+- [FBK PQC-KB](https://aleph.fbk.eu/pqc-kb/) - primer structured by maths,
+  standards, transition.
+- [PQDB](https://github.com/Fraunhofer-AISEC/pqdb) - scheme properties
+  database (security level, standardisation status, efficiency).
+- [PQ Today knowledge graph](https://www.pqctoday.com/navigate) - hub
+  records with declared relationships at scale.
+- [Paper Signal](https://github.com/Agus76677/paper-signal) - daily PQC
+  hardware plus FHE paper cards with a permanent dedupe ledger.
+- [PQC Research Hub](https://github.com/mrsarthi/PQC-ResearchHub) - team
+  lab notebook (Next.js, Postgres, scoped agent MCP) for long-term PQC
+  research projects.
+- [Awesome PQC](https://github.com/AI-in-Transportation-Lab/awesome-pqc) -
+  curated paper/implementation list, bot-updated daily.
+- [Antelope PQC Research](https://github.com/includenull/antelope-pqc-research) -
+  focused notes on Antelope cryptography plus upgrade paths.
+
 ## License and analytics
 
 - **Content:** CC BY 4.0 with attribution (`LICENSE-CONTENT.md`).

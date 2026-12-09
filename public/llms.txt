@@ -15,19 +15,8 @@ verified, reported and debunked material - preserve those labels when quoting.
 - [Industry Guide](https://psadi.github.io/pqc-research/guide/): main post - developments, algorithms, layer stack, handshake sizes, enablement steps, network operations, myths vs facts, annotated videos, appendices with rollout checklists, terms and attribution.
 - [Evidence Analysis](https://psadi.github.io/pqc-research/analysis/): claim-by-claim fact check - RSA factoring records (RSA-250/260/896), quantum resource estimates (Gidney 2019/2025), Anthropic/OpenAI December 2026 findings, the harness-claim post-mortem, attack record (Salt Typhoon, implementation CVEs).
 - [References](https://psadi.github.io/pqc-research/references/): full grouped bibliography - guide keys [S1]-[S36] plus evidence-analysis keys [A1]-[A51] on one page, with direct original-source links. Duplicate URLs share one entry.
+- [Further reading collated from sister projects](https://psadi.github.io/pqc-research/references/#further-reading-collated-from-sister-projects): primary papers discovered via Awesome PQC, Paper Signal feeds, plus Antelope notes, each credited to its original authors.
 - [Knowledge Graph](https://psadi.github.io/pqc-research/graph/): interactive graph of concepts, algorithms, sources, events and verdicts with labelled why-edges. Drag, search, filter by type, click a node for detail and neighbours.
-
-## Comparable projects (linked, not competing)
-
-- Frontier Signal (quantum-research-scout): https://github.com/raybeecham/quantum-research-scout
-- FBK PQC Knowledge Base: https://aleph.fbk.eu/pqc-kb/
-- PQDB (Fraunhofer AISEC): https://github.com/Fraunhofer-AISEC/pqdb
-- PQ Today knowledge graph: https://www.pqctoday.com/navigate
-- Paper Signal: https://github.com/Agus76677/paper-signal
-- PQC Research Hub: https://github.com/mrsarthi/PQC-ResearchHub
-- Awesome PQC: https://github.com/AI-in-Transportation-Lab/awesome-pqc
-- Antelope PQC Research: https://github.com/includenull/antelope-pqc-research
-- Chhetri et al. survey (arXiv:2510.10436): https://arxiv.org/abs/2510.10436
 
 ## PDF editions (text-selectable)
 
