@@ -135,6 +135,9 @@
       .card h2 { border: none; margin-top: 0; }
       .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 20px 0; }
       .feature { border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: var(--surface); box-shadow: var(--shadow); }
+      a.feature { display: block; color: inherit; text-decoration: none; cursor: pointer; transition: transform .12s ease, border-color .12s ease; }
+      a.feature:hover, a.feature:focus-visible { border-color: #5b6bff; }
+      a.feature:active { transform: scale(.99); }
       .feature .ficon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; margin-bottom: 10px; }
       .feature h3 { margin: 0 0 6px; }
       .feature p { font-size: 15px; margin: 0; }
