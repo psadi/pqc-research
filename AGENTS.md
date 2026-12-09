@@ -1,121 +1,306 @@
-# Agent instructions — pqs-research (Astro + MDX blog)
+# Agent instructions - pqs-research (Astro + MDX blog)
 
-This file is read by OpenCode/AI agents working in this repo (locally and in
-the `Agentic content update` GitHub Actions workflow). Follow it exactly.
-The product/research contract is `spec.md` — read it before any research
-update. If this file and `spec.md` disagree, `spec.md` wins on scope and
-evidence, this file wins on editing mechanics.
+This file is read by OpenCode and other AI agents working in this repo,
+locally and in the `Agentic content update` GitHub Actions workflow. Follow
+it exactly. It encodes lessons from live runs (including failures) so the
+same mistakes do not repeat.
+
+## Authority order (read in this order, every run)
+
+1. `spec.md` - product and research contract: purpose, source hierarchy,
+   verdict policy, CI contract, visual spec. Wins on scope plus evidence.
+2. This file (`AGENTS.md`) - editing mechanics, tooling, verification.
+   Wins on how changes are made.
+3. `context/index.md` plus topic files - decision history with rejected
+   alternatives. Read before reversing any recorded decision.
+4. The run brief (`brief.txt` in CI) - topic and intent for this cycle.
+   A brief never overrides sections 1-3 on evidence or style. If the brief
+   asks for a policy change, record it in `context/` via supersede (below)
+   in the same run.
 
 ## Keep the Why (`context/`)
 
 Before changing a platform, design, CI, or content-evidence decision, read
 `context/index.md` plus the relevant topic file. Record new decisions as
-entries (fresh UUID, `Type`/`Status`/`Evidence` headers, reason, rejected
-alternatives, revisit trigger). Supersede entries explicitly - never
-silently rewrite history. The CI agent does the same on every run.
+entries: fresh UUID (`python3 -c "import uuid; print(uuid.uuid4())"`),
+`Type`/`Status`/`Evidence` headers, reason, rejected alternatives, revisit
+trigger. Supersede entries explicitly - mark the old entry `superseded`
+with a `Superseded by` pointer to the new Id. Never silently rewrite
+history. Never reuse an Id.
 
 ## What this site is
 
-A vendor-neutral, fully referenced blog about post-quantum cryptography (PQC):
-what is happening, which NIST algorithms to use, and how to enable quantum-safe
-security at every layer. Two content surfaces must stay in sync:
+A vendor-neutral, fully referenced public blog about post-quantum
+cryptography (PQC), branded **PQC - Readiness, Where We Are**. It tracks
+what is happening, which NIST algorithms to use, plus how to enable
+quantum-safe security at every layer. This repo is documentation
+collation, not product code: agents gather sources, dedupe them, then link them
+already-published sources, then push directly to `main` after machine
+gates pass (no merge-request gate).
 
-- **Web (Astro + MDX):** `src/pages/index.mdx`, `src/pages/guide.mdx`
-  (components in `src/components/`), and `post-quantum-cryptography-analysis.md`
-  rendered by `src/pages/analysis.astro`.
-- **PDF:** `pdf-source/pqc-industry-guide.html` → rendered to
-  `post-quantum-cryptography-industry-guide.pdf` and copied to `public/`.
-  If you change guide content in MDX, make the matching change in the PDF
-  source HTML.
+Content surfaces that must stay in sync:
 
-## Hard style rules (checked before merge)
+- **Web (Astro + MDX):** `src/pages/index.mdx` (home),
+  `src/pages/guide.mdx` (main post), `src/pages/references.mdx`
+  (bibliography), `src/pages/graph.astro` (knowledge graph page),
+  `src/pages/search-index.json.ts` plus `graph.json.ts` (machine indexes),
+  `post-quantum-cryptography-analysis.md` rendered by
+  `src/pages/analysis.astro`. Shared components live in
+  `src/components/`; shared build-time helpers live in `src/lib/`.
+- **PDF editions (3):** Industry Guide, Executive Brief, Evidence Analysis.
+  Built only by `python3 scripts/build-pdfs.py` from
+  `pdf-source/pqc-industry-guide.html`, `pdf-source/executive-brief.html`,
+  plus `post-quantum-cryptography-analysis.md`. Outputs land in the repo
+  root plus `public/`. Never hand-edit a PDF. If guide MDX changes, mirror
+  it in the guide PDF source. If a verdict or deadline changes, update the
+  executive brief too. The analysis PDF rebuilds from Markdown alone.
+- **Machine-readability:** `public/llms.txt`, `public/robots.txt`,
+  sitemap (Astro integration), `/search-index.json`, `/graph.json`.
+  Agents given only the site URL must be able to traverse everything from
+  those entry points. Keep them accurate when pages or headings change.
 
-- Respond and write in **English only**.
-- **No em dash character.** Use a plain hyphen `-` instead.
-- **No `, and` constructions and no `and,`** in prose. Rewrite the sentence
-  instead (split it, or use a list).
-- Plain language first, jargon second: define a term where a non-specialist
-  would stumble, then use it.
-- Vendor-neutral: describe industry patterns; name a vendor product only as a
-  labelled example with a source link, never as narration or endorsement.
+## Hard style rules (gates check these)
 
-## Evidence rules
+- Write in **English only**. No exceptions for headings, tables, or alt text.
+- **No em dash character** anywhere in content or docs. Use a plain hyphen
+  `-` with spaces, or restructure the sentence.
+- **No `, and` constructions. No `and,` constructions.** Rewrite instead:
+  split the sentence, use "plus", or use a list. This applies to
+  `AGENTS.md` and `spec.md` themselves - check your own edits with grep.
+- Plain language first, jargon second. Define a term where a non-specialist
+  would stumble, then use it consistently (glossary: Appendix C of the guide).
+- Vendor-neutral: describe industry patterns. Name a vendor product only as
+  a labelled example with a source link, never as narration or endorsement.
+- Unicode typography is welcome where it aids scanning (✓ ✗ → ↑ ↓ › · ⌘).
+  No emoji. No decorative unicode in headings.
+- Headings are load-bearing: they feed the scroll-spy TOC, the search
+  index plus deep links. Keep heading text stable unless the section truly
+  changes. Renaming a heading breaks external links - say so in the summary
+  when you must.
 
-- Every factual claim about the market, standards, deadlines, attacks, or
-  company announcements needs a **source link** (primary source preferred:
-  NIST, NSA/CISA, IETF RFCs, company statements) added to the guide
-  bibliography with the next free `[S#]` number, cited inline at the claim.
-- Distinguish **verified** (primary source), **reported** (credible secondary
-  reporting) and **debunked/rumour**. Never present a rumour, headline, or
-  social post as fact. Never invent dates, figures, quotes, or URLs.
-- "Has RSA been broken?" and similar verdicts must follow the evidence
-  analysis document, not headlines.
+## Evidence rules (the core of this site)
 
-## MDX pitfalls (build will fail otherwise)
+Source hierarchy, highest trust first (full text: `spec.md` section 4):
 
-- In `.mdx` prose, avoid raw `<` (write `&lt;` or "under"), raw `{`/`}`,
-  and `|` inside table cells.
-- Use components (`Callout`, `VideoCard`, `LayerStack`, `HandshakeSizes`,
-  `Roadmap`, `Timeline`, `Icon`) instead of new inline HTML where possible.
-- Headings become the scroll-spy TOC automatically — keep heading text stable
-  unless the section really changes; do not rename headings casually.
+1. Standards and government: NIST, NSA/CISA/ONCD, IETF RFCs, NCSC, BSI,
+   ANSSI, ASD.
+2. Company primary statements: Anthropic, OpenAI, Google, vendor blogs.
+3. Peer-reviewed or formal research, expert reviews (for example CIRG).
+   arXiv/preprints are labelled preprint wherever cited.
+4. Reputable reporting (Reuters, TechCrunch, The Verge, Nature, NYT),
+   attributed as "reported", never upgraded to "verified".
+5. Videos plus social posts: discovery aids only. Annotate, cross-check,
+   never cite as sole support for a claim.
+
+Mechanics that prevent the known failure modes:
+
+- **Open the source.** Search snippets are navigation aids, not evidence.
+  Fetch the primary page or PDF text and quote/paraphrase from there.
+- **Verify load-bearing facts twice.** Dates, deadlines, parameter sizes,
+  and any "broken / not broken" verdict need a primary source or two
+  independent credible sources. If a primary site blocks the runner
+  (NSA pages returned 403 in CI), use its official mirror (CISA copy, PDF
+  text, syndicated statement) and flag the unverified remainder in the
+  summary instead of asserting from memory.
+- **Date-stamp claims.** New or revised facts carry their source date in
+  prose ("on 3 Dec 2026 NIST stated…"). Readers must be able to tell what
+  was true when.
+- **Classify every finding** in your summary as verified, reported,
+  preprint/projection, or debunked. Uncertainty goes in the open. A
+  verified non-change (checked, still correct) is a valid outcome - say so
+  with the sources you opened.
+- **Never invent** dates, figures, quotes, URLs, bibliography numbers, or
+  author names. If a detail is not in a source you opened, it does not go
+  in. Mark unknowns `unknown`, per the Keep the Why format.
+- **Retire stale claims explicitly.** When evidence supersedes a sentence,
+  replace it and note the change in the summary. Do not silently delete
+  context other pages cite.
+- **Verdicts** (`spec.md` section 6) change only on tier 1-3 evidence.
+  Headlines plus market moves plus video titles never move a verdict alone.
+- **Bibliography discipline:** `[S#]` numbers are stable once published.
+  New sources take the next free number. Never renumber, never reuse a
+  retired number, never cite the same URL under two keys. The dedupe
+  checker enforces this - do not work around it.
+- **Videos:** verify the video exists at the stated URL first. Record
+  channel, date, what it is good for, plus known errors or dated numbers.
+  Note pre-existing guide inaccuracies a video exposes as follow-ups in the
+  summary when they fall outside the brief.
+
+## Research protocol (every cycle, in order)
+
+1. **Map first.** Run `python3 scripts/content-index.py` and read
+   `.content-index.json`. Note existing headings, `[S#]` sources with URLs,
+   graph nodes, plus PDF editions. Also skim `context/index.md` and any
+   topic file your brief touches.
+2. **Diff against current content.** List which existing claims the brief
+   could overturn, update, or retire. Research against that list, not from
+   a blank page.
+3. **Breadth, then depth.** Broad sweep across NIST, NSA/CISA, IETF,
+   NCSC/BSI/ANSSI/ASD, vendor and cloud PQC rollouts, frontier AI-lab
+   statements, factoring records, quantum hardware milestones. Then open
+   only the primary sources behind load-bearing items.
+4. **Tool order.** Built-in `webfetch` on known primary URLs first.
+   Built-in `websearch` sparingly second. Firecrawl last, only when needed
+   (next section). Prefer fetching a known URL over searching for it.
+5. **Write minimal, sourced diffs.** Update sections plus sources plus graph
+   nodes in place (dedupe section below). Mirror guide changes into the
+   PDF source. Add graph nodes/edges for genuinely new concepts, sources,
+   events, or verdicts.
+6. **Self-check, then gates.** Style greps, dedupe check, site build, PDF
+   rebuild - in that order, fixing failures you introduced. Only then
+   write `AGENT_SUMMARY.md` (contents specified below).
+
+## Web research tooling and the Firecrawl credit budget
+
+- **CI only, never local:** the workflow generates `opencode.json` in the
+  runner with the hosted Firecrawl MCP server
+  (`https://mcp.firecrawl.dev/v2/mcp`, `oauth: false`, Bearer header from
+  the `FIRECRAWL_API_KEY` secret; keyless rate-limited when unset). That
+  file is gitignored. Never commit it, never create it locally as a
+  workaround, never paste keys into files, prompts, logs, or summaries.
+- **Budget: 1025 credits/month total. At most 8 Firecrawl calls per run.**
+  Every call must earn an update or a verified non-change recorded in the
+  summary. Check `.firecrawl/` cache before re-fetching anything. Never
+  crawl a whole site. Never scrape the same URL twice in one run. Batch
+  known primary URLs instead of broad discovery crawls.
+- Auth or credit errors from Firecrawl are terminal for that tool: stop,
+  fall back to built-in websearch/webfetch, note it in the summary. Do not
+  retry the same failing call.
+- Built-in websearch can end a run with a cancelled-input error *after*
+  the work is done (observed live, Dec 2026). Prefer direct `webfetch`
+  of primary URLs. If the run ends that way with `AGENT_SUMMARY.md`
+  written, the workflow summary gate treats the work as complete and the
+  build/dedupe gates decide. Never fabricate a summary to pass that gate.
+- Save raw scrape outputs under `.firecrawl/` (scratch, gitignored, never
+  committed). Cite original URLs in content, not scratch file paths.
 
 ## Content reuse and dedupe (CI enforces this)
 
-Before writing new content, build and read the content map:
-
-```bash
-python3 scripts/content-index.py   # writes .content-index.json
-```
-
-It lists every heading, `[S#]` source with its URLs, graph node, and PDF
-edition already on the site. Rules:
+The content map (`.content-index.json`) is the single source for "what
+already exists". Rules:
 
 - Topic already covered? Update that section, source entry, or graph node
-  in place. Do not add a parallel section, a second citation for the same
-  URL, or a near-duplicate graph node.
+  in place. No parallel sections, no second citation for the same URL, no
+  near-duplicate graph node under a variant label.
 - New heading, `[S#]` key, source URL, or graph node only when the index
-  shows no equivalent. New graph nodes need why-labelled edges.
-- Web research tooling: CI only (never local) configures the hosted
-  Firecrawl MCP server (`https://mcp.firecrawl.dev/v2/mcp`, `oauth: false`,
-  Bearer header from the `FIRECRAWL_API_KEY` secret; keyless rate-limited
-  when unset). Credits are scarce (1025/month): built-in websearch/webfetch
-  are the default, Firecrawl is for targeted scrapes built-ins cannot do,
-  at most 8 calls per run, cache under `.firecrawl/` (scratch, never
-  committed). On auth/credit errors, fall back to built-ins.
+  shows no equivalent. Near-duplicates count: same claim, reworded title.
+- Graph maintenance: node ids stay stable forever. New node = new concept,
+  source, event, or verdict with at least one why-labelled edge. Changed
+  verdict = update the claim node description plus its edges in the same
+  run. Run the dedupe checker - it validates ids, labels, endpoints, and
+  duplicate edges.
+- PDF parity: guide MDX and guide PDF source carry the same claims.
+  Executive brief carries verdicts plus deadlines - update it when either
+  changes. Analysis PDF follows the analysis Markdown automatically.
 - Before finishing, run `python3 scripts/check-dedupe.py`. It fails on
   duplicate heading titles/slugs per page, duplicate `[S#]` keys or source
-  URLs, and duplicate/dangling graph nodes or edges. Fix failures; do not
-  silence them by skipping the check.
+  URLs plus duplicate/dangling graph nodes or edges. Fix failures. Never
+  silence the checker, weaken it, or skip it - if a check is wrong, flag
+  it in the summary for a human instead of editing the checker unasked.
+
+## MDX and code pitfalls (build will fail otherwise)
+
+- In `.mdx` prose, avoid raw `<` (write `&lt;` or "under"), raw `{`/`}`,
+  and `|` inside table cells. Comparisons like "under 1M qubits" beat symbols.
+- Use components (`Callout`, `VideoCard`, `LayerStack`, `HandshakeSizes`,
+  `Roadmap`, `Timeline`, `Icon`) instead of new inline HTML where possible.
+  Layout CSS is global (`is:global`) - component classes such as `.fig svg`
+  depend on shared classes, so keep figure components self-contained
+  (white backplate rect inside every SVG) for dark-mode safety.
+- Shared slug logic lives in `src/lib/headings.ts`. Never copy a second
+  slugifier into a page. One factory instance per document.
+- Figure SVGs are extracted components. Edit diagram data in the component
+  plus the mirrored PDF-source SVG in the same change.
+- `src/pages/search-index.json.ts` resolves source files from the project
+  root at build time. Keep its candidate-path fallback intact when editing.
+
+## Model and tool discipline
+
+- Default CI model is the free model
+  (`opencode-go/muse-ember-1.1-free`, overridable via the `OPENCODE_MODEL`
+  repo variable). Never silently switch models mid-run. Record the model
+  actually used in `AGENT_SUMMARY.md`.
+- Tool versions come from `mise.toml` (Node 22, OpenCode 2.4.6, Python
+  3.13). Never install global npm/pip tools ad hoc in CI beyond what the
+  workflow already declares (Firecrawl MCP needs no local install).
+- A monthly usage limit, auth error, or credit exhaustion is a stop-and-
+  report event for that tool or model - not a licence to retry blindly,
+  weaken gates, or fall back to unsourced memory.
 
 ## Scope of edits
 
-Allowed: `src/pages/*.mdx`, `src/pages/graph.astro`, `src/data/graph.json`,
-`src/components/*.astro` (content figures only),
-`post-quantum-cryptography-analysis.md`, `pdf-source/pqc-industry-guide.html`,
-`pdf-source/executive-brief.html`, `scripts/build-pdfs.py` (PDF output only),
-`README.md` (when setup facts change). Knowledge-graph nodes/edges live in
-`src/data/graph.json` — update them when concepts, sources, or verdicts
-change, keep edge labels as short why-statements, and keep node URLs pointing
-at real guide/analysis anchors.
+Allowed without asking:
 
-Not allowed without explicit human instruction in the brief: workflows
-(`.github/workflows/`), `astro.config.mjs`, `package.json`, layouts, CI
-secrets/variables, git history. Never commit secrets, API keys, auth exports,
-`AGENT_SUMMARY.md`, or prompt/brief scratch files.
+- `src/pages/*.mdx`, `src/pages/graph.astro`, `src/pages/analysis.astro`
+- `src/data/graph.json`, `src/components/*.astro` (content figures),
+  `src/lib/headings.ts` (only to extend the shared helpers)
+- `post-quantum-cryptography-analysis.md`
+- `pdf-source/pqc-industry-guide.html`, `pdf-source/executive-brief.html`
+- `public/llms.txt`, `public/robots.txt` (only when setup facts change)
+- `context/*.md` (new entries, supersede operations)
+- `README.md` (when setup facts change)
 
-## Verify before finishing
+Not allowed without explicit human instruction in the brief:
+
+- `.github/workflows/`, `scripts/check-dedupe.py`,
+  `scripts/content-index.py`, `spec.md`, this file, `mise.toml`,
+  `astro.config.mjs`, `package.json`, layouts, CI secrets/variables,
+  git history, branch or push behaviour.
+- Never commit: secrets, API keys, auth exports, `AGENT_SUMMARY.md`,
+  `.content-index.json`, `.firecrawl/`, `opencode.json`, prompt or brief
+  scratch files, build output (`dist/`).
+
+If a fix seems to require a forbidden path, stop, do the allowed work,
+and propose the forbidden change in `AGENT_SUMMARY.md` for a human.
+
+## Verify before finishing (all of it, in order)
 
 ```bash
-mise install      # pinned node + opencode (or: npm ci, first time only)
-npm run build     # must pass; fix MDX errors you introduced
-python3 scripts/build-pdfs.py   # rebuilds all three PDF editions into public/
-grep -rn "—" src post-quantum-cryptography-analysis.md README.md \
-  pdf-source/pqc-industry-guide.html   # must print nothing
-grep -rn ", and " src/pages post-quantum-cryptography-analysis.md  # must print nothing
+mise install
+python3 scripts/content-index.py
+python3 scripts/check-dedupe.py
+npm run build
+python3 scripts/build-pdfs.py
+grep -rn $'\u2014' src post-quantum-cryptography-analysis.md README.md \
+  pdf-source/ context/ spec.md AGENTS.md   # must print nothing
+grep -rn ", and " src/pages post-quantum-cryptography-analysis.md \
+  pdf-source/ context/                     # must print nothing
+grep -rn "and, " src/pages post-quantum-cryptography-analysis.md \
+  pdf-source/ context/                     # must print nothing
 ```
 
-Write `AGENT_SUMMARY.md` at the repo root summarising: what you researched
-(with source links), what you changed per file, what you deliberately did
-not change and why, and anything needing human judgement. The workflow uses
-it for the pull request body and does not commit it.
+Notes:
+
+- The em dash grep uses a shell unicode escape so this file does not trip
+  its own rule. Keep it that way.
+- `python3 scripts/build-pdfs.py` rebuilds all three PDF editions into
+  the repo root plus `public/`. Check page counts moved only when content
+  actually changed; byte-only PDF churn with no source change is a smell -
+  investigate before committing it.
+- Regenerate the content index after edits
+  (`python3 scripts/content-index.py`) and re-run the dedupe check, so the
+  submitted state is the checked state.
+
+## AGENT_SUMMARY.md (required, never committed)
+
+Write it at the repo root in every run, including no-change runs. Contents,
+in this order, with source links throughout:
+
+1. **Model plus tools used**, including Firecrawl call count (or "none")
+   plus any tool failures and fallbacks.
+2. **Sources consulted**, primary first, each with its URL plus the claim
+   it supported or corrected.
+3. **Changes per file**, one block per file, with the new `[S#]` keys,
+   graph nodes, or headings added (or "none" per file).
+4. **Deliberate non-changes**, each with the evidence bar it failed to
+   meet (for example: reported-only, preprint, snippet-only, 403-blocked).
+5. **Retrospective (self-improvement):** what this run nearly got wrong,
+   what an earlier run got wrong that this run caught, plus concrete
+   proposed amendments to `AGENTS.md` or `spec.md`. Propose, do not apply
+   guardrail changes yourself.
+6. **Open questions for a human**, including unverifiable items (blocked
+   primary sites, unnamed findings, pending-auth states) plus any
+   follow-up content updates already identified.
+
+The workflow copies this summary into the job summary. A missing summary
+fails the run before any push.
