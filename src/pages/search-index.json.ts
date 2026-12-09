@@ -33,10 +33,22 @@ function clean(text: string): string {
 
 function indexFile(page: string, route: string, relPath: string, fallbackTitle: string): Item[] {
   let raw = '';
+  // The bundled endpoint's import.meta.url does not point at src/pages, so
+  // resolve candidate paths from the project root (cwd during build) first.
+  const base = relPath.split('/').pop() ?? relPath;
+  const candidates = [
+    `${process.cwd()}/src/pages/${base}`,
+    `${process.cwd()}/${base}`,
+    `${process.cwd()}/${relPath.replace(/^\.\.\/\.\.\//, '').replace(/^\.\//, '')}`,
+  ];
   try {
     raw = readFileSync(new URL(relPath, import.meta.url), 'utf-8');
   } catch {
-    return [{ page, title: fallbackTitle, url: `${BASE}${route}`, excerpt: '' }];
+    const found = candidates.find((c) => {
+      try { readFileSync(c, 'utf-8'); return true; } catch { return false; }
+    });
+    if (!found) return [{ page, title: fallbackTitle, url: `${BASE}${route}`, excerpt: '' }];
+    raw = readFileSync(found, 'utf-8');
   }
   const lines = raw.split('\n');
   const slugify = slugifyFactory();
@@ -73,6 +85,7 @@ export async function GET() {
     ...indexFile('Home', '/', './index.mdx', 'Post-Quantum Cryptography - home'),
     ...indexFile('Industry Guide', '/guide/', './guide.mdx', 'Post-Quantum Cryptography - industry guide'),
     ...indexFile('Evidence Analysis', '/analysis/', '../../post-quantum-cryptography-analysis.md', 'Evidence analysis - has RSA been broken?'),
+    ...indexFile('References', '/references/', './references.mdx', 'References - full bibliography [S1] to [S28]'),
     ...videos,
   ];
   return new Response(JSON.stringify(items), {
