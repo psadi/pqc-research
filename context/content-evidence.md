@@ -52,3 +52,40 @@ matter most.
 **Rejected alternative:** a decorative graph generated from hyperlinks.
 Link graphs show where pages point, not why concepts relate. Curated
 edges cost more per node and repay it every agent run.
+
+## Proposal only: relax the comma-and ban in body prose, pending owner decision
+
+**Id:** b87f39f2-3701-40dd-917e-cefccb3fdd45
+**Type:** decision
+**Status:** proposed
+**Evidence:** inferred
+**Source:** readability review of guide prose, 10 Dec 2026 (forced plus substitutions counted in guide text; AGENTS.md style rules plus mise.toml check task)
+**Revisit when:** owner approves or rejects this proposal; if adopted, review after one agentic content cycle
+
+**Decision (proposed, not in force):** allow natural comma-plus-conjunction
+sentences in body prose of the guide, the analysis plus References. Keep the
+current restrictions where scanning matters: headings, tables plus
+bibliography entries stay terse. Keep the no-em-dash rule unchanged. Until
+the owner approves, AGENTS.md stays binding exactly as written - agents keep
+obeying the current rule.
+
+**Reason:** the ban was aimed at a recognisable AI tic: long compound lists
+joined by repeated conjunctions. Enforced absolutely, it pushes writers
+toward plus substitutions plus hyphen pivots that read machine-formatted to
+ordinary readers. The replacements now cause the exact perception the ban
+was meant to avoid. A narrower rule targets the tic directly: short
+sentences, lists capped at three items in body prose, conjunctions carried
+by sentence structure rather than forced vocabulary swaps.
+
+**Rejected alternative:** keep the absolute ban. It gives a one-grep gate
+plus perfect predictability for agents, at a readability cost readers notice
+on every page.
+
+**Rejected alternative:** drop style gates entirely. Headings plus tables
+lose the consistency the scroll-spy, search index plus PDF parity rely on.
+
+**If adopted, the change set is:** rewrite the style bullets in AGENTS.md,
+narrow the mise.toml check task to headings plus tables, supersede this
+entry to active, then run one human-voiced rewrite pass starting with guide
+sections 1 plus 2. Verbatim paper titles stay exempt either way - a title is
+a quotation, not house style.

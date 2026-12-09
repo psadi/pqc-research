@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/BaseLayout.astro
 title: "Post-Quantum Cryptography - Industry Guide, Videos and Evidence Analysis"
-description: "Has RSA been broken? What did Anthropic and the NSA actually say in December 2026? A plain-language industry guide with annotated videos and a fully referenced evidence analysis."
+description: "Post-quantum cryptography in plain language: NIST standards, migration deadlines, layer-by-layer rollout guidance, annotated videos plus a fully referenced evidence analysis (worked example: the December 2026 RSA scare)."
 ---
 
 import Callout from '../components/Callout.astro';
@@ -10,9 +10,9 @@ import Icon from '../components/Icon.astro';
 
 # Post-Quantum Cryptography
 
-Has RSA been broken? What did Anthropic, OpenAI and the NSA actually say in December 2026? And how does industry enable quantum-safe security - in products, networks, every layer down to the kernel?
+Post-quantum cryptography (PQC) replaces RSA plus elliptic-curve crypto with NIST-standardised algorithms. This site collates the standards, the deadlines, plus rollout guidance in plain language - from applications down to the kernel.
 
-Start with the guide. Dig into the evidence when you want receipts.
+The December 2026 RSA scare is the worked example in the evidence analysis: a live test of how rumours outrun primary sources. Start with the guide. Dig into the evidence when you want receipts.
 
 <div class="feature-grid">
   <div class="feature">
@@ -81,6 +81,8 @@ The long-form analysis behind the guide: what was verified from primary sources,
 
 [All eight annotated videos in the guide](/pqc-research/guide/#watch)
 
-<Callout title="The one-sentence verdict">
-  RSA-2048 has **not** been broken - but data encrypted today can be recorded and read later, "Q-Day" forecasts sit in the 2030s, official deadlines make migration a 2030–2035 programme. Start with hybrid TLS and an inventory; that is the highest-value move you can make this quarter.
+<small>Compiled by Adithya PS with AI agent assistance. Human reviewed 10 Dec 2026. Corrections welcome via the GitHub menu above.</small>
+
+<Callout title="Short version">
+  RSA-2048 is not broken. The urgent work is an inventory plus hybrid key exchange for data that must stay secret for years. The [guide](/pqc-research/guide/) opens with the full verdict.
 </Callout>
