@@ -22,7 +22,7 @@ on:
       brief:
         description: "Research brief for the agent (topic, sources, what to update)"
         required: false
-        default: "Using Firecrawl only when needed (credit budget: at most 8 calls this run), look up the latest PQC news, feeds, articles and PDFs from major cybersecurity organizations - NIST, CISA, NSA, IETF and peer standards bodies. Orchestrate the update yourself: read .content-index.json and the knowledge graph first, update existing sections, sources and graph nodes in place, avoid duplicate content, and keep the knowledge base current. Do basic web research with built-in tools first; spend Firecrawl credits only on targeted scrapes built-ins cannot handle."
+        default: "Using Firecrawl only when needed (credit budget: at most 8 calls this run), look up the latest PQC news, feeds, articles and PDFs from major cybersecurity organizations - NIST, CISA, NSA, IETF and peer standards bodies. Orchestrate the update yourself: read .content-index.json and the knowledge graph first, update existing sections, sources and graph nodes in place, avoid duplicate content, and keep the knowledge base current across all PQC areas (standards, protocols, deployments, deadlines, attacks, implementations), not only RSA factoring, which is one thread among many. Do basic web research with built-in tools first; spend Firecrawl credits only on targeted scrapes built-ins cannot handle."
       model:
         description: "OpenCode model (provider/model). Defaults to the OPENCODE_MODEL variable or opencode-go/muse-ember-1.1-free."
         required: false
@@ -63,7 +63,7 @@ jobs:
           if [ -n "$BRIEF_INPUT" ]; then
             printf '%s' "$BRIEF_INPUT" > brief.txt
           else
-            printf '%s' 'Using Firecrawl only when needed (credit budget: at most 8 calls this run), look up the latest PQC news, feeds, articles and PDFs from major cybersecurity organizations - NIST, CISA, NSA, IETF and peer standards bodies. Orchestrate the update yourself: read .content-index.json and the knowledge graph first, update existing sections, sources and graph nodes in place, avoid duplicate content, and keep the knowledge base current. Do basic web research with built-in tools first; spend Firecrawl credits only on targeted scrapes built-ins cannot handle.' > brief.txt
+            printf '%s' 'Using Firecrawl only when needed (credit budget: at most 8 calls this run), look up the latest PQC news, feeds, articles and PDFs from major cybersecurity organizations - NIST, CISA, NSA, IETF and peer standards bodies. Orchestrate the update yourself: read .content-index.json and the knowledge graph first, update existing sections, sources and graph nodes in place, avoid duplicate content, and keep the knowledge base current across all PQC areas (standards, protocols, deployments, deadlines, attacks, implementations), not only RSA factoring, which is one thread among many. Do basic web research with built-in tools first; spend Firecrawl credits only on targeted scrapes built-ins cannot handle.' > brief.txt
           fi
           echo "Brief resolved ($(wc -c < brief.txt) bytes)."
 

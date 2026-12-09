@@ -38,6 +38,13 @@ collation, not product code: agents gather sources, dedupe them, then link them
 already-published sources, then push directly to `main` after machine
 gates pass (no merge-request gate).
 
+**Research focus:** all of PQC (standards, protocols, PKI plus signatures,
+deployments, deadlines, implementation flaws, hardware) plus crypto-agility
+plus the quantum threat to cryptography. RSA factoring is one worked-example
+thread (the Evidence Analysis), never the headline lens for a run: do not let
+RSA stories crowd out standards, protocol, or deployment news, in either
+direction.
+
 Content surfaces that must stay in sync:
 
 - **Web (Astro + MDX):** `src/pages/index.mdx` (home),
