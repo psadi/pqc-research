@@ -7,8 +7,8 @@ interface Props {
   headings?: Array<{ depth: number; slug: string; text: string }>;
 }
 const {
-  title = 'Post-Quantum Cryptography — Industry Guide, Videos and Evidence Analysis',
-  description = 'Plain-language guide to post-quantum cryptography: what is happening, which algorithms to use, annotated videos on the December 2026 RSA scare, and a fully referenced evidence analysis.',
+  title = 'Post-Quantum Cryptography - Industry Guide, Videos and Evidence Analysis',
+  description = 'Plain-language guide to post-quantum cryptography: what is happening, which algorithms to use, annotated videos on the December 2026 RSA scare, a fully referenced evidence analysis.',
   headings = [],
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -182,7 +182,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
     <footer>
       <div class="inner">
         Vendor-neutral research blog. RSA-2048 has not been publicly broken as of December 2026; migration to NIST PQC standards is a 2030–2035 programme.
-        Every claim links to its primary source — see the guide bibliography.
+        Every claim links to its primary source - see the guide bibliography.
       </div>
     </footer>
     <script is:inline>

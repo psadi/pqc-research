@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/BaseLayout.astro
-title: "Post-Quantum Cryptography — A Plain-Language Guide for Industry"
-description: "What is happening, which new algorithms to use, and how to enable quantum-safe security in products and networks — at every layer, from apps down to the chip. With diagrams, annotated videos and full references."
+title: "Post-Quantum Cryptography - A Plain-Language Guide for Industry"
+description: "What is happening, which new algorithms to use, how to enable quantum-safe security in products and networks - at every layer, from apps down to the chip. With diagrams, annotated videos and full references."
 ---
 
 import Callout from '../components/Callout.astro';
@@ -13,24 +13,24 @@ import Timeline from '../components/Timeline.astro';
 
 # Post-Quantum Cryptography: A Plain-Language Guide for Industry
 
-What is happening, which new algorithms to use, and how to enable quantum-safe security in products and networks — at every layer, from apps down to the chip.
+What is happening, which new algorithms to use, how to enable quantum-safe security in products and networks - at every layer, from apps down to the chip.
 
 <Callout title="The one-sentence verdict">
-  RSA-2048 has **not** been broken — but data encrypted today can be recorded and read later, "Q-Day" forecasts sit in the 2030s, and official deadlines make migration a 2030–2035 programme. Start with hybrid TLS and an inventory; that is the highest-value move you can make this quarter.
+  RSA-2048 has **not** been broken - but data encrypted today can be recorded and read later, "Q-Day" forecasts sit in the 2030s, official deadlines make migration a 2030–2035 programme. Start with hybrid TLS and an inventory; that is the highest-value move you can make this quarter.
 </Callout>
 
 **Audience:** executives, architects, network and platform engineers. Main text in plain language; Appendix A is the technical reference. Companion long-form evidence analysis: [Evidence Analysis](/pqs-research/analysis/). PDF edition: [post-quantum-cryptography-industry-guide.pdf](/pqs-research/post-quantum-cryptography-industry-guide.pdf).
 
 > **Two words explain most of PQC.** *Key exchange* = how two machines secretly agree on a session key over an open network. *Digital signature* = mathematical proof of who sent something and that it was not altered. Today's versions of both (RSA, elliptic-curve crypto) can be broken by a large enough quantum computer. The new NIST standards simply replace the maths underneath.
 
-## 1. The short version — decisions for leadership
+## 1. The short version - decisions for leadership
 
 | Question | Short answer |
 |---|---|
-| Has RSA been broken? | **No.** No production RSA-2048 key has been publicly factored by quantum, classical, or AI means. An 896-bit *test* number fell to ordinary GPU computing in Sep 2026 — a warning about old 1024-bit keys, not about 2048-bit ones. |
+| Has RSA been broken? | **No.** No production RSA-2048 key has been publicly factored by quantum, classical, or AI means. An 896-bit *test* number fell to ordinary GPU computing in Sep 2026 - a warning about old 1024-bit keys, not about 2048-bit ones. |
 | Then why the urgency in December 2026? | AI models are now doing credible cryptanalysis research; US agencies (NSA/CISA, 2 Dec) told national-security systems to accelerate while confirming no immediate widespread threat; and NIST (3 Dec) said it remains confident in the new standards but will publish a more aggressive deprecation timeline. |
-| What is at risk today? | Anything recorded now and meant to stay secret for years — "harvest now, decrypt later." Also firmware and hardware that cannot be updated later, and network gear that silently stops inspecting encrypted traffic. |
-| Are there finished standards? | **Yes.** ML-KEM (secrets), ML-DSA (signatures), SLH-DSA (backup signatures) — final since Aug 2024. Two more (FN-DSA compact signatures, HQC backup key exchange) are selected but *not yet published*; do not build against them yet. |
+| What is at risk today? | Anything recorded now and meant to stay secret for years - "harvest now, decrypt later." Also firmware and hardware that cannot be updated later, network gear that silently stops inspecting encrypted traffic. |
+| Are there finished standards? | **Yes.** ML-KEM (secrets), ML-DSA (signatures), SLH-DSA (backup signatures) - final since Aug 2024. Two more (FN-DSA compact signatures, HQC backup key exchange) are selected but *not yet published*; do not build against them yet. |
 | When must we finish? | Plan for **2030** (old public-key crypto deprecated; US federal key establishment by 31 Dec 2030) and **2035** (disallowed / fully migrated). Signatures follow in 2031 for US federal high-impact systems. |
 | What should we fund first? | (1) A complete crypto inventory, (2) hybrid TLS 1.3 for long-lived data, (3) a firmware/signing plan, (4) procurement rules requiring crypto-agility. |
 
@@ -38,118 +38,118 @@ What is happening, which new algorithms to use, and how to enable quantum-safe s
 
 ### Standards are finished; deployment is the bottleneck
 
-NIST finalised the first three PQC standards in August 2024 after an eight-year international contest [S1][S2]. Since then the centre of gravity has moved from maths papers to plumbing: the IETF finalised hybrid TLS key exchange (RFC 10024, Aug 2026), browsers and operating systems have been turning hybrid post-quantum TLS on by default, and cloud providers are rolling it through load balancers, browsers, and internal networks [S3][S4][S5]. In plain terms: **your endpoints and major websites are probably already negotiating post-quantum handshakes today**, whether your security stack shows it or not.
+NIST finalised the first three PQC standards in August 2024 after an eight-year international contest [S1][S2]. Since then the centre of gravity has moved from maths papers to plumbing: the IETF finalised hybrid TLS key exchange (RFC 10024, Aug 2026), browsers and operating systems have been turning hybrid post-quantum TLS on by default, cloud providers are rolling it through load balancers, browsers, internal networks [S3][S4][S5]. In plain terms: **your endpoints and major websites are probably already negotiating post-quantum handshakes today**, whether your security stack shows it or not.
 
 ### December 2026: an acceleration, not a break
 
-- **30 Nov 2026 — Anthropic lattice research.** A theoretical quantum algorithm for certain structured-lattice problems behind ML-KEM/ML-DSA. Independent review (CIRG) assessed it as impractical at standard sizes — "galactic" scale, far beyond breaking RSA/ECC with a quantum machine. Nothing is broken; there is no CVE and nothing to patch [S6][S7].
-- **2 Dec 2026 — US government + industry.** ONCD/NSA/CISA said frontier AI had disclosed discoveries affecting *some* current cryptography, assessed **no immediate and widespread threat**, and urged expedited upgrade. NSA told National Security Systems to "immediately accelerate" toward CNSA 2.0. Nine technology companies jointly supported faster migration the same day [S8][S9][S10].
-- **3 Dec 2026 — NIST.** "Remains confident" in the PQC standards; will soon release a revised, more aggressive deprecation timeline; prioritise high-risk systems now [S11].
-- **5 & 8 Dec 2026 — AI-lab findings and restrictions.** Anthropic and OpenAI reported separate, still-undisclosed weaknesses in some internet cryptography, unrelated to the lattice papers and not an immediate public threat. Anthropic then barred using Claude to develop new ways to break widely used cryptography [S12][S13]. The widely repeated "harness" version of this story conflates that ban with Anthropic's same-day guidance to remove stale instructions from agent harnesses — see the companion analysis for the full evidence trail.
+- **30 Nov 2026 - Anthropic lattice research.** A theoretical quantum algorithm for certain structured-lattice problems behind ML-KEM/ML-DSA. Independent review (CIRG) assessed it as impractical at standard sizes - "galactic" scale, far beyond breaking RSA/ECC with a quantum machine. Nothing is broken; there is no CVE and nothing to patch [S6][S7].
+- **2 Dec 2026 - US government + industry.** ONCD/NSA/CISA said frontier AI had disclosed discoveries affecting *some* current cryptography, assessed **no immediate and widespread threat**, urged expedited upgrade. NSA told National Security Systems to "immediately accelerate" toward CNSA 2.0. Nine technology companies jointly supported faster migration the same day [S8][S9][S10].
+- **3 Dec 2026 - NIST.** "Remains confident" in the PQC standards; will soon release a revised, more aggressive deprecation timeline; prioritise high-risk systems now [S11].
+- **5 & 8 Dec 2026 - AI-lab findings and restrictions.** Anthropic and OpenAI reported separate, still-undisclosed weaknesses in some internet cryptography, unrelated to the lattice papers and not an immediate public threat. Anthropic then barred using Claude to develop new ways to break widely used cryptography [S12][S13]. The widely repeated "harness" version of this story conflates that ban with Anthropic's same-day guidance to remove stale instructions from agent harnesses - see the companion analysis for the full evidence trail.
 
 ### Industry is moving first, law second
 
-One major cloud provider publicly pulled its own PQC completion target forward to **2029** and publishes customer-facing tooling (inventory dashboards, hybrid TLS defaults, key-management support) [S5]. Security-edge and network vendors now advertise PQC visibility logging and inline inspection in hybrid mode, and partners are selling crypto-discovery services on top [S3][S4]. The pattern to copy is not any single vendor: it is **discover → hybridise the wire → fix signatures and firmware → make swapping algorithms routine**.
+One major cloud provider publicly pulled its own PQC completion target forward to **2029** and publishes customer-facing tooling (inventory dashboards, hybrid TLS defaults, key-management support) [S5]. Security-edge and network vendors now advertise PQC visibility logging and inline inspection in hybrid mode, partners are selling crypto-discovery services on top [S3][S4]. The pattern to copy is not any single vendor: it is **discover → hybridise the wire → fix signatures and firmware → make swapping algorithms routine**.
 
 <Callout title="About vendor sources in this guide" tone="warn">
-  Sections 5–7 draw on published engineering experience from network-security vendors (notably the Zscaler and Palo Alto Networks sources supplied for this research [S3][S4][S14][S15][S16]) and a cloud provider's migration notes [S5]. Product names are deliberately generalised. Verify any vendor's current capabilities, standards compliance, and FIPS validation status directly before procurement.
+  Sections 5–7 draw on published engineering experience from network-security vendors (notably the Zscaler and Palo Alto Networks sources supplied for this research [S3][S4][S14][S15][S16]) and a cloud provider's migration notes [S5]. Product names are deliberately generalised. Verify any vendor's current capabilities, standards compliance, FIPS validation status directly before procurement.
 </Callout>
 
 ## 3. The new algorithms, in plain words
 
 | Algorithm | Your job for it | Plain-English idea | Watch out for |
 |---|---|---|---|
-| **ML-KEM** (FIPS 203) | Secret-sharing (key exchange) | Two machines hide a secret inside a hard lattice puzzle. Only the intended receiver can unwrap it. Fast, compact for PQC. | Keys/ciphertexts ~1 KB vs 32 bytes today — handshakes get bigger (Section 5). |
+| **ML-KEM** (FIPS 203) | Secret-sharing (key exchange) | Two machines hide a secret inside a hard lattice puzzle. Only the intended receiver can unwrap it. Fast, compact for PQC. | Keys/ciphertexts ~1 KB vs 32 bytes today - handshakes get bigger (Section 5). |
 | **ML-DSA** (FIPS 204) | Digital signatures (identity, certificates) | The everyday replacement for RSA/ECDSA signatures. Good balance of speed and size. | Signatures ~3 KB. Certificate chains grow; test every handshake and token. |
 | **SLH-DSA** (FIPS 205) | Backup signatures | Security rests only on hash functions we already trust. Conservative choice for roots of trust and firmware. | Signatures 8–50 KB, slow signing. Use sparingly, where size hardly matters. |
-| **HQC** (selected 2025) | Backup secret-sharing | Different maths (error-correcting codes) — insurance if lattice assumptions weaken. | **NOT FINAL** — no published FIPS yet. Design for it; don't deploy against drafts. |
-| **FN-DSA / Falcon** (in development) | Compact signatures | Smallest signatures of the group — attractive for constrained devices. | **NOT FINAL** — no public draft yet; arithmetic redesign proposed Sep 2026. Hard to implement safely. |
+| **HQC** (selected 2025) | Backup secret-sharing | Different maths (error-correcting codes) - insurance if lattice assumptions weaken. | **NOT FINAL** - no published FIPS yet. Design for it; don't deploy against drafts. |
+| **FN-DSA / Falcon** (in development) | Compact signatures | Smallest signatures of the group - attractive for constrained devices. | **NOT FINAL** - no public draft yet; arithmetic redesign proposed Sep 2026. Hard to implement safely. |
 | **LMS / XMSS** (SP 800-208) | Firmware & software signing | Hash-based signing already finalised for updates that must verify for a decade+. | Stateful: never reuse a key index. Needs careful key management. |
-| **AES-256 / SHA-384+** | Bulk encryption & hashing | Unchanged. Quantum search only halves effective strength, so 256-bit stays comfortable. | Still patch implementations — most real failures are bugs, weak randomness, and bad validation. |
+| **AES-256 / SHA-384+** | Bulk encryption & hashing | Unchanged. Quantum search only halves effective strength, so 256-bit stays comfortable. | Still patch implementations - most real failures are bugs, weak randomness, bad validation. |
 
-**Hybrid means belt and braces:** run the proven classical method *and* ML-KEM together, and combine both secrets. An attacker must break both. This is the recommended transition mode for TLS/VPN key exchange almost everywhere — with one exception: US National Security Systems under CNSA 2.0 specify pure ML-KEM-1024 profiles, so check which regime applies to each system (Appendix A) [S17][S18].
+**Hybrid means belt and braces:** run the proven classical method *and* ML-KEM together, combine both secrets. An attacker must break both. This is the recommended transition mode for TLS/VPN key exchange almost everywhere - with one exception: US National Security Systems under CNSA 2.0 specify pure ML-KEM-1024 profiles, so check which regime applies to each system (Appendix A) [S17][S18].
 
 <Callout title="PQC is not “quantum cryptography”">
   PQC is ordinary software maths running on today's computers. Quantum key distribution (QKD) uses special optical hardware and dedicated links; agencies such as NSA do not recommend it for national security systems until its limits are overcome. You will deploy PQC with software updates, not fibre [S1][S14].
 </Callout>
 
-## 4. Security at every layer — where PQC must land
+## 4. Security at every layer - where PQC must land
 
-Cryptography is not one product. It sits in apps, connections, networks, identities, operating systems, and chips. Figure 1 is the map used throughout this guide: every layer needs a named owner and a migration step.
+Cryptography is not one product. It sits in apps, connections, networks, identities, operating systems, chips. Figure 1 is the map used throughout this guide: every layer needs a named owner and a migration step.
 
 <LayerStack>
   Rule of thumb: if a layer cannot be updated by software, its replacement must be designed and budgeted now. Hardware bought today will still be running at the 2030–2035 deadlines.
 </LayerStack>
 
-### Layer 1 — Applications and APIs
+### Layer 1 - Applications and APIs
 
 - **Web/API traffic:** require TLS 1.3 with hybrid key exchange at the load balancer/API gateway; keep classical fallback only via hybrid (never classical-only for long-lived data).
 - **Identity tokens and messages:** plan ML-DSA signatures for certificates and signed artefacts; for email/messaging, track S/MIME and OpenPGP PQC profiles (RFC 9980) before promising quantum-safe messaging [S19].
 - **Data at rest:** wrapping keys are the weak point. Re-wrap long-lived database/backup keys with hybrid ML-KEM or quantum-safe key import (HPKE-style update paths exist in major clouds [S5]); the bulk cipher (AES-256) stays.
 - **Code signing:** move release signing to LMS/XMSS or SLH-DSA for artefacts that must verify for years; dual-sign during transition.
 
-### Layer 2 — Transport (TLS, QUIC, SSH)
+### Layer 2 - Transport (TLS, QUIC, SSH)
 
 - **TLS 1.3 hybrid is standardised** (RFC 10024): X25519MLKEM768 is the default starting point; ML-KEM-1024 where CNSA 2.0 applies [S3][S17]. QUIC inherits TLS 1.3 key exchange, so the same groups apply.
 - **SSH:** use hybrid key exchange builds (ML-KEM hybrids are the common deployment pattern); inventory old servers that only offer classical groups.
 - **Kill TLS 1.0–1.2-only paths** for sensitive traffic: they cannot negotiate PQC hybrids and force downgrades.
 
-### Layer 3 — Network and VPN
+### Layer 3 - Network and VPN
 
 - **IPsec today:** add post-quantum pre-shared keys (PPK, RFC 8784) into IKEv2 key derivation. Even if the Diffie–Hellman exchange is later broken, session keys stay secret. No handshake bloat, deployable on existing gateways [S4][S15].
-- **IPsec tomorrow:** track ML-KEM in IKEv2 standardisation for full hybrid key exchange; do not rip out PPK thereafter — layer them.
+- **IPsec tomorrow:** track ML-KEM in IKEv2 standardisation for full hybrid key exchange; do not rip out PPK thereafter - layer them.
 - **WireGuard:** its optional pre-shared key plays the same interim role; enable it on site-to-site links carrying long-lived secrets.
-- **Proxies/firewalls:** see Section 5 — this is where most migrations silently fail.
+- **Proxies/firewalls:** see Section 5 - this is where most migrations silently fail.
 
-### Layer 4 — Identity and PKI
+### Layer 4 - Identity and PKI
 
-- Inventory every certificate, CA hierarchy, HSM partition, and signing key (your CBOM). Roots live longest: start dual-stack (classical + ML-DSA) hierarchies now, with SLH-DSA reserved for roots/firmware anchors.
-- Expect bigger chains: an ML-DSA-65 signature is ~3.3 KB. Test handshake size limits, token size limits, and HSM firmware support before issuing at scale.
+- Inventory every certificate, CA hierarchy, HSM partition, signing key (your CBOM). Roots live longest: start dual-stack (classical + ML-DSA) hierarchies now, with SLH-DSA reserved for roots/firmware anchors.
+- Expect bigger chains: an ML-DSA-65 signature is ~3.3 KB. Test handshake size limits, token size limits, HSM firmware support before issuing at scale.
 - Remember the regional split (Appendix A): some authorities accept pure PQC, others want hybrid signatures during transition, US NSS wants pure CNSA profiles. Document the regime per system [S14][S18].
 
-### Layer 5 — Operating system and kernel
+### Layer 5 - Operating system and kernel
 
 - **Use validated, current libraries** (e.g., OpenSSL 3.5+/BoringSSL-class builds with ML-KEM/ML-DSA, major language TLS stacks). Pin versions in your CBOM; an unpatched library is an unmigrated system.
-- **Kernel paths matter at scale:** kTLS/IPsec offload, kernel crypto acceleration, and Secure Boot key stores must support — or gracefully bypass — PQC handshakes. Test negotiated groups end-to-end, not just library unit tests.
+- **Kernel paths matter at scale:** kTLS/IPsec offload, kernel crypto acceleration, Secure Boot key stores must support - or gracefully bypass - PQC handshakes. Test negotiated groups end-to-end, not just library unit tests.
 - **Secure Boot:** plan rotation of boot keys/certificates toward hash-based signing (LMS/XMSS/SLH-DSA) for firmware that verifies for years; ensure update mechanisms can deliver new algorithms without a recall.
 
-### Layer 6 — Hardware, firmware, and OT/IoT
+### Layer 6 - Hardware, firmware, OT/IoT
 
 - Anything with a fixed RSA/ECC root of trust (TPM firmware, secure elements, medical/industrial controllers) needs an explicit answer: *field-updatable, gateway-wrapped, or replacement-funded?* "We'll patch it later" is not an answer if the chip cannot.
-- Constrained devices: use compact options when finalised (FN-DSA), ML-KEM-512-class hybrids via gateways in the interim — and record the trust consequence: a translating gateway sees plaintext, so protect and audit the gateway itself.
+- Constrained devices: use compact options when finalised (FN-DSA), ML-KEM-512-class hybrids via gateways in the interim - and record the trust consequence: a translating gateway sees plaintext, so protect and audit the gateway itself.
 - Require PQC roadmap + crypto-agility evidence in every hardware purchase from now on; hardware lead times are the longest in the programme [S14][S15].
 
 ## 5. Why bigger handshakes are breaking old network gear
 
-PQC's practical surprise is size. A classical X25519 key share is **32 bytes**. The standard hybrid share is **1,216 bytes** from the client and **1,120 bytes** back — before cipher lists and server-name extensions. Put together, a modern TLS ClientHello routinely exceeds the 1,500-byte Ethernet packet limit and arrives split across several packets (Figure 2).
+PQC's practical surprise is size. A classical X25519 key share is **32 bytes**. The standard hybrid share is **1,216 bytes** from the client and **1,120 bytes** back - before cipher lists and server-name extensions. Put together, a modern TLS ClientHello routinely exceeds the 1,500-byte Ethernet packet limit and arrives split across several packets (Figure 2).
 
 <HandshakeSizes>
   Old firewalls and proxies with fixed-size handshake buffers face an ugly choice: drop the connection (fail closed, break the app) or pass it through uninspected (fail open, blind the SOC). Either failure is silent unless you log negotiated algorithms.
 </HandshakeSizes>
 
-- **Fix:** reassemble multi-packet ClientHellos, terminate and re-negotiate per leg (client↔gateway and gateway↔server independently), and *log the negotiated group for every session*. A gateway that strips PQC to "make it work" quietly removes quantum protection from the client leg.
-- **Also test:** extra round-trips when a proxy forces a classical group, certificate-chain sizes with ML-DSA, middlebox timeouts, and UDP/QUIC fragmentation behaviour.
-- Compact hybrid groups small enough for one packet are being standardised to help legacy paths — useful where MTU is hard-capped, but treat them as a compatibility measure, not a reason to delay standard hybrids [S4].
+- **Fix:** reassemble multi-packet ClientHellos, terminate and re-negotiate per leg (client↔gateway and gateway↔server independently), *log the negotiated group for every session*. A gateway that strips PQC to "make it work" quietly removes quantum protection from the client leg.
+- **Also test:** extra round-trips when a proxy forces a classical group, certificate-chain sizes with ML-DSA, middlebox timeouts, UDP/QUIC fragmentation behaviour.
+- Compact hybrid groups small enough for one packet are being standardised to help legacy paths - useful where MTU is hard-capped, but treat them as a compatibility measure, not a reason to delay standard hybrids [S4].
 
 ## 6. How to enable PQC in products (practical steps)
 
-1. **See what you have.** Build the inventory from three angles at once: code/config scan (libraries, certificates, keys), network observation (what algorithms are actually negotiated on the wire), and vendor attestations. Record: system, owner, algorithm + parameters, library/version, data lifetime, update path. This is your CBOM [S5][S14][S16].
+1. **See what you have.** Build the inventory from three angles at once: code/config scan (libraries, certificates, keys), network observation (what algorithms are actually negotiated on the wire), vendor attestations. Record: system, owner, algorithm + parameters, library/version, data lifetime, update path. This is your CBOM [S5][S14][S16].
 2. **Pick the defaults.** TLS 1.3 + X25519MLKEM768 (or ML-KEM-1024 for CNSA regimes); ML-DSA-65 signatures for general certs; SLH-DSA or LMS/XMSS for roots/firmware; AES-256/SHA-384+ where long-term margin is cheap. Write them into standards and procurement [S17][S18].
 3. **Upgrade the crypto plumbing.** Current validated libraries and language stacks first; then load balancers, API gateways, VPN gateways, SSH servers, HSM firmware. Keep a fallback that is hybrid, never classical-only, for sensitive paths.
 4. **Protect the outer tunnel too.** IPsec PPK now; WireGuard PSK on site-to-site; plan ML-KEM IKEv2 when standardised products arrive [S4][S15].
 5. **Re-wrap stored secrets.** Database/backup wrapping keys and long-lived key material: re-encrypt/wrap with hybrid or quantum-safe import paths; schedule the rest by data lifetime [S5].
-6. **Test like it matters.** Handshake sizes and fragmentation, latency under load, certificate-chain limits in every client (browsers, mobile, embedded, OT gateways), downgrade resistance, and logging. Most failures are compatibility, not maths.
+6. **Test like it matters.** Handshake sizes and fragmentation, latency under load, certificate-chain limits in every client (browsers, mobile, embedded, OT gateways), downgrade resistance, logging. Most failures are compatibility, not maths.
 7. **Make swapping routine.** Externalise algorithm choice into configuration; support negotiation with downgrade protection; rehearse a rotation (e.g., ML-KEM → HQC, ML-DSA → FN-DSA for a service) before you need it. Agility you have not rehearsed is agility you do not have [S6][S20].
 
 ## 7. Network security operations for the PQC era
 
-- **Log the cryptography, per session:** client-proposed and server-selected key-exchange and signature algorithms, TLS version, and hybrid/classical/PQC classification — streamed to your SIEM. This single habit finds unready clients, misconfigurations (pure-PQC where hybrid was intended, classical fallback), and silent inspection gaps [S16].
+- **Log the cryptography, per session:** client-proposed and server-selected key-exchange and signature algorithms, TLS version, hybrid/classical/PQC classification - streamed to your SIEM. This single habit finds unready clients, misconfigurations (pure-PQC where hybrid was intended, classical fallback), silent inspection gaps [S16].
 - **Inspect without stripping:** inline gateways must terminate hybrid TLS on both legs and apply the same malware/DLP/access policies as for classical traffic. Measure inspection coverage as a KPI; alert on sessions that bypass ("fail-open") instead of discovering them in an audit [S4].
 - **Govern by profile:** allow-list crypto profiles per source/destination/region (e.g., CNSA-strict internal links, hybrid-first internet egress, national-crypto rules where they apply). Policies must be enforceable centrally, or they will drift [S4][S14].
 - **Treat branch tunnels as in-scope:** an inspected inner TLS session does not help if the outer IPsec tunnel is harvestable. PPK/hybrid IKEv2 closes that gap [S15].
 - **Keep trust governance:** control over inspection certificates/keys (and the ability to revoke a compromised CA instantly) matters more, not less, when chains grow and diversify [S4].
 
-## 8. What industry should do next — by role
+## 8. What industry should do next - by role
 
 <Roadmap>
   The sequence matters: hybrid key exchange first (stops today's recording risk), signatures and hardware roots in parallel (longest lead times), agility throughout.
@@ -170,21 +170,21 @@ PQC's practical surprise is size. A classical X25519 key share is **32 bytes**. 
 | Myth | Fact |
 |---|---|
 | "RSA-2048 was broken in December 2026." | No public evidence. Agencies said undisclosed AI findings affect *some* cryptography and are *not* an immediate widespread threat; methods and algorithms are withheld [S8][S12]. |
-| "Wait until 2030 to start." | Recorded traffic is exposed now, hardware bought now runs past 2035, and migration takes years. 2030 is the finish line for key exchange, not the starting gun [S11][S17]. |
+| "Wait until 2030 to start." | Recorded traffic is exposed now, hardware bought now runs past 2035, migration takes years. 2030 is the finish line for key exchange, not the starting gun [S11][S17]. |
 | "PQC means quantum hardware (QKD)." | PQC is software maths on today's machines. QKD is a separate, hardware-heavy technology agencies do not recommend for national security systems [S1][S14]. |
 | "AES is broken by quantum too." | Grover only halves effective strength. AES-256 remains in the ~128-bit comfort zone; keep it, patch implementations [S14]. |
-| "Hybrid is pointless complexity." | Hybrid stays secure if *either* half holds — protection today and tomorrow, plus a migration bridge. Only CNSA/NSS profiles specify pure-PQC configurations [S17][S18]. |
+| "Hybrid is pointless complexity." | Hybrid stays secure if *either* half holds - protection today and tomorrow, plus a migration bridge. Only CNSA/NSS profiles specify pure-PQC configurations [S17][S18]. |
 | "New standards still aren't ready." | ML-KEM/ML-DSA/SLH-DSA are final and widely deployed in browsers/cloud. HQC/FN-DSA are the exceptions: selected, not yet published [S1][S2]. |
 
-## Watch — videos on the December 2026 RSA scare (annotated)
+## Watch - videos on the December 2026 RSA scare (annotated)
 
 Videos are where most people met this story, so treat them as explainers to check against Sections 1–2 above, not as evidence. Each entry says what it is good for and where to be careful. All were published in the week of the NSA advisory unless marked "background."
 
 <VideoCard
   id="_uakNjlJ718"
-  title="Fireship — Did AI just crack the 49 year old math that secures the internet?"
+  title="Fireship - Did AI just crack the 49 year old math that secures the internet?"
   meta="Fireship · YouTube · 2 Dec 2026 · [S21]"
-  good="The clearest retelling of how the rumour actually spread: the late-night blog comment, the cryptographers' statement, and what Anthropic was really sitting on. Start here to understand the story."
+  good="The clearest retelling of how the rumour actually spread: the late-night blog comment, the cryptographers' statement, what Anthropic was really sitting on. Start here to understand the story."
   careful="Fast-paced entertainment format. Its 'ban after 2035' shorthand is more precisely NIST's deprecated after 2030, disallowed after 2035 (Section 1)."
 />
 
@@ -193,14 +193,14 @@ Videos are where most people met this story, so treat them as explainers to chec
   title="Quantum Computers vs. RSA 2048: Who Actually Wins?"
   meta="YouTube · Dec 2026 · [S22]"
   good="The most systematic of the new explainers: three different meanings of 'AI broke encryption' (bug vs. optimisation vs. new maths), how RSA/TLS work, Shor's algorithm, why today's hardware is not enough, then ML-KEM/ML-DSA. Concludes no public evidence AI cracked RSA-2048 as of 1 Dec."
-  careful="Longer than Fireship. Qubit counts in any video date quickly — check the companion analysis for current resource estimates."
+  careful="Longer than Fireship. Qubit counts in any video date quickly - check the companion analysis for current resource estimates."
 />
 
 <VideoCard
   id="161H4Poa1GQ"
   title="Did AI Just Crack RSA-2048? What's Real and What Would Be the Consequences?"
   meta="YouTube · Dec 2026 · [S23]"
-  good="Best on the factoring records: RSA-250, RSA-260 and RSA-896 explained with toy numbers, and why RSA-2048 is tens of billions of times harder classically."
+  good="Best on the factoring records: RSA-250, RSA-260 and RSA-896 explained with toy numbers, why RSA-2048 is tens of billions of times harder classically."
   careful="Cross-check any 'just switch to elliptic curves' advice: ECC is also broken by Shor on a large quantum computer (Section 1). The durable fix is hybrid PQC, not ECC."
 />
 
@@ -216,8 +216,8 @@ Videos are where most people met this story, so treat them as explainers to chec
   id="UZVIo91NS-Q"
   title="Did AI Break Encryption? The Dec 2 NSA Advisory Explained"
   meta="YouTube · Dec 2026 · [S25]"
-  good="Timeline-focused: classical vs. quantum routes to a break, a 2026 audit of AI cryptanalysis claims and leaks, and what a real transition requires."
-  careful="Reports (via The Information) that OpenAI told staff on 12 Nov 2026 to stop running models on encryption-breaking maths — secondary reporting, not a primary OpenAI statement."
+  good="Timeline-focused: classical vs. quantum routes to a break, a 2026 audit of AI cryptanalysis claims and leaks, what a real transition requires."
+  careful="Reports (via The Information) that OpenAI told staff on 12 Nov 2026 to stop running models on encryption-breaking maths - secondary reporting, not a primary OpenAI statement."
 />
 
 <VideoCard
@@ -225,31 +225,31 @@ Videos are where most people met this story, so treat them as explainers to chec
   title="The Wake-Up Call: AI Changed the Encryption Timeline"
   meta="KryptoMindz Technologies · YouTube · 2 Dec 2026 · [S26]"
   good="Practitioner framing: encryption is not broken today but the timeline shortened; covers harvest-now-decrypt-later plus US/UK/EU and India deadlines, ending with five actions for the quarter."
-  careful="Course promotion in the description. Deadline summaries are simplified — use Appendix A3 for your region."
+  careful="Course promotion in the description. Deadline summaries are simplified - use Appendix A3 for your region."
 />
 
 <VideoCard
   id="lnSFpxkftuM"
-  title="Anastasia Marchenkova — Quantum Computing: One Weird Trick to Break RSA Encryption"
+  title="Anastasia Marchenkova - Quantum Computing: One Weird Trick to Break RSA Encryption"
   meta="YouTube · background explainer · [S27]"
-  good="The best foundations talk in the list: Shor's algorithm step by step, logical vs. physical qubits, hardware roadmaps, and mitigation. Watch this to understand why the threat is real in principle."
+  good="The best foundations talk in the list: Shor's algorithm step by step, logical vs. physical qubits, hardware roadmaps, mitigation. Watch this to understand why the threat is real in principle."
   careful="Older recording: specific qubit numbers/roadmap dates are dated. Concepts remain excellent; numbers should be replaced with the companion analysis."
 />
 
 <VideoCard
   id="PLqATPiC_Bcl8ZGx_EAxQHq0PKa2ii6pNE"
   playlist={true}
-  title="Palo Alto Networks — A CISO's Guide to Quantum Security (series)"
+  title="Palo Alto Networks - A CISO's Guide to Quantum Security (series)"
   meta="YouTube playlist · linked from Cyberpedia [S28]"
-  good="Executive-oriented series: why quantum is closer than assumed, and how to start. Useful board-level viewing."
+  good="Executive-oriented series: why quantum is closer than assumed, how to start. Useful board-level viewing."
   careful="Vendor-produced. Pair with NIST's own videos on the PQC hub [S1] for a non-commercial counterweight."
 />
 
 <Callout title="How to cite videos in your own writing">
-  Link the video *and* the primary source it discusses (e.g., Fireship [S21] → Anthropic/OpenAI statement [S12] → NSA/CISA statement [S8]). A video title like "Did AI just crack…?" is a question engineered for clicks; the answer inside is usually "no — here is the evidence trail." Repeating the title without the answer is how the December rumour propagated in the first place.
+  Link the video *and* the primary source it discusses (e.g., Fireship [S21] → Anthropic/OpenAI statement [S12] → NSA/CISA statement [S8]). A video title like "Did AI just crack…?" is a question engineered for clicks; the answer inside is usually "no - here is the evidence trail." Repeating the title without the answer is how the December rumour propagated in the first place.
 </Callout>
 
-## Appendix A — Technical reference
+## Appendix A - Technical reference
 
 ### A1. Parameter sets and sizes (bytes)
 
@@ -270,14 +270,14 @@ Sizes from FIPS 203/204/205 parameter tables [S2][S14]. NIST categories are comp
 
 | Protocol | Status | Enable now |
 |---|---|---|
-| TLS 1.3 / QUIC | **Standardised** — RFC 10024 hybrids (Aug 2026) | X25519MLKEM768 default; ML-KEM-1024 where CNSA applies; TLS 1.3 only for sensitive paths [S3] |
-| IPsec / IKEv2 | **Interim standard** — PPK RFC 8784; ML-KEM IKEv2 in progress | PPK on branch/site tunnels now; plan ML-KEM IKEv2 products next [S15] |
-| SSH | **Deployed** — hybrid key exchange in current implementations | Upgrade servers/clients; inventory classical-only hosts |
-| X.509 / PKI | **Algorithms final** — ML-DSA in FIPS 204; LAMPS profiles advancing [S14] | Dual-stack CAs; test chain sizes/HSMs; SLH-DSA/LMS roots |
-| OpenPGP / S/MIME | **Profiles emerging** — e.g. RFC 9980 (OpenPGP) | Pilot; do not promise quantum-safe messaging until endpoints support it |
-| Secure boot / firmware | **Final (hash-based)** — SP 800-208 LMS/XMSS; SLH-DSA FIPS 205 | Sign releases with hash-based schemes; ensure field update path |
+| TLS 1.3 / QUIC | **Standardised** - RFC 10024 hybrids (Aug 2026) | X25519MLKEM768 default; ML-KEM-1024 where CNSA applies; TLS 1.3 only for sensitive paths [S3] |
+| IPsec / IKEv2 | **Interim standard** - PPK RFC 8784; ML-KEM IKEv2 in progress | PPK on branch/site tunnels now; plan ML-KEM IKEv2 products next [S15] |
+| SSH | **Deployed** - hybrid key exchange in current implementations | Upgrade servers/clients; inventory classical-only hosts |
+| X.509 / PKI | **Algorithms final** - ML-DSA in FIPS 204; LAMPS profiles advancing [S14] | Dual-stack CAs; test chain sizes/HSMs; SLH-DSA/LMS roots |
+| OpenPGP / S/MIME | **Profiles emerging** - e.g. RFC 9980 (OpenPGP) | Pilot; do not promise quantum-safe messaging until endpoints support it |
+| Secure boot / firmware | **Final (hash-based)** - SP 800-208 LMS/XMSS; SLH-DSA FIPS 205 | Sign releases with hash-based schemes; ensure field update path |
 
-### A3. Regional regimes differ — document yours per system
+### A3. Regional regimes differ - document yours per system
 
 | Regime | Key-exchange preference | Signatures |
 |---|---|---|
@@ -287,15 +287,15 @@ Sizes from FIPS 203/204/205 parameter tables [S2][S14]. NIST categories are comp
 | EU / DE (BSI) / FR (ANSSI) | Hybrid strongly recommended interim | High-risk complete by 2030; medium-risk by 2035 (guidance via national duties) |
 | Australia (ASD) | Pure-leaning; ML-DSA-65/ML-KEM-768 stepping to 1024/87 | Cease traditional asymmetric crypto by end-2030 (recommendation) |
 
-Synthesis of NIST IR 8547, CNSA 2.0 FAQ, NCSC/BSI/ANSSI/ASD guidance as summarised in [S14][S17][S18]. Legal force varies by instrument — verify nationally before committing dates.
+Synthesis of NIST IR 8547, CNSA 2.0 FAQ, NCSC/BSI/ANSSI/ASD guidance as summarised in [S14][S17][S18]. Legal force varies by instrument - verify nationally before committing dates.
 
 ### A4. Timeline to 2035
 
 <Timeline>
-  Deadlines are governance choices driven by migration lead times and recording risk — not predictions that RSA falls first. NIST signalled in Dec 2026 that its deprecation timeline may tighten further [S11].
+  Deadlines are governance choices driven by migration lead times and recording risk - not predictions that RSA falls first. NIST signalled in Dec 2026 that its deprecation timeline may tighten further [S11].
 </Timeline>
 
-## Appendix B — Layer-by-layer rollout checklists
+## Appendix B - Layer-by-layer rollout checklists
 
 ### B1. Product / application team (one sprint board)
 
@@ -316,19 +316,19 @@ Synthesis of NIST IR 8547, CNSA 2.0 FAQ, NCSC/BSI/ANSSI/ASD guidance as summaris
 
 - [ ] Standard library builds validated (FIPS 140-3 where required); kernel offload (kTLS/IPsec) tested with PQC groups.
 - [ ] Secure Boot keys and firmware signing moved to hash-based schemes; update path proven on a spare unit.
-- [ ] Every fixed-root device classified: updatable / gateway-wrapped / funded replacement — with dates.
+- [ ] Every fixed-root device classified: updatable / gateway-wrapped / funded replacement - with dates.
 - [ ] Procurement template updated: PQC roadmap, agility, CBOM, validation evidence, change notification.
 
 ## Sources and further reading
 
 Numbering matches in-text citations. Vendor blogs are cited for published engineering experience; product capabilities should be re-verified with the vendor. All links accessed December 2026.
 
-- **[S1] NIST — Post-Quantum Cryptography hub.** https://www.nist.gov/pqc
-- **[S2] NIST — First three PQC standards** (FIPS 203/204/205, 13 Aug 2024): https://csrc.nist.gov/pubs/fips/203/final · https://csrc.nist.gov/pubs/fips/204/final · https://csrc.nist.gov/pubs/fips/205/final — HQC selection (11 Mar 2025): https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption
-- **[S3] IETF RFC 10024** — PQ/Traditional Hybrid Key Agreement for TLS 1.3 (Aug 2026). https://www.rfc-editor.org/rfc/rfc10024 · Hybrid key exchange explainer: https://www.zscaler.com/blogs/product-insights/pqc-modern-cryptographic-key-exchange-deep-dive
-- **[S4] Governing/inspecting PQC traffic without hardware refresh** (multi-packet ClientHello, per-leg negotiation, crypto profiles, trust governance) — vendor engineering blog, 12 Nov 2026. https://www.zscaler.com/blogs/product-insights/future-proofing-enterprise-traffic-how-govern-and-inspect-post-quantum
-- **[S5] Google Cloud — Moving to post-quantum cryptography** (4 Dec 2026; 2029 target, CBOM, hybrid TLS, KMS agility). https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now
-- **[S6] Staying the course: cryptographic agility** (Anthropic lattice findings; CIRG assessment; diversity) — vendor blog, 30 Nov 2026. https://www.zscaler.com/blogs/product-insights/staying-course-post-quantum-cryptography-why-cryptographic-agility-matters · CIRG: https://cirg.org/statements/1/
+- **[S1] NIST - Post-Quantum Cryptography hub.** https://www.nist.gov/pqc
+- **[S2] NIST - First three PQC standards** (FIPS 203/204/205, 13 Aug 2024): https://csrc.nist.gov/pubs/fips/203/final · https://csrc.nist.gov/pubs/fips/204/final · https://csrc.nist.gov/pubs/fips/205/final - HQC selection (11 Mar 2025): https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption
+- **[S3] IETF RFC 10024** - PQ/Traditional Hybrid Key Agreement for TLS 1.3 (Aug 2026). https://www.rfc-editor.org/rfc/rfc10024 · Hybrid key exchange explainer: https://www.zscaler.com/blogs/product-insights/pqc-modern-cryptographic-key-exchange-deep-dive
+- **[S4] Governing/inspecting PQC traffic without hardware refresh** (multi-packet ClientHello, per-leg negotiation, crypto profiles, trust governance) - vendor engineering blog, 12 Nov 2026. https://www.zscaler.com/blogs/product-insights/future-proofing-enterprise-traffic-how-govern-and-inspect-post-quantum
+- **[S5] Google Cloud - Moving to post-quantum cryptography** (4 Dec 2026; 2029 target, CBOM, hybrid TLS, KMS agility). https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now
+- **[S6] Staying the course: cryptographic agility** (Anthropic lattice findings; CIRG assessment; diversity) - vendor blog, 30 Nov 2026. https://www.zscaler.com/blogs/product-insights/staying-course-post-quantum-cryptography-why-cryptographic-agility-matters · CIRG: https://cirg.org/statements/1/
 - **[S7] Anthropic lattice research papers.** https://github.com/anthropics/formal-math/tree/main/lattices
 - **[S8] ONCD/NSA/CISA joint statement** (2 Dec 2026). https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities
 - **[S9] NSA immediate transition advisory** (2 Dec 2026) + PP-26-4956. https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
@@ -336,13 +336,13 @@ Numbering matches in-text citations. Vendor blogs are cited for published engine
 - **[S11] NIST statement on recent research** (3 Dec 2026). https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
 - **[S12] Anthropic & OpenAI joint cryptography statement** (5 Dec 2026). https://www.anthropic.com/news/joint-statement-cryptography
 - **[S13] Anthropic cryptanalysis safeguards** (8 Dec 2026) + harness guidance. https://claude.com/changelog/cyber-safeguards-cryptanalysis · https://claude.dev/blog/unhobbling-agent-harnesses
-- **[S14] Palo Alto Networks Cyberpedia — NIST PQC Standards.** https://www.paloaltonetworks.in/cyberpedia/pqc-standards (sublinks: PQC complete guide, migration strategies, CBOM, HNDL, quantum readiness — see analysis bibliography)
-- **[S15] Quantum-ready SSE / IPsec PPK** (RFC 8784) — vendor blog (17 Feb 2026) + white paper. https://www.zscaler.com/blogs/product-insights/future-proof-security-first-quantum-ready-security-service-edge-sse · https://www.zscaler.com/resources/white-papers/post-quantum-cryptography-pqc-challenges-opportunities.pdf
-- **[S16] PQC reporting & logging** — vendor blog (22 Sep 2025) + Zpedia overview. https://www.zscaler.com/blogs/product-insights/introducing-post-quantum-cryptography-pqc-interactive-reporting-and-logging · https://www.zscaler.com/zpedia/what-is-post-quantum-cryptography-pqc
+- **[S14] Palo Alto Networks Cyberpedia - NIST PQC Standards.** https://www.paloaltonetworks.in/cyberpedia/pqc-standards (sublinks: PQC complete guide, migration strategies, CBOM, HNDL, quantum readiness - see analysis bibliography)
+- **[S15] Quantum-ready SSE / IPsec PPK** (RFC 8784) - vendor blog (17 Feb 2026) + white paper. https://www.zscaler.com/blogs/product-insights/future-proof-security-first-quantum-ready-security-service-edge-sse · https://www.zscaler.com/resources/white-papers/post-quantum-cryptography-pqc-challenges-opportunities.pdf
+- **[S16] PQC reporting & logging** - vendor blog (22 Sep 2025) + Zpedia overview. https://www.zscaler.com/blogs/product-insights/introducing-post-quantum-cryptography-pqc-interactive-reporting-and-logging · https://www.zscaler.com/zpedia/what-is-post-quantum-cryptography-pqc
 - **[S17] NIST IR 8547 (final)** + EO 14412 / OMB M-26-15 deadlines. https://csrc.nist.gov/pubs/ir/8547/final
 - **[S18] NSA CNSA 2.0 suite & FAQ.** https://www.nsa.gov/Resources/CNSA-Suite/
-- **[S19] IETF RFC 9980** — PQC in OpenPGP (2026). https://www.rfc-editor.org/rfc/rfc9980
-- **[S20] Transition playbooks:** successful-transition guide, Q-Day primer, NCSC timelines, SP 800-227, CSWP 39 — URLs in the PDF bibliography and analysis document.
+- **[S19] IETF RFC 9980** - PQC in OpenPGP (2026). https://www.rfc-editor.org/rfc/rfc9980
+- **[S20] Transition playbooks:** successful-transition guide, Q-Day primer, NCSC timelines, SP 800-227, CSWP 39 - URLs in the PDF bibliography and analysis document.
 - **[S21] Fireship video.** https://www.youtube.com/watch?v=_uakNjlJ718
 - **[S22]** https://www.youtube.com/watch?v=ohywCdMic6w · **[S23]** https://www.youtube.com/watch?v=161H4Poa1GQ · **[S24]** https://www.youtube.com/watch?v=vHDWIv-sAZo · **[S25]** https://www.youtube.com/watch?v=UZVIo91NS-Q · **[S26]** https://www.youtube.com/watch?v=20EcxhXnQjI · **[S27]** https://www.youtube.com/watch?v=lnSFpxkftuM · **[S28]** https://www.youtube.com/playlist?list=PLqATPiC_Bcl8ZGx_EAxQHq0PKa2ii6pNE
 

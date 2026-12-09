@@ -1,6 +1,6 @@
 ---
 layout: ../layouts/BaseLayout.astro
-title: "Post-Quantum Cryptography — Industry Guide, Videos and Evidence Analysis"
+title: "Post-Quantum Cryptography - Industry Guide, Videos and Evidence Analysis"
 description: "Has RSA been broken? What did Anthropic and the NSA actually say in December 2026? A plain-language industry guide with annotated videos and a fully referenced evidence analysis."
 ---
 
@@ -10,7 +10,7 @@ import Icon from '../components/Icon.astro';
 
 # Post-Quantum Cryptography
 
-Has RSA been broken? What did Anthropic, OpenAI and the NSA actually say in December 2026? And how does industry enable quantum-safe security — in products, networks, and every layer down to the kernel?
+Has RSA been broken? What did Anthropic, OpenAI and the NSA actually say in December 2026? And how does industry enable quantum-safe security - in products, networks, every layer down to the kernel?
 
 Start with the guide. Dig into the evidence when you want receipts.
 
@@ -18,17 +18,17 @@ Start with the guide. Dig into the evidence when you want receipts.
   <div class="feature">
     <div class="ficon" style="background:#0b3d66"><Icon name="book" size={22} /></div>
     <h3>Industry Guide</h3>
-    <p>Algorithms, layer-by-layer rollout, diagrams and checklists — in plain language, with an 18-page PDF.</p>
+    <p>Algorithms, layer-by-layer rollout, diagrams and checklists - in plain language, with an 18-page PDF.</p>
   </div>
   <div class="feature">
     <div class="ficon" style="background:#075e8a"><Icon name="shield" size={22} /></div>
     <h3>Evidence Analysis</h3>
-    <p>Claim-by-claim fact check with primary sources: RSA-896, the Anthropic findings, and the "harness" story.</p>
+    <p>Claim-by-claim fact check with primary sources: RSA-896, the Anthropic findings, the "harness" story.</p>
   </div>
   <div class="feature">
     <div class="ficon" style="background:#0e7c7b"><Icon name="play" size={22} /></div>
     <h3>Annotated Videos</h3>
-    <p>Fireship and five more December 2026 explainers — each with what it's good for and where to be careful.</p>
+    <p>Fireship and five more December 2026 explainers - each with what it's good for and where to be careful.</p>
   </div>
   <div class="feature">
     <div class="ficon" style="background:#2a9d8f"><Icon name="layers" size={22} /></div>
@@ -39,11 +39,11 @@ Start with the guide. Dig into the evidence when you want receipts.
 
 <div class="card">
 
-## Industry Guide — read this first
+## Industry Guide - read this first
 
 Plain language · 18-page PDF · Algorithms, layer-by-layer rollout, diagrams, annotated videos
 
-What's happening in the industry, which NIST algorithms to use (ML-KEM, ML-DSA, SLH-DSA, HQC, FN-DSA), why bigger TLS handshakes break old firewalls, how to enable PQC in applications, transport, VPNs, PKI, the OS/kernel, and hardware — plus what to do by role before the 2030–2035 deadlines.
+What's happening in the industry, which NIST algorithms to use (ML-KEM, ML-DSA, SLH-DSA, HQC, FN-DSA), why bigger TLS handshakes break old firewalls, how to enable PQC in applications, transport, VPNs, PKI, the OS/kernel, hardware - plus what to do by role before the 2030–2035 deadlines.
 
 [Read the guide](/pqs-research/guide/) · [Download the PDF](/pqs-research/post-quantum-cryptography-industry-guide.pdf)
 
@@ -51,23 +51,23 @@ What's happening in the industry, which NIST algorithms to use (ML-KEM, ML-DSA, 
 
 <div class="card">
 
-## Evidence Analysis — the receipts
+## Evidence Analysis - the receipts
 
 Claim-by-claim fact check · RSA-896 · Anthropic/OpenAI findings · the "harness" claim · attack record
 
-The long-form analysis behind the guide: what was verified from primary sources, what was reported-but-unconfirmed, and what was debunked — including why "RSA is broken" headlines were wrong and where the garbled "Anthropic stopped the harness" story came from.
+The long-form analysis behind the guide: what was verified from primary sources, what was reported-but-unconfirmed, what was debunked - including why "RSA is broken" headlines were wrong and where the garbled "Anthropic stopped the harness" story came from.
 
 [Read the evidence analysis](/pqs-research/analysis/)
 
 </div>
 
-## Watch first — the December 2026 RSA scare in video
+## Watch first - the December 2026 RSA scare in video
 
 <VideoCard
   id="_uakNjlJ718"
-  title="Fireship — Did AI just crack the 49 year old math that secures the internet?"
+  title="Fireship - Did AI just crack the 49 year old math that secures the internet?"
   meta="Fireship · YouTube · 2 Dec 2026"
-  good="The clearest retelling of how the rumour spread, and what Anthropic was actually sitting on. Start here to understand the story."
+  good="The clearest retelling of how the rumour spread, what Anthropic was actually sitting on. Start here to understand the story."
   careful="Fast-paced format; its 'ban after 2035' shorthand is precisely NIST's deprecated after 2030, disallowed after 2035."
 />
 
@@ -76,11 +76,11 @@ The long-form analysis behind the guide: what was verified from primary sources,
   title="Quantum Computers vs. RSA 2048: Who Actually Wins?"
   meta="YouTube · Dec 2026"
   good="The most systematic explainer: three meanings of 'AI broke encryption', Shor's algorithm, why today's hardware is not enough, then ML-KEM/ML-DSA."
-  careful="Longer than Fireship. Qubit counts date quickly — check the analysis for current resource estimates."
+  careful="Longer than Fireship. Qubit counts date quickly - check the analysis for current resource estimates."
 />
 
 [All eight annotated videos in the guide](/pqs-research/guide/#watch)
 
 <Callout title="The one-sentence verdict">
-  RSA-2048 has **not** been broken — but data encrypted today can be recorded and read later, "Q-Day" forecasts sit in the 2030s, and official deadlines make migration a 2030–2035 programme. Start with hybrid TLS and an inventory; that is the highest-value move you can make this quarter.
+  RSA-2048 has **not** been broken - but data encrypted today can be recorded and read later, "Q-Day" forecasts sit in the 2030s, official deadlines make migration a 2030–2035 programme. Start with hybrid TLS and an inventory; that is the highest-value move you can make this quarter.
 </Callout>
