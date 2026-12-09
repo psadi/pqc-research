@@ -76,6 +76,30 @@ Content surfaces that must stay in sync:
   `AGENTS.md` and `spec.md` themselves - check your own edits with grep.
 - Plain language first, jargon second. Define a term where a non-specialist
   would stumble, then use it consistently (glossary: Appendix C of the guide).
+  The checkable form of this rule, from the 10 Dec 2026 jargon audit:
+  - Expand every acronym at first use on each page: full name plus the
+    abbreviation in parentheses. This covers organisation names (NIST,
+    NSA, CISA, ONCD, IETF), standards families (FIPS), plus protocols
+    plus systems (TLS, SSH, VPN, IPsec, QUIC, PKI, HSM). Per-page first
+    use resets on each new page. A reader landing mid-site from search
+    gets the expansion without flipping pages.
+  - Terms used in a page lede, a verdict callout, a heading intro, or a
+    figure must be glossed no later than that first appearance. A
+    glossary-only definition later in the document does not count as
+    defined for lede or figure use.
+  - Appendix C must carry every acronym used in the guide body. When a
+    lane introduces a new acronym, it adds the glossary row in the same
+    change, mirrored in the web guide plus the guide PDF source.
+  - Figure labels follow the same rule. Expand or plain-word every
+    acronym or shorthand in SVG text. Cryptic two-word shorthands are
+    banned (for example SIGNS & ROOTS) - say the plain thing.
+  - Headings stay slug-stable under the rule below. Gloss inside the
+    section opening line instead of renaming a heading to add an
+    expansion.
+  - Episode or insider names get a one-clause gloss at first use on the
+    page. This covers model codenames, candidate scheme names, plus
+    episode-specific terms like harness. A gloss buried in a later
+    deep section does not count.
 - Vendor-neutral: describe industry patterns. Name a vendor product only as
   a labelled example with a source link, never as narration or endorsement.
 - Unicode typography is welcome where it aids scanning (✓ ✗ → ↑ ↓ › · ⌘).
@@ -289,6 +313,9 @@ Notes:
 - Regenerate the content index after edits
   (`python3 scripts/content-index.py`) and re-run the dedupe check, so the
   submitted state is the checked state.
+- Expansion spot-check: grep the new or edited pages for all-caps tokens
+  plus figure SVG text. Confirm each token has a first-use expansion on
+  that page or a row in Appendix C. Fix gaps before finishing.
 
 ## AGENT_SUMMARY.md (required, never committed)
 

@@ -25,9 +25,9 @@ Direction first, details below. Numbers in brackets are the bibliography keys fo
   <div class="tl-item"><span class="tl-date">Mar 2025</span><div><strong>HQC selected as backup KEM</strong><p>Code-based diversity alongside lattice ML-KEM. [S2]</p></div></div>
   <div class="tl-item"><span class="tl-date">Sep 2025</span><div><strong>KEM usage guidance final</strong><p>SP 800-227 sets combiner plus parameter rules. [S20]</p></div></div>
   <div class="tl-item"><span class="tl-date">Jun 2026</span><div><strong>US deadlines accelerate</strong><p>Executive Order 14412 plus OMB M-26-15 set 2030 key-establishment plus 2031 signature targets. [S17] [A16] [A17]</p></div></div>
-  <div class="tl-item"><span class="tl-date">Jul 2026</span><div><strong>AI-assisted cryptanalysis goes public</strong><p>Anthropic publishes Mythos attacks on candidate HAWK plus reduced-round AES. No production impact. [A3]</p></div></div>
+  <div class="tl-item"><span class="tl-date">Jul 2026</span><div><strong>AI-assisted cryptanalysis goes public</strong><p>Anthropic publishes attacks by Mythos (Anthropic's unreleased Claude model used for the research) on HAWK (a candidate post-quantum signature scheme) plus reduced-round AES. No production impact. [A3]</p></div></div>
   <div class="tl-item"><span class="tl-date">Aug 2026</span><div><strong>Hybrid TLS standardised</strong><p>RFC 10024 finalises X25519MLKEM768-class groups for TLS 1.3. [S3]</p></div></div>
-  <div class="tl-item"><span class="tl-date">Sep 2026</span><div><strong>Classical factoring records fall</strong><p>RSA-260 plus RSA-896 factored with GPU GNFS. RSA-2048 unaffected. [A21] [A22]</p></div></div>
+  <div class="tl-item"><span class="tl-date">Sep 2026</span><div><strong>Classical factoring records fall</strong><p>RSA-260 plus RSA-896 factored with GPU GNFS (General Number Field Sieve, the standard classical factoring method). RSA-2048 unaffected. [A21] [A22]</p></div></div>
   <div class="tl-item"><span class="tl-date">Oct 2026</span><div><strong>NIST IR 8547 final</strong><p>Quantum-vulnerable public-key crypto deprecated after 2030, disallowed after 2035. [S17]</p></div></div>
   <div class="tl-item"><span class="tl-date">30 Nov 2026</span><div><strong>Anthropic lattice papers</strong><p>Quasi-polynomial quantum algorithm for structured lattices. CIRG assesses practical impact as nil at standard sizes. [S6] [S7]</p></div></div>
   <div class="tl-item"><span class="tl-date">2 Dec 2026</span><div><strong>US agencies plus nine tech firms move</strong><p>ONCD/NSA/CISA: no immediate widespread threat, expedite upgrades. Industry joint statement follows. [S8] [S10]</p></div></div>
@@ -144,6 +144,8 @@ Discovery provenance: these primary papers plus notes were collated from sister 
 - **[SoK: Assessing Post-Quantum Cryptography Adoption in Software Development](https://arxiv.org/abs/2611.08442)** (arXiv:2611.08442). Systematisation of adoption evidence across standards, lifecycle coverage plus deployment maturity. Via Awesome PQC (listed twice there under variant titles - counted once here).
 
 ### Protocols: TLS, PKI, IPsec plus DNSSEC
+
+In this group, TLS means Transport Layer Security, PKI means public-key infrastructure, IPsec means Internet Protocol security, plus DNSSEC means Domain Name System Security Extensions, the signed-DNS system.
 
 - **[Layered Performance Analysis of TLS 1.3 Handshakes: Classical, Hybrid plus Pure Post-Quantum Key Exchange](https://arxiv.org/abs/2603.11006)** (arXiv:2603.11006). Handshake performance by layer. Via Awesome PQC.
 - **[Network Impact of Post-Quantum Certificate Chain sizes on Time to First Byte in TLS Deployments](https://arxiv.org/abs/2604.24869)** (arXiv:2604.24869). Certificate-chain size effect measured as time to first byte. Via Awesome PQC.

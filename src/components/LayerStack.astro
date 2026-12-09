@@ -5,16 +5,16 @@
   <text x="10" y="18" font-size="13" font-weight="bold" fill="#0b3d66">Figure 1 - The layer stack: enable PQC top to bottom, own every layer</text>
   <g font-size="11.5">
     <rect x="10" y="32" width="330" height="48" rx="7" fill="#0b3d66"/><text x="24" y="54" fill="#fff" font-weight="bold">1 · Applications &amp; APIs</text><text x="24" y="72" fill="#cfe3ee" font-size="10">Web apps · APIs · Email · Code signing</text>
-    <text x="356" y="52" fill="#22303f">Hybrid TLS · ML-DSA certs/tokens · re-wrap stored keys</text><text x="356" y="70" fill="#54657a" font-size="10">Owner: product engineering</text>
-    <rect x="10" y="90" width="330" height="48" rx="7" fill="#075e8a"/><text x="24" y="112" fill="#fff" font-weight="bold">2 · Transport</text><text x="24" y="130" fill="#cfe3ee" font-size="10">TLS 1.3 · QUIC · SSH · DTLS/SRTP</text>
-    <text x="356" y="110" fill="#22303f">RFC 10024 hybrid groups · TLS 1.3 only</text><text x="356" y="128" fill="#54657a" font-size="10">Owner: platform / network</text>
-    <rect x="10" y="148" width="330" height="48" rx="7" fill="#0e7c7b"/><text x="24" y="170" fill="#fff" font-weight="bold">3 · Network &amp; VPN</text><text x="24" y="188" fill="#d9f0ec" font-size="10">IPsec/IKEv2 · WireGuard · Proxies · SD-WAN</text>
-    <text x="356" y="168" fill="#22303f">IKEv2 PPK now · ML-KEM IKEv2 next · parse big handshakes</text><text x="356" y="186" fill="#54657a" font-size="10">Owner: network security</text>
-    <rect x="10" y="206" width="330" height="48" rx="7" fill="#2a9d8f"/><text x="24" y="228" fill="#fff" font-weight="bold">4 · Identity &amp; PKI</text><text x="24" y="246" fill="#e2f4ef" font-size="10">Certificates · HSMs · Signing keys</text>
-    <text x="356" y="226" fill="#22303f">ML-DSA / SLH-DSA chains · dual-stack roots</text><text x="356" y="244" fill="#54657a" font-size="10">Owner: PKI / IAM team</text>
-    <rect x="10" y="264" width="330" height="48" rx="7" fill="#57a99e"/><text x="24" y="286" fill="#fff" font-weight="bold">5 · OS &amp; Kernel</text><text x="24" y="304" fill="#eaf6f2" font-size="10">Crypto libraries · kTLS · Secure Boot</text>
+    <text x="356" y="52" fill="#22303f">Hybrid TLS · ML-DSA certificates/tokens · re-encrypt stored keys</text><text x="356" y="70" fill="#54657a" font-size="10">Owner: product engineering</text>
+    <rect x="10" y="90" width="330" height="48" rx="7" fill="#075e8a"/><text x="24" y="112" fill="#fff" font-weight="bold">2 · Transport</text><text x="24" y="130" fill="#cfe3ee" font-size="10">TLS 1.3 · QUIC · SSH · secure real-time links</text>
+    <text x="356" y="110" fill="#22303f">Combined key exchange (RFC 10024) · TLS 1.3 only</text><text x="356" y="128" fill="#54657a" font-size="10">Owner: platform / network</text>
+    <rect x="10" y="148" width="330" height="48" rx="7" fill="#0e7c7b"/><text x="24" y="170" fill="#fff" font-weight="bold">3 · Network &amp; VPN</text><text x="24" y="188" fill="#d9f0ec" font-size="10">IPsec/IKEv2 · WireGuard · Proxies · managed networks</text>
+    <text x="356" y="168" fill="#22303f">Pre-shared keys now · ML-KEM next · handle big handshakes</text><text x="356" y="186" fill="#54657a" font-size="10">Owner: network security</text>
+    <rect x="10" y="206" width="330" height="48" rx="7" fill="#2a9d8f"/><text x="24" y="228" fill="#fff" font-weight="bold">4 · Identity &amp; PKI</text><text x="24" y="246" fill="#e2f4ef" font-size="10">Certificates (PKI) · key stores · Signing keys</text>
+    <text x="356" y="226" fill="#22303f">ML-DSA / SLH-DSA chains · old + new certificate chains</text><text x="356" y="244" fill="#54657a" font-size="10">Owner: PKI / IAM team</text>
+    <rect x="10" y="264" width="330" height="48" rx="7" fill="#57a99e"/><text x="24" y="286" fill="#fff" font-weight="bold">5 · OS &amp; Kernel</text><text x="24" y="304" fill="#eaf6f2" font-size="10">Crypto libraries · kernel TLS · Secure Boot</text>
     <text x="356" y="284" fill="#22303f">Validated libraries · kernel offload · boot-key rotation</text><text x="356" y="302" fill="#54657a" font-size="10">Owner: platform / OS team</text>
-    <rect x="10" y="322" width="330" height="42" rx="7" fill="#8a5a0b"/><text x="24" y="342" fill="#fff" font-weight="bold">6 · Hardware &amp; Firmware</text><text x="24" y="358" fill="#fbeed3" font-size="10">TPM · Secure elements · IoT / OT devices</text>
-    <text x="356" y="340" fill="#22303f">Updatable roots or funded replacement plan</text><text x="356" y="358" fill="#54657a" font-size="10">Owner: hardware / OT</text>
+    <rect x="10" y="322" width="330" height="42" rx="7" fill="#8a5a0b"/><text x="24" y="342" fill="#fff" font-weight="bold">6 · Hardware &amp; Firmware</text><text x="24" y="358" fill="#fbeed3" font-size="10">Trusted chips · Secure elements · connected devices</text>
+    <text x="356" y="340" fill="#22303f">Updatable signing keys or funded replacement plan</text><text x="356" y="358" fill="#54657a" font-size="10">Owner: hardware / OT</text>
   </g>
 </svg><figcaption><slot /></figcaption></figure>

@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/BaseLayout.astro
 title: "Post-Quantum Cryptography - Industry Guide, Videos and Evidence Analysis"
-description: "Post-quantum cryptography in plain language: NIST standards, migration deadlines, layer-by-layer rollout guidance, annotated videos plus a fully referenced evidence analysis (worked example: the December 2026 RSA scare)."
+description: "Post-quantum cryptography in plain language: NIST (National Institute of Standards and Technology) standards, migration deadlines, layer-by-layer rollout guidance, annotated videos plus a referenced evidence analysis (worked example: the December 2026 RSA scare)."
 ---
 
 import Callout from '../components/Callout.astro';
@@ -10,7 +10,7 @@ import Icon from '../components/Icon.astro';
 
 # Post-Quantum Cryptography
 
-Post-quantum cryptography (PQC) replaces RSA plus elliptic-curve crypto with NIST-standardised algorithms. This site collates the standards, the deadlines, plus rollout guidance in plain language - from applications down to the kernel.
+Post-quantum cryptography (PQC) replaces RSA plus elliptic-curve crypto with algorithms standardised by NIST (National Institute of Standards and Technology). This site collates the standards, the deadlines, plus rollout guidance in plain language - from applications down to the kernel.
 
 The December 2026 RSA scare is the worked example in the evidence analysis: a live test of how rumours outrun primary sources. Start with the guide. Dig into the evidence when you want receipts.
 
@@ -33,7 +33,7 @@ The December 2026 RSA scare is the worked example in the evidence analysis: a li
   <div class="feature">
     <div class="ficon" style="background:#7fa3b8"><Icon name="layers" size={22} /></div>
     <h3>Every Layer</h3>
-    <p>Apps → TLS/SSH → VPN → PKI → OS/kernel → hardware/firmware: where PQC lands and who owns it.</p>
+    <p>Apps → TLS/SSH → VPN → PKI → OS/kernel → hardware/firmware: where PQC lands and who owns it. TLS (Transport Layer Security), SSH (Secure Shell), VPN (virtual private network), PKI (public-key infrastructure), kernel (core software layer of an operating system), firmware (built-in device software).</p>
   </div>
 </div>
 
@@ -43,7 +43,7 @@ The December 2026 RSA scare is the worked example in the evidence analysis: a li
 
 Plain language · 18-page PDF · Algorithms, layer-by-layer rollout, diagrams, annotated videos
 
-What's happening in the industry, which NIST algorithms to use (ML-KEM, ML-DSA, SLH-DSA, HQC, FN-DSA), why bigger TLS handshakes break old firewalls, how to enable PQC in applications, transport, VPNs, PKI, the OS/kernel, hardware - plus what to do by role before the 2030–2035 deadlines.
+What's happening in the industry, which new NIST algorithms to use (ML-KEM, ML-DSA, SLH-DSA, HQC, FN-DSA - full names plus plain explanations in guide Section 3), why bigger TLS handshakes (the opening exchange where two machines agree session keys) break old firewalls, how to enable PQC in applications, transport, VPNs, PKI, the OS/kernel, hardware - plus what to do by role before the 2030–2035 deadlines.
 
 [Read the guide](/pqc-research/guide/) · [Guide PDF](/pqc-research/post-quantum-cryptography-industry-guide.pdf) · [Executive brief PDF](/pqc-research/post-quantum-cryptography-executive-brief.pdf) · [Evidence analysis PDF](/pqc-research/post-quantum-cryptography-analysis.pdf)
 

@@ -58,7 +58,7 @@ small { color: #54657a; }
   <div class="kicker">Industry Guide &bull; December 2026</div>
   <h1>Post-Quantum Cryptography</h1>
   <div class="sub">What is happening, which new algorithms to use, how to enable quantum-safe security in products and networks - at every layer, from apps down to the chip.</div>
-  <div class="verdict"><strong>The one-sentence verdict:</strong> RSA-2048 has <strong>not</strong> been broken - but data encrypted today can be recorded and read later, “Q-Day” forecasts sit in the 2030s, official deadlines now make migration a 2030–2035 programme. Start with hybrid TLS and an inventory; that is the highest-value move you can make this quarter.</div>
+  <div class="verdict"><strong>The one-sentence verdict:</strong> RSA-2048 has <strong>not</strong> been broken - but data encrypted today can be recorded and read later, “Q-Day” (shorthand for the day a cryptographically relevant quantum computer first works; date unknown) forecasts sit in the 2030s, official deadlines now make migration a 2030–2035 programme. Start with hybrid (classical plus PQC algorithms in one handshake) TLS (Transport Layer Security) and an inventory; that is the highest-value move you can make this quarter.</div>
   <div class="meta">By Adithya PS. Compiled with AI agent assistance. Human reviewed 10 Dec 2026.<br>Audience: executives, architects, network and platform engineers<br>
   Main text in plain language &bull; Technical appendix for engineers<br>
   Vendor-neutral &bull; Fully referenced &bull; Companion to <em>post-quantum-cryptography-analysis.md</em></div>
@@ -81,7 +81,7 @@ small { color: #54657a; }
   <li>Sources and further reading</li>
 </ol>
 <div class="callout"><span class="t">How to read this guide</span>
-Two words explain most of PQC. <strong>Key exchange</strong> = how two machines secretly agree on a session key over an open network. <strong>Digital signature</strong> = mathematical proof of who sent something and that it was not altered. Today's versions of both (RSA, elliptic-curve crypto) can be broken by a large enough quantum computer. The new NIST standards simply replace the maths underneath - everything else in your product stays recognisable.</div>
+Two words explain most of PQC. <strong>Key exchange</strong> = how two machines secretly agree on a session key over an open network. <strong>Digital signature</strong> = mathematical proof of who sent something and that it was not altered. Today's versions of both (RSA, elliptic-curve crypto) can be broken by a large enough quantum computer. The new NIST (National Institute of Standards and Technology) standards simply replace the maths underneath - everything else in your product stays recognisable.</div>
 
 <h2>1. The short version - decisions for leadership</h2>
 <table>
@@ -91,16 +91,16 @@ Two words explain most of PQC. <strong>Key exchange</strong> = how two machines 
 <tr><td>What is at risk today?</td><td>Anything recorded now and meant to stay secret for years - “harvest now, decrypt later.” Also firmware and hardware that cannot be updated later, network gear that silently stops inspecting encrypted traffic.</td></tr>
 <tr><td>Are there finished standards?</td><td><strong>Yes.</strong> ML-KEM (secrets), ML-DSA (signatures), SLH-DSA (backup signatures) - final since Aug 2024. Two more (FN-DSA compact signatures, HQC backup key exchange) are selected but <em>not yet published</em>; do not build against them yet.</td></tr>
 <tr><td>When must we finish?</td><td>Plan for <strong>2030</strong> (old public-key crypto deprecated; US federal key establishment by 31 Dec 2030) and <strong>2035</strong> (disallowed / fully migrated). Signatures follow in 2031 for US federal high-impact systems. Treat vendor dates as hard: suppliers are already being forced to move.</td></tr>
-<tr><td>What should we fund first?</td><td>(1) A complete crypto inventory, (2) hybrid TLS 1.3 for long-lived data, (3) a firmware/signing plan, (4) procurement rules requiring crypto-agility. Everything else follows.</td></tr>
+<tr><td>What should we fund first?</td><td>(1) A complete crypto inventory, (2) hybrid TLS 1.3 for long-lived data, (3) a firmware/signing plan, (4) procurement rules requiring crypto-agility (ability to swap algorithms by configuration update instead of rearchitecture). Everything else follows.</td></tr>
 </table>
 
 <h2>2. What is going on in the industry right now</h2>
 <h3>Standards are finished; deployment is the bottleneck</h3>
-<p>NIST finalised the first three PQC standards in August 2024 after an eight-year international contest [S1][S2]. Since then the centre of gravity has moved from maths papers to plumbing: the IETF finalised hybrid TLS key exchange (<a href="https://www.rfc-editor.org/rfc/rfc10024.html">RFC 10024</a>, Aug 2026), browsers and operating systems have been turning hybrid post-quantum TLS on by default, cloud providers are rolling it through load balancers, browsers, internal networks [S3][S4][S5]. In plain terms: <strong>your endpoints and major websites are probably already negotiating post-quantum handshakes today</strong>, whether your security stack shows it or not. F5 Labs measured web PQC adoption in its 2025 State of PQC on the Web report [S35].</p>
+<p>NIST finalised the first three PQC standards in August 2024 after an eight-year international contest [S1][S2]. Since then the centre of gravity has moved from maths papers to plumbing: the IETF finalised hybrid TLS key exchange (<a href="https://www.rfc-editor.org/rfc/rfc10024.html">RFC 10024</a>, Aug 2026), browsers and operating systems have been turning hybrid post-quantum TLS on by default, cloud providers are rolling it through load balancers, browsers, internal networks [S3][S4][S5]. In plain terms: <strong>your endpoints and major websites are probably already negotiating post-quantum handshakes (opening exchange agreeing session keys) today</strong>, whether your security stack shows it or not. F5 Labs measured web PQC adoption in its 2025 State of PQC on the Web report [S35].</p>
 <h3>December 2026: an acceleration, not a break</h3>
 <ul>
-<li><strong>30 Nov 2026 - Anthropic lattice research.</strong> A theoretical quantum algorithm for certain structured-lattice problems behind ML-KEM/ML-DSA. Independent review (CIRG) assessed it as impractical at standard sizes - “galactic” scale, far beyond breaking RSA/ECC with a quantum machine. Nothing is broken; there is no CVE and nothing to patch [S6][S7].</li>
-<li><strong>2 Dec 2026 - US government + industry.</strong> ONCD/NSA/CISA said frontier AI had disclosed discoveries affecting <em>some</em> current cryptography, assessed <strong>no immediate and widespread threat</strong>, urged expedited upgrade. NSA told National Security Systems to “immediately accelerate” toward CNSA 2.0. Nine technology companies jointly supported faster migration the same day [S8][S9][S10].</li>
+<li><strong>30 Nov 2026 - Anthropic lattice research.</strong> A theoretical quantum algorithm for certain structured-lattice problems (a family of grid-like maths problems; ML-KEM plus ML-DSA build on module versions of them) behind ML-KEM/ML-DSA. Independent review (Cryptography Incident Review Group, CIRG) assessed it as impractical at standard sizes - “galactic” scale, far beyond breaking RSA/ECC with a quantum machine. Nothing is broken; no vulnerability advisory has been issued and nothing needs patching [S6][S7].</li>
+<li><strong>2 Dec 2026 - US government + industry.</strong> Office of the National Cyber Director (ONCD)/NSA/CISA said frontier AI had disclosed discoveries affecting <em>some</em> current cryptography, assessed <strong>no immediate and widespread threat</strong>, urged expedited upgrade. NSA told National Security Systems to “immediately accelerate” toward CNSA 2.0 (Commercial National Security Algorithm). Nine technology companies jointly supported faster migration the same day [S8][S9][S10].</li>
 <li><strong>3 Dec 2026 - NIST.</strong> “Remains confident” in the PQC standards; will soon release a revised, more aggressive deprecation timeline; prioritise high-risk systems now [S11].</li>
 <li><strong>5 &amp; 8 Dec 2026 - AI-lab findings and restrictions.</strong> Anthropic and OpenAI reported separate, still-undisclosed weaknesses in some internet cryptography, unrelated to the lattice papers and not an immediate public threat. Anthropic then barred using Claude to develop new ways to break widely used cryptography [S12][S13]. The widely repeated “harness” version of this story conflates that ban with Anthropic's same-day guidance to remove stale instructions from agent harnesses - see the companion analysis document for the full evidence trail.</li>
 </ul>
@@ -112,7 +112,7 @@ Sections 5–7 draw on published engineering experience from network-security ve
 <h2>3. The new algorithms, in plain words</h2>
 <table>
 <tr><th style="width:17%">Algorithm</th><th style="width:18%">Your job for it</th><th style="width:26%">Plain-English idea</th><th>Watch out for</th><th style="width:15%">Standard / download</th></tr>
-<tr><td><strong>ML-KEM</strong><br>FIPS 203</td><td>Secret-sharing<br>(key exchange)</td><td>Two machines hide a secret inside a hard lattice puzzle. Only the intended receiver can unwrap it. Fast, compact for PQC.</td><td>Keys/ciphertexts ~1 KB vs 32 bytes today - handshakes get bigger (Section 5).</td><td><a href="https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.203.pdf">FIPS 203</a></td></tr>
+<tr><td><strong>ML-KEM</strong><br>FIPS 203</td><td>Secret-sharing<br>(key exchange)</td><td>Two machines hide a secret inside a hard lattice puzzle. Only the intended receiver can unwrap it. Fast, compact for PQC.</td><td>Keys/ciphertexts (encrypted data) ~1 KB vs 32 bytes today - handshakes get bigger (Section 5).</td><td><a href="https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.203.pdf">FIPS 203</a></td></tr>
 <tr><td><strong>ML-DSA</strong><br>FIPS 204</td><td>Digital signatures<br>(identity, certificates)</td><td>The everyday replacement for RSA/ECDSA signatures. Good balance of speed and size.</td><td>Signatures ~3 KB. Certificate chains grow; test every handshake and token.</td><td><a href="https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf">FIPS 204</a></td></tr>
 <tr><td><strong>SLH-DSA</strong><br>FIPS 205</td><td>Backup signatures</td><td>Security rests only on hash functions we already trust. Conservative choice for roots of trust and firmware.</td><td>Signatures 8–50 KB, slow signing. Use sparingly, where size hardly matters.</td><td><a href="https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.205.pdf">FIPS 205</a></td></tr>
 <tr><td><strong>HQC</strong><br>selected 2025</td><td>Backup secret-sharing</td><td>Different maths (error-correcting codes) - insurance if lattice assumptions weaken.</td><td><span class="tag amber">NOT FINAL</span> No published FIPS yet. Design for it; don't deploy against drafts.</td><td><a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption">NIST HQC selection</a></td></tr>
@@ -131,17 +131,17 @@ PQC is ordinary software maths running on today's computers. Quantum key distrib
   <text x="10" y="18" font-size="13" font-weight="bold" fill="#15171a">Figure 1 - The layer stack: enable PQC top to bottom, own every layer</text>
   <g font-size="11.5">
     <rect x="10" y="32" width="330" height="48" rx="7" fill="#15171a"/><text x="24" y="54" fill="#fff" font-weight="bold">1 · Applications &amp; APIs</text><text x="24" y="72" fill="#cfe3ee" font-size="10">Web apps · APIs · Email · Code signing</text>
-    <text x="356" y="52" fill="#22303f">Hybrid TLS · ML-DSA certs/tokens · re-wrap stored keys</text><text x="356" y="70" fill="#54657a" font-size="10">Owner: product engineering</text>
-    <rect x="10" y="90" width="330" height="48" rx="7" fill="#3d6e96"/><text x="24" y="112" fill="#fff" font-weight="bold">2 · Transport</text><text x="24" y="130" fill="#cfe3ee" font-size="10">TLS 1.3 · QUIC · SSH · DTLS/SRTP</text>
-    <text x="356" y="110" fill="#22303f">RFC 10024 hybrid groups · TLS 1.3 only</text><text x="356" y="128" fill="#54657a" font-size="10">Owner: platform / network</text>
-    <rect x="10" y="148" width="330" height="48" rx="7" fill="#4f7d94"/><text x="24" y="170" fill="#fff" font-weight="bold">3 · Network &amp; VPN</text><text x="24" y="188" fill="#d9f0ec" font-size="10">IPsec/IKEv2 · WireGuard · Proxies · SD-WAN</text>
-    <text x="356" y="168" fill="#22303f">IKEv2 PPK now · ML-KEM IKEv2 next · parse big handshakes</text><text x="356" y="186" fill="#54657a" font-size="10">Owner: network security</text>
-    <rect x="10" y="206" width="330" height="48" rx="7" fill="#2a9d8f"/><text x="24" y="228" fill="#fff" font-weight="bold">4 · Identity &amp; PKI</text><text x="24" y="246" fill="#e2f4ef" font-size="10">Certificates · HSMs · Signing keys</text>
-    <text x="356" y="226" fill="#22303f">ML-DSA / SLH-DSA chains · dual-stack roots</text><text x="356" y="244" fill="#54657a" font-size="10">Owner: PKI / IAM team</text>
-    <rect x="10" y="264" width="330" height="48" rx="7" fill="#57a99e"/><text x="24" y="286" fill="#fff" font-weight="bold">5 · OS &amp; Kernel</text><text x="24" y="304" fill="#eaf6f2" font-size="10">Crypto libraries · kTLS · Secure Boot</text>
+    <text x="356" y="52" fill="#22303f">Hybrid TLS · ML-DSA certificates/tokens · re-encrypt stored keys</text><text x="356" y="70" fill="#54657a" font-size="10">Owner: product engineering</text>
+    <rect x="10" y="90" width="330" height="48" rx="7" fill="#3d6e96"/><text x="24" y="112" fill="#fff" font-weight="bold">2 · Transport</text><text x="24" y="130" fill="#cfe3ee" font-size="10">TLS 1.3 · QUIC · SSH · secure real-time links</text>
+    <text x="356" y="110" fill="#22303f">Combined key exchange (RFC 10024) · TLS 1.3 only</text><text x="356" y="128" fill="#54657a" font-size="10">Owner: platform / network</text>
+    <rect x="10" y="148" width="330" height="48" rx="7" fill="#4f7d94"/><text x="24" y="170" fill="#fff" font-weight="bold">3 · Network &amp; VPN</text><text x="24" y="188" fill="#d9f0ec" font-size="10">IPsec/IKEv2 · WireGuard · Proxies · managed networks</text>
+    <text x="356" y="168" fill="#22303f">Pre-shared keys now · ML-KEM next · handle big handshakes</text><text x="356" y="186" fill="#54657a" font-size="10">Owner: network security</text>
+    <rect x="10" y="206" width="330" height="48" rx="7" fill="#2a9d8f"/><text x="24" y="228" fill="#fff" font-weight="bold">4 · Identity &amp; PKI</text><text x="24" y="246" fill="#e2f4ef" font-size="10">Certificates (PKI) · key stores · Signing keys</text>
+    <text x="356" y="226" fill="#22303f">ML-DSA / SLH-DSA chains · old + new certificate chains</text><text x="356" y="244" fill="#54657a" font-size="10">Owner: PKI / IAM team</text>
+    <rect x="10" y="264" width="330" height="48" rx="7" fill="#57a99e"/><text x="24" y="286" fill="#fff" font-weight="bold">5 · OS &amp; Kernel</text><text x="24" y="304" fill="#eaf6f2" font-size="10">Crypto libraries · kernel TLS · Secure Boot</text>
     <text x="356" y="284" fill="#22303f">Validated libraries · kernel offload · boot-key rotation</text><text x="356" y="302" fill="#54657a" font-size="10">Owner: platform / OS team</text>
-    <rect x="10" y="322" width="330" height="42" rx="7" fill="#8a5a0b"/><text x="24" y="342" fill="#fff" font-weight="bold">6 · Hardware &amp; Firmware</text><text x="24" y="358" fill="#fbeed3" font-size="10">TPM · Secure elements · IoT / OT devices</text>
-    <text x="356" y="340" fill="#22303f">Updatable roots or funded replacement plan</text><text x="356" y="358" fill="#54657a" font-size="10">Owner: hardware / OT</text>
+    <rect x="10" y="322" width="330" height="42" rx="7" fill="#8a5a0b"/><text x="24" y="342" fill="#fff" font-weight="bold">6 · Hardware &amp; Firmware</text><text x="24" y="358" fill="#fbeed3" font-size="10">Trusted chips · Secure elements · connected devices</text>
+    <text x="356" y="340" fill="#22303f">Updatable signing keys or funded replacement plan</text><text x="356" y="358" fill="#54657a" font-size="10">Owner: hardware / OT</text>
   </g>
 </svg>
 <div class="cap">Rule of thumb: if a layer cannot be updated by software, its replacement must be designed and budgeted now. Hardware bought today will still be running at the 2030–2035 deadlines.</div>
@@ -169,7 +169,7 @@ PQC is ordinary software maths running on today's computers. Quantum key distrib
 </ul>
 <h3>Layer 4 - Identity and PKI</h3>
 <ul>
-<li>Inventory every certificate, CA hierarchy, HSM partition, signing key (your CBOM). Roots live longest: start dual-stack (classical + <a href="https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf">ML-DSA</a>) hierarchies now, with SLH-DSA reserved for roots/firmware anchors.</li>
+<li>Start with PKI (public-key infrastructure: certificates, CAs, keys): inventory every certificate, CA hierarchy, HSM (hardware security module) partition, signing key (your CBOM - crypto bill of materials: the inventory you are building in this paragraph). Roots live longest: start dual-stack hierarchies now (classical plus PQC versions run side by side, starting with classical plus <a href="https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf">ML-DSA</a>), with SLH-DSA reserved for roots/firmware anchors.</li>
 <li>Expect bigger chains: an ML-DSA-65 signature is ~3.3 KB. Test handshake size limits, token size limits, HSM firmware support before issuing at scale.</li>
 <li>Remember the regional split (Appendix A): some authorities accept pure PQC, others want hybrid signatures during transition, US NSS wants pure CNSA profiles. Document the regime per system [S14][S18].</li>
 </ul>
@@ -190,20 +190,20 @@ PQC is ordinary software maths running on today's computers. Quantum key distrib
 <p>PQC's practical surprise is size. A classical X25519 key share is <strong>32 bytes</strong>. The standard hybrid share is <strong>1,216 bytes</strong> from the client and <strong>1,120 bytes</strong> back - before cipher lists and server-name extensions. Put together, a modern TLS ClientHello routinely exceeds the 1,500-byte Ethernet packet limit and arrives split across several packets (Figure 2).</p>
 <div class="fig">
 <svg viewBox="0 0 760 330" role="img" aria-label="TLS key share size comparison chart"><rect x="0" y="0" width="100%" height="100%" fill="#ffffff"/>
-  <text x="10" y="18" font-size="13" font-weight="bold" fill="#15171a">Figure 2 - Handshake key shares: today vs. hybrid PQC (bytes, log-spaced labels)</text>
+  <text x="10" y="18" font-size="13" font-weight="bold" fill="#15171a">Figure 2 - Handshake sizes: today vs. hybrid PQC (bytes)</text>
   <g font-size="11">
-    <text x="10" y="58" fill="#22303f">X25519 (classical today)</text>
+    <text x="10" y="58" fill="#22303f">X25519 (used today)</text>
     <rect x="10" y="66" width="34" height="24" rx="4" fill="#9db4c6"/><text x="52" y="83" fill="#22303f">32 B</text>
-    <text x="10" y="122" fill="#22303f">ML-KEM-512 hybrid client share (compact option)</text>
+    <text x="10" y="122" fill="#22303f">ML-KEM-512 combined client public key (smaller option)</text>
     <rect x="10" y="130" width="280" height="24" rx="4" fill="#57a99e"/><text x="298" y="147" fill="#22303f">~832 B</text>
-    <text x="10" y="186" fill="#22303f">X25519MLKEM768 - server share</text>
+    <text x="10" y="186" fill="#22303f">X25519MLKEM768 - server public key</text>
     <rect x="10" y="194" width="380" height="24" rx="4" fill="#4f7d94"/><text x="398" y="211" fill="#22303f">1,120 B</text>
-    <text x="10" y="250" fill="#22303f">X25519MLKEM768 - client share (in ClientHello)</text>
+    <text x="10" y="250" fill="#22303f">X25519MLKEM768 - client public key (in ClientHello)</text>
     <rect x="10" y="258" width="412" height="24" rx="4" fill="#15171a"/><text x="430" y="275" fill="#ffffff" font-weight="bold">1,216 B</text>
     <line x1="508" y1="40" x2="508" y2="300" stroke="#c47b12" stroke-width="2" stroke-dasharray="6 4"/>
     <text x="516" y="58" fill="#8a5a0b" font-size="10.5">1,500 B Ethernet packet limit →</text>
-    <text x="516" y="74" fill="#8a5a0b" font-size="10.5">ClientHello + extensions spills</text>
-    <text x="516" y="90" fill="#8a5a0b" font-size="10.5">into multiple packets</text>
+    <text x="516" y="74" fill="#8a5a0b" font-size="10.5">ClientHello plus extensions</text>
+    <text x="516" y="90" fill="#8a5a0b" font-size="10.5">split across packets</text>
     <text x="10" y="316" fill="#54657a" font-size="10">Source sizes: FIPS 203 parameter sets; RFC 10024 hybrid groups [S3]. Full ClientHello (with extensions) is larger still.</text>
   </g>
 </svg>
@@ -240,12 +240,12 @@ PQC is ordinary software maths running on today's computers. Quantum key distrib
 <svg viewBox="0 0 760 215" role="img" aria-label="Migration roadmap diagram"><rect x="0" y="0" width="100%" height="100%" fill="#ffffff"/>
   <text x="10" y="18" font-size="13" font-weight="bold" fill="#15171a">Figure 3 - The migration roadmap: four moves, in order</text>
   <g font-size="11">
-    <polygon points="10,45 185,45 205,80 185,115 10,115" fill="#15171a"/><text x="26" y="72" fill="#fff" font-weight="bold">1 · SEE</text><text x="26" y="92" fill="#cfe3ee" font-size="9.5">Inventory · CBOM · wire logs</text>
-    <polygon points="200,45 375,45 395,80 375,115 200,115" fill="#3d6e96"/><text x="216" y="72" fill="#fff" font-weight="bold">2 · SWITCH ON</text><text x="216" y="92" fill="#cfe3ee" font-size="9.5">Hybrid TLS/IPsec for long-life data</text>
-    <polygon points="390,45 565,45 585,80 565,115 390,115" fill="#4f7d94"/><text x="406" y="72" fill="#fff" font-weight="bold">3 · SIGNS &amp; ROOTS</text><text x="406" y="92" fill="#d9f0ec" font-size="9.5">ML-DSA certs · firmware signing · PKI</text>
-    <polygon points="580,45 750,45 750,115 580,115 600,80" fill="#2a9d8f"/><text x="612" y="72" fill="#fff" font-weight="bold">4 · STAY AGILE</text><text x="612" y="92" fill="#e2f4ef" font-size="9.5">Rotate · monitor · remove classical</text>
-    <text x="10" y="150" fill="#22303f">Exit criteria: ① every system inventoried with owner + data lifetime · ② no classical-only path for long-lived secrets ·</text>
-    <text x="10" y="170" fill="#22303f">③ roots/firmware verifiable for 10+ years · ④ algorithm swap rehearsed and logged · ⑤ classical deprecated with dated removal plan.</text>
+    <polygon points="10,45 185,45 205,80 185,115 10,115" fill="#15171a"/><text x="26" y="72" fill="#fff" font-weight="bold">1 · SEE</text><text x="26" y="92" fill="#cfe3ee" font-size="9.5">List systems · crypto · wire logs</text>
+    <polygon points="200,45 375,45 395,80 375,115 200,115" fill="#3d6e96"/><text x="216" y="72" fill="#fff" font-weight="bold">2 · SWITCH ON</text><text x="216" y="92" fill="#cfe3ee" font-size="9.5">Combined TLS/IPsec · long-life data</text>
+    <polygon points="390,45 565,45 585,80 565,115 390,115" fill="#4f7d94"/><text x="406" y="72" fill="#fff" font-weight="bold">3 · SIGN + VERIFY</text><text x="406" y="92" fill="#d9f0ec" font-size="9.5">ML-DSA certs · firmware signing · PKI</text>
+    <polygon points="580,45 750,45 750,115 580,115 600,80" fill="#2a9d8f"/><text x="612" y="72" fill="#fff" font-weight="bold">4 · STAY FLEXIBLE</text><text x="612" y="92" fill="#e2f4ef" font-size="9.5">Rotate · monitor · retire old</text>
+    <text x="10" y="150" fill="#22303f">Exit criteria: ① every system inventoried with owner + data lifetime · ② no outdated-only path for long-lived secrets ·</text>
+    <text x="10" y="170" fill="#22303f">③ signing keys + firmware are verifiable for 10+ years · ④ algorithm swap rehearsed and logged · ⑤ old methods are dropped per dated removal plan.</text>
     <text x="10" y="196" fill="#54657a" font-size="10">Steps 2–3 can overlap. Step 1 never finishes - keep the inventory alive.</text>
   </g>
 </svg>
@@ -315,13 +315,13 @@ PQC is ordinary software maths running on today's computers. Quantum key distrib
   <text x="10" y="18" font-size="13" font-weight="bold" fill="#15171a">Figure 4 - Timeline: standards done, deadlines converging on 2030–2035 (“Q-Day” itself is unknown)</text>
   <line x1="30" y1="150" x2="735" y2="150" stroke="#15171a" stroke-width="3"/>
   <g font-size="10" fill="#22303f">
-    <circle cx="55" cy="150" r="6" fill="#15171a"/><text x="30" y="118">2016</text><text x="30" y="132" font-size="9.5">NIST contest</text><text x="30" y="144" font-size="9.5">begins</text>
+    <circle cx="55" cy="150" r="6" fill="#15171a"/><text x="30" y="118">2016</text><text x="30" y="132" font-size="9.5">Quantum-safe search</text><text x="30" y="144" font-size="9.5">begins</text>
     <circle cx="175" cy="150" r="6" fill="#15171a"/><text x="145" y="178">2022</text><text x="128" y="194" font-size="9.5">Algorithms</text><text x="128" y="206" font-size="9.5">selected</text>
-    <circle cx="290" cy="150" r="7" fill="#4f7d94"/><text x="262" y="118">Aug 2024</text><text x="238" y="132" font-size="9.5">FIPS 203/204/205</text><text x="238" y="144" font-size="9.5">final</text>
-    <circle cx="395" cy="150" r="6" fill="#15171a"/><text x="360" y="178">2025–26</text><text x="332" y="194" font-size="9.5">HQC picked · CNSA 2.0</text><text x="332" y="206" font-size="9.5">RFC 10024 · EO 14412</text>
+    <circle cx="290" cy="150" r="7" fill="#4f7d94"/><text x="262" y="118">Aug 2024</text><text x="238" y="132" font-size="9.5">FIPS 203/204/205 standards</text><text x="238" y="144" font-size="9.5">published</text>
+    <circle cx="395" cy="150" r="6" fill="#15171a"/><text x="360" y="178">2025–26</text><text x="332" y="194" font-size="9.5">HQC picked · CNSA 2.0 rules</text><text x="332" y="206" font-size="9.5">RFC 10024 standard · EO 14412 order</text>
     <circle cx="495" cy="150" r="6" fill="#c47b12"/><text x="462" y="118">Dec 2026</text><text x="442" y="132" font-size="9.5">NSA/NIST acceleration</text><text x="442" y="144" font-size="9.5">“No immediate threat”</text>
     <circle cx="590" cy="150" r="6" fill="#15171a"/><text x="558" y="178">2029–31</text><text x="540" y="194" font-size="9.5">Early targets · US PQC</text><text x="540" y="206" font-size="9.5">signatures 2031</text>
-    <circle cx="665" cy="150" r="7" fill="#c47b12"/><text x="640" y="118">2030</text><text x="612" y="132" font-size="9.5">Classical deprecated</text><text x="612" y="144" font-size="9.5">US key exch. done</text>
+    <circle cx="665" cy="150" r="7" fill="#c47b12"/><text x="640" y="118">2030</text><text x="612" y="132" font-size="9.5">Old methods dropped</text><text x="612" y="144" font-size="9.5">US key swaps done</text>
     <circle cx="725" cy="150" r="7" fill="#15171a"/><text x="700" y="178">2035</text><text x="678" y="194" font-size="9.5">Disallowed / full</text><text x="678" y="206" font-size="9.5">migration</text>
   </g>
   <rect x="420" y="228" width="320" height="62" rx="8" fill="#f5efdd" stroke="#c47b12"/>
@@ -396,6 +396,14 @@ Link the video <em>and</em> the primary source it discusses (e.g., Fireship [S21
 <tr><td>PPK</td><td>Post-quantum pre-shared key mixed into IKEv2 key derivation (RFC 8784). Interim IPsec protection with no handshake growth.</td></tr>
 <tr><td>KEM</td><td>Key encapsulation mechanism. The ML-KEM style way to agree a secret without Diffie-Hellman exchange.</td></tr>
 <tr><td>ClientHello / MTU</td><td>The TLS opening message / largest single Ethernet packet (usually 1500 bytes). Hybrid key shares can exceed it, so the message fragments across packets.</td></tr>
+<tr><td>NIST</td><td>National Institute of Standards and Technology, the US standards body behind FIPS 203 plus FIPS 204 plus FIPS 205.</td></tr>
+<tr><td>TLS</td><td>Transport Layer Security, the protocol used to secure web traffic plus many VPN connections.</td></tr>
+<tr><td>PKI</td><td>Public-key infrastructure means certificates, certificate authorities (CAs), plus signing keys.</td></tr>
+<tr><td>FIPS</td><td>Federal Information Processing Standard: the NIST publications that made ML-KEM/ML-DSA/SLH-DSA official standards.</td></tr>
+<tr><td>HSM</td><td>Hardware security module, a protected device or service that holds keys plus performs signing operations.</td></tr>
+<tr><td>Handshake</td><td>Opening exchange where two machines agree session keys plus negotiate settings before secure traffic flows.</td></tr>
+<tr><td>QUIC</td><td>UDP-based transport protocol used by HTTP/3; it inherits TLS 1.3 key exchange, so the same hybrid groups apply.</td></tr>
+<tr><td>IPsec</td><td>Internet Protocol Security, the VPN crypto suite protecting IP traffic between gateways or endpoints.</td></tr>
 </table>
 <h3>C2. Attribution - original authors and publishers</h3>
 <p>✓ = primary source. Video plus reporting credits are labelled as such.</p>

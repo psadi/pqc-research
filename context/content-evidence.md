@@ -89,3 +89,57 @@ narrow the mise.toml check task to headings plus tables, supersede this
 entry to active, then run one human-voiced rewrite pass starting with guide
 sections 1 plus 2. Verbatim paper titles stay exempt either way - a title is
 a quotation, not house style.
+
+## First-use expansion plus lede plus figure gloss rule
+
+**Id:** a992a879-f5d9-4ee3-b750-580bf675ed81
+**Type:** decision
+**Status:** active
+**Evidence:** confirmed
+**Source:** 10 Dec 2026 jargon audit plus recount of Appendix C1, site-wide expansion grep, analysis harness lines plus figure SVG labels
+**Revisit when:** a new content surface launches, or reader feedback shows gloss clutter outweighing benefit
+
+**Decision:** every acronym gets expanded at first use on each page, with
+the full name plus the abbreviation in parentheses. The rule covers
+organisation names (NIST, NSA, CISA, ONCD, IETF), standards families
+(FIPS), plus protocols plus systems (TLS, SSH, VPN, IPsec, QUIC, PKI,
+HSM). Terms used in a page lede, a verdict callout, a heading intro, or a
+figure must be glossed no later than that first appearance. A
+glossary-only definition later in the document does not count as defined
+for lede or figure use. Appendix C must carry every acronym used in the
+guide body. A lane introducing a new acronym adds the glossary row in the
+same change, mirrored in the web guide plus the guide PDF source. Figure
+labels expand or plain-word every acronym or shorthand in SVG text.
+Cryptic two-word shorthands are banned - say the plain thing. Headings
+stay slug-stable. Gloss inside the section opening line instead of
+renaming a heading to carry an expansion. Episode or insider names get a
+one-clause gloss at first use on the page. This covers model codenames,
+candidate scheme names, plus episode-specific terms like harness.
+
+**Reason:** recount on 10 Dec 2026 confirmed the audit counts. Appendix
+C1 in the guide lists 19 terms. Q-Day, hybrid, CBOM plus crypto-agility
+appear in the guide lede, verdict callout plus body with definitions only
+in Appendix C near the end of the document. A site-wide grep found zero
+expansions for NIST, NSA, CISA, IETF, FIPS, TLS, SSH, VPN, IPsec, QUIC,
+PKI, HSM, CNSA plus RFC despite heavy use of each token. ONCD was the
+sole exception, with one expansion in the analysis. Figure labels carried
+the densest unexplained shorthand. The Roadmap SVG carried SIGNS & ROOTS
+plus an undefined PKI mention. In the analysis, the substantive harness
+section sits at line 190, which is 172 lines after first use on line 18.
+The audit rounded that gap to roughly 200 lines. Unexplained jargon reads
+as vibecode or AI slop to newcomers even when citations are sound. The
+reputation cost lands before the evidence gets a hearing. First-use
+glosses keep the plain-language promise visible at the point of confusion.
+
+**Rejected alternative:** glossary-only definitions. Readers do not flip
+to Appendix C mid-lede. A definition 300 lines later does not rescue the
+first screen.
+
+**Rejected alternative:** renaming headings to carry expansions. Heading
+text feeds slugs plus deep links. Renaming breaks external links plus
+the scroll-spy TOC for a gloss that belongs in the opening line.
+
+**Rejected alternative:** a practitioner-audience exemption for the home
+page. The home page pitches plain language to everyone landing from
+search. Exempting the front door undermines the promise made in the title
+plus lede.
