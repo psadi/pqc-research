@@ -60,6 +60,27 @@ security at every layer. Two content surfaces must stay in sync:
 - Headings become the scroll-spy TOC automatically — keep heading text stable
   unless the section really changes; do not rename headings casually.
 
+## Content reuse and dedupe (CI enforces this)
+
+Before writing new content, build and read the content map:
+
+```bash
+python3 scripts/content-index.py   # writes .content-index.json
+```
+
+It lists every heading, `[S#]` source with its URLs, graph node, and PDF
+edition already on the site. Rules:
+
+- Topic already covered? Update that section, source entry, or graph node
+  in place. Do not add a parallel section, a second citation for the same
+  URL, or a near-duplicate graph node.
+- New heading, `[S#]` key, source URL, or graph node only when the index
+  shows no equivalent. New graph nodes need why-labelled edges.
+- Before finishing, run `python3 scripts/check-dedupe.py`. It fails on
+  duplicate heading titles/slugs per page, duplicate `[S#]` keys or source
+  URLs, and duplicate/dangling graph nodes or edges. Fix failures; do not
+  silence them by skipping the check.
+
 ## Scope of edits
 
 Allowed: `src/pages/*.mdx`, `src/pages/graph.astro`, `src/data/graph.json`,

@@ -22,11 +22,11 @@ const navLinks = [
   { href: `${base}/graph/`, label: 'Knowledge Graph', icon: 'network', match: '/graph/' },
   { href: `${base}/guide/#watch`, label: 'Videos', icon: 'play', match: '' },
   { href: `${base}/post-quantum-cryptography-industry-guide.pdf`, label: 'Download PDF', icon: 'download', match: '' },
-];
+] as const;
 const socialLinks = [
   { href: 'https://github.com/psadi', label: 'GitHub', sub: '@psadi', icon: 'github' },
   { href: 'https://www.linkedin.com/in/adithya-ps/', label: 'LinkedIn', sub: 'Adithya PS', icon: 'linkedin' },
-];
+] as const;
 const crumb = pathname.startsWith('/guide') ? 'Industry Guide' : pathname.startsWith('/analysis') ? 'Evidence Analysis' : pathname.startsWith('/references') ? 'References' : '';
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -115,6 +115,16 @@ const jsonLd = {
       .theme-btn:hover { background: rgba(255,255,255,.28); }
       .search-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.10); color: #c9d4e0; border: 1px solid rgba(255,255,255,.22); border-radius: 9px; padding: 7px 12px; font: inherit; font-size: 14px; cursor: pointer; min-width: 190px; }
       .search-btn:hover { background: rgba(255,255,255,.20); color: #fff; }
+      .dl-wrap { position: relative; }
+      .dl-btn { display: inline-flex; align-items: center; gap: 7px; background: #4353ff; color: #fff; border: 1px solid #4353ff; border-radius: 9px; padding: 7px 13px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 38px; }
+      .dl-btn:hover { background: #5b6bff; }
+      .dl-menu { position: absolute; right: 0; top: calc(100% + 9px); min-width: 248px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 13px; box-shadow: 0 16px 40px rgba(0,0,0,.28); padding: 7px; z-index: 75; }
+      .dl-menu a, .dl-menu button { display: flex; width: 100%; align-items: center; gap: 8px; text-align: left; background: none; border: none; font: inherit; font-size: 14.5px; padding: 9px 11px; border-radius: 8px; color: var(--ink); text-decoration: none; cursor: pointer; }
+      .dl-menu a:hover, .dl-menu button:hover { background: var(--soft); }
+      .dl-head { font-size: 10.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); padding: 8px 11px 4px; }
+      .dl-sep { border-top: 1px solid var(--line); margin: 6px 4px; }
+      .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); background: #15171a; color: #eceff3; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 600; z-index: 90; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+      @media (max-width: 640px) { .dl-btn .lbl { display: none; } .dl-menu { right: auto; left: 0; } }
       .search-btn kbd { margin-left: auto; font-family: inherit; font-size: 11px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; }
       .search-overlay[hidden] { display: none; }
       .search-overlay { position: fixed; inset: 0; z-index: 80; background: rgba(10,12,15,.55); backdrop-filter: blur(3px); display: grid; justify-items: center; align-items: start; padding: 11vh 16px 16px; }
@@ -282,7 +292,21 @@ const jsonLd = {
           <a class="topnav" href={`${base}/graph/`}><Icon name="network" size={17} /><span>Graph</span></a>
           <button class="search-btn" id="searchOpen" type="button" aria-label="Search (Control K)"><Icon name="search" size={16} /><span class="lbl">Search docs</span><kbd>⌘K</kbd></button>
           <a class="topnav" href={`${base}/guide/#watch`}><Icon name="play" size={17} /><span>Videos</span></a>
-          <a href={`${base}/post-quantum-cryptography-industry-guide.pdf`}><Icon name="download" size={17} /><span>PDF</span></a>
+          <div class="dl-wrap">
+            <button class="dl-btn" id="dlBtn" type="button" aria-haspopup="true" aria-expanded="false"><Icon name="download" size={16} /><span class="lbl">Download</span><span aria-hidden="true">▾</span></button>
+            <div class="dl-menu" id="dlMenu" hidden role="menu" aria-label="Download options">
+              <div class="dl-head">PDF editions</div>
+              <a href={`${base}/post-quantum-cryptography-industry-guide.pdf`} download role="menuitem">Industry Guide PDF</a>
+              <a href={`${base}/post-quantum-cryptography-executive-brief.pdf`} download role="menuitem">Executive Brief PDF</a>
+              <a href={`${base}/post-quantum-cryptography-analysis.pdf`} download role="menuitem">Evidence Analysis PDF</a>
+              <div class="dl-sep"></div>
+              <div class="dl-head">This page</div>
+              <button type="button" id="dlMd" role="menuitem">Markdown (.md source)</button>
+              <button type="button" id="dlHtml" role="menuitem">HTML (this page)</button>
+              <div class="dl-sep"></div>
+              <button type="button" id="copyLlm" role="menuitem">⧉ Copy for LLM</button>
+            </div>
+          </div>
           <a href="https://github.com/psadi" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (psadi)" title="GitHub — @psadi"><Icon name="github" size={19} /></a>
           <a href="https://www.linkedin.com/in/adithya-ps/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (Adithya PS)" title="LinkedIn — Adithya PS"><Icon name="linkedin" size={18} /></a>
           <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light/dark mode">
@@ -356,6 +380,7 @@ const jsonLd = {
         <div class="search-foot">↑↓ navigate · Enter open · Esc close</div>
       </div>
     </div>
+    <div id="toast" class="toast" hidden role="status"></div>
     <button id="toTop" type="button" aria-label="Back to top"><Icon name="arrowUp" size={20} /></button>
     <footer>
       <div class="inner">
@@ -466,6 +491,81 @@ const jsonLd = {
           if (e.key === 'ArrowDown') { e.preventDefault(); select(Math.min(selected + 1, currentItems.length - 1)); }
           if (e.key === 'ArrowUp') { e.preventDefault(); select(Math.max(selected - 1, 0)); }
           if (e.key === 'Enter' && selected >= 0 && currentItems[selected]) { location.href = currentItems[selected].url; }
+        });
+        // Download menu: PDF editions + this page as MD/HTML + Copy for LLM
+        var dlBtn = document.getElementById('dlBtn');
+        var dlMenu = document.getElementById('dlMenu');
+        var toast = document.getElementById('toast');
+        var toastTimer = null;
+        function showToast(msg) {
+          if (!toast) return;
+          toast.textContent = msg; toast.hidden = false;
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.hidden = true; }, 2600);
+        }
+        function closeDl() { if (dlMenu) { dlMenu.hidden = true; if (dlBtn) dlBtn.setAttribute('aria-expanded', 'false'); } }
+        if (dlBtn && dlMenu) {
+          dlBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = dlMenu.hidden;
+            dlMenu.hidden = !open;
+            dlBtn.setAttribute('aria-expanded', String(open));
+          });
+          document.addEventListener('click', function (e) {
+            if (!dlMenu.hidden && !dlMenu.contains(e.target)) closeDl();
+          });
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDl(); });
+        }
+        function rawForPage() {
+          var path = location.pathname;
+          var gh = 'https://raw.githubusercontent.com/psadi/pqs-research/main/';
+          if (path.indexOf('/guide/') !== -1) return { url: gh + 'src/pages/guide.mdx', name: 'pqc-industry-guide.md' };
+          if (path.indexOf('/analysis/') !== -1) return { url: gh + 'post-quantum-cryptography-analysis.md', name: 'pqc-evidence-analysis.md' };
+          if (path.indexOf('/references/') !== -1) return { url: gh + 'src/pages/references.mdx', name: 'pqc-references.md' };
+          if (path.indexOf('/graph/') !== -1) return { url: BASE + '/graph.json', name: 'pqc-knowledge-graph.json' };
+          return { url: gh + 'src/pages/index.mdx', name: 'pqc-index.md' };
+        }
+        function saveText(text, name, type) {
+          var blob = new Blob([text], { type: type });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+        }
+        var dlMd = document.getElementById('dlMd');
+        if (dlMd) dlMd.addEventListener('click', function () {
+          var r = rawForPage();
+          fetch(r.url).then(function (resp) { return resp.text(); }).then(function (text) {
+            saveText(text, r.name, r.name.endsWith('.json') ? 'application/json' : 'text/markdown');
+            showToast('✓ Downloaded ' + r.name); closeDl();
+          }).catch(function () { showToast('Download failed - open the GitHub raw file instead'); });
+        });
+        var dlHtml = document.getElementById('dlHtml');
+        if (dlHtml) dlHtml.addEventListener('click', function () {
+          fetch(location.href).then(function (resp) { return resp.text(); }).then(function (text) {
+            var slug = location.pathname.replace(/\//g, '-').replace(/^-+|-+$/g, '') || 'index';
+            saveText(text, slug + '.html', 'text/html');
+            showToast('✓ Downloaded this page as HTML'); closeDl();
+          }).catch(function () { showToast('HTML download failed'); });
+        });
+        var copyBtn = document.getElementById('copyLlm');
+        if (copyBtn) copyBtn.addEventListener('click', function () {
+          var r = rawForPage();
+          fetch(r.url).then(function (resp) { return resp.text(); }).then(function (text) {
+            var bundle = '# ' + document.title + '\nSource: ' + location.href + '\nSite: PQC - Readiness, Where We Are (index: ' + BASE + '/llms.txt)\n\n' + text;
+            function fallbackCopy() {
+              var ta = document.createElement('textarea');
+              ta.value = bundle; ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta); ta.select();
+              try { document.execCommand('copy'); showToast('✓ Copied for LLM'); } catch (e) { showToast('Copy failed - use Markdown download'); }
+              ta.remove();
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(bundle).then(function () { showToast('✓ Copied for LLM - paste into any agent'); }).catch(fallbackCopy);
+            } else fallbackCopy();
+            closeDl();
+          }).catch(function () { showToast('Copy failed - use Markdown download'); });
         });
       })();
     </script>

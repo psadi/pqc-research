@@ -54,7 +54,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Install pinned tools (mise: node + opencode)
+      - name: Install pinned tools (mise - node + opencode)
         uses: jdx/mise-action@v2
         with:
           install: true
@@ -84,6 +84,11 @@ jobs:
           node --version
           opencode --version
 
+      - name: Index existing content (agent map - reuse before creating)
+        run: |
+          python3 scripts/content-index.py --out .content-index.json
+          echo "Existing content indexed: headings, [S#] sources with URLs, graph nodes/edges, PDF editions."
+
       - name: Run OpenCode agent (research + edit)
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
@@ -103,6 +108,8 @@ jobs:
             echo "4. Style: English only, no em-dash character (use -), no ', and' or 'and,' constructions, vendor-neutral, minimal diffs. In MDX avoid raw < and braces in prose."
             echo "5. Run: npm ci && npm run build. Fix any errors you introduced. Do not edit workflows, package files, layouts, or secrets."
             echo "6. Write AGENT_SUMMARY.md at the repo root: sources consulted (with links), changes per file, deliberate non-changes and why, and anything needing human judgement. Do not commit secrets or scratch files."
+            echo "7. CONTENT REUSE: read .content-index.json before writing (existing headings, [S#] sources with URLs, graph nodes/edges, PDFs). If the topic already has a section, source, or graph node, update that entry in place. Add a new heading, [S#] source, or graph node only for genuinely new material - never duplicate an existing heading title, source URL, or node."
+            echo "8. Run python3 scripts/content-index.py and python3 scripts/check-dedupe.py. Fix every dedupe failure before finishing."
           } > .agentic-prompt.txt
           opencode run --standalone --auto --model "$MODEL" --title "Agentic PQC content update" --file brief.txt "$(cat .agentic-prompt.txt)"
 
@@ -110,6 +117,11 @@ jobs:
         run: |
           npm ci
           npm run build
+
+      - name: Dedupe gate (no duplicate headings, sources, or graph nodes)
+        run: |
+          python3 scripts/content-index.py --out .content-index.json
+          python3 scripts/check-dedupe.py
 
       - name: Regenerate PDF from print source
         continue-on-error: true
@@ -126,7 +138,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/pages src/components src/data post-quantum-cryptography-analysis.md pdf-source README.md public/post-quantum-cryptography-industry-guide.pdf post-quantum-cryptography-industry-guide.pdf public/post-quantum-cryptography-executive-brief.pdf post-quantum-cryptography-executive-brief.pdf public/post-quantum-cryptography-analysis.pdf post-quantum-cryptography-analysis.pdf
+          git add src/pages src/components src/data scripts post-quantum-cryptography-analysis.md pdf-source README.md public/post-quantum-cryptography-industry-guide.pdf post-quantum-cryptography-industry-guide.pdf public/post-quantum-cryptography-executive-brief.pdf post-quantum-cryptography-executive-brief.pdf public/post-quantum-cryptography-analysis.pdf post-quantum-cryptography-analysis.pdf
           if git diff --cached --quiet; then
             echo "No content changes — nothing to commit."
             echo "has_changes=false" >> "$GITHUB_OUTPUT"

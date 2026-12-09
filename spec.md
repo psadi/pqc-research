@@ -126,7 +126,10 @@ Standing verdicts (change only on tier 1–3 evidence):
   workflow token is attached only afterwards to push one branch named
   `agentic/update-YYYYMMDD-HHMM`. Nothing pushes to `main` directly.
 - Gates before a PR exists: Markdown/MDX editor rules in `AGENTS.md`,
-  `npm run build` passes, PDF regenerated, allow-listed paths only.
+  `npm run build` passes, content dedupe check passes (no duplicate
+  headings, bibliography keys/URLs, or graph nodes - see
+  `scripts/check-dedupe.py`, fed by `scripts/content-index.py`), PDF
+  regenerated, allow-listed paths only.
 - Output: one pull request with the agent summary, changed-file list, and a
   reviewer checklist. Auto-merge only when the dispatch input is set and
   repository settings allow it.

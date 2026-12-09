@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { createSlugifier } from '../lib/headings';
 
 export const prerender = true;
 
@@ -10,16 +11,6 @@ interface Item {
 }
 
 const BASE = '/pqs-research';
-
-function slugifyFactory() {
-  const seen = new Map<string, number>();
-  return (text: string) => {
-    const base = text.toLowerCase().trim().replace(/[*_`~]/g, '').replace(/[^\w\s-]/g, '').replace(/\s+/g, '-');
-    const n = seen.get(base) ?? 0;
-    seen.set(base, n + 1);
-    return n === 0 ? base : `${base}-${n}`;
-  };
-}
 
 function clean(text: string): string {
   return text
@@ -41,24 +32,28 @@ function indexFile(page: string, route: string, relPath: string, fallbackTitle: 
     `${process.cwd()}/${base}`,
     `${process.cwd()}/${relPath.replace(/^\.\.\/\.\.\//, '').replace(/^\.\//, '')}`,
   ];
-  try {
-    raw = readFileSync(new URL(relPath, import.meta.url), 'utf-8');
-  } catch {
-    const found = candidates.find((c) => {
-      try { readFileSync(c, 'utf-8'); return true; } catch { return false; }
-    });
-    if (!found) return [{ page, title: fallbackTitle, url: `${BASE}${route}`, excerpt: '' }];
-    raw = readFileSync(found, 'utf-8');
+  const sources: Array<() => string> = [
+    () => readFileSync(new URL(relPath, import.meta.url), 'utf-8'),
+    ...candidates.map((c) => () => readFileSync(c, 'utf-8')),
+  ];
+  for (const read of sources) {
+    try {
+      raw = read();
+      break;
+    } catch {
+      raw = '';
+    }
   }
+  if (!raw) return [{ page, title: fallbackTitle, url: `${BASE}${route}`, excerpt: '' }];
   const lines = raw.split('\n');
-  const slugify = slugifyFactory();
+  const slugify = createSlugifier();
   const items: Item[] = [];
   for (let i = 0; i < lines.length; i++) {
     const m = lines[i].match(/^(#{1,3})\s+(.+?)\s*$/);
     if (!m) continue;
     const depth = m[1].length;
     const title = clean(m[2]);
-    const slug = slugify(clean(m[2]));
+    const slug = slugify(m[2]);
     if (depth === 1 && items.length > 0) continue;
     let excerpt = '';
     for (let j = i + 1; j < lines.length && j < i + 6; j++) {
