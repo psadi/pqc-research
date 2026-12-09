@@ -27,4 +27,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://psadi.github.io/pqs-research/sitemap-index.xml
+Sitemap: https://psadi.github.io/pqc-research/sitemap-index.xml

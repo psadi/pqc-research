@@ -11,6 +11,22 @@ const typeLabels: Record<string, string> = {
   event: 'Events',
   claim: 'Verdicts',
 };
+
+const agentSnippet = `# Traverse the graph from any agent (Python, stdlib only):
+import json, urllib.request
+
+base = "https://psadi.github.io/pqc-research"
+g = json.load(urllib.request.urlopen(base + "/graph.json"))
+
+node = next(n for n in g["nodes"] if n["id"] == "mlkem")
+print(node["label"], "-", node["desc"])
+print("Read next:", node["url"])
+
+for e in g["edges"]:
+    if e["source"] == node["id"]:
+        print(e["label"], "->", e["target"])
+    if e["target"] == node["id"]:
+        print(e["source"], "-[", e["label"], "]->", node["id"])`;
 ---
 <BaseLayout
   title="Knowledge Graph - PQC concepts, algorithms, sources and verdicts"
@@ -25,6 +41,19 @@ const typeLabels: Record<string, string> = {
   <p class="meta">
     {graphData.nodes.length} nodes · {graphData.edges.length} edges · generated {graphData.generated} · details in the <a href={`${base}/guide/`}>Industry Guide</a> and <a href={`${base}/analysis/`}>Evidence Analysis</a>
   </p>
+
+  <h2>For AI agents: how to use this graph</h2>
+  <p>
+    This page is the human view. The same data at <a href={`${base}/graph.json`}><code>/graph.json</code></a> is the agent view:
+    stable node ids, typed nodes, and edges labelled with the <em>why</em> (breaks, replaces, standardised by, assessed, mitigated by).
+    Every node links to the guide section or primary source that substantiates it.
+  </p>
+  <pre class="agent-code"><code>{agentSnippet}</code></pre>
+  <ul>
+    <li><strong>Start from a node id</strong> (for example <code>mlkem</code>, <code>dec2026</code>, <code>verdict</code>), then walk labelled edges instead of scraping prose.</li>
+    <li><strong>Follow <code>node.url</code></strong> for the cited section text. Preserve qualifiers in edge labels (for example “targets (impractical)” is not “breaks”).</li>
+    <li><strong>Use <a href={`${base}/search-index.json`}><code>/search-index.json</code></a> plus <a href={`${base}/llms.txt`}><code>/llms.txt</code></a></strong> to jump straight to headings, sources, and raw Markdown instead of crawling HTML.</li>
+  </ul>
 
   <div class="graph-controls">
     <label class="gsearch">
@@ -70,8 +99,10 @@ const typeLabels: Record<string, string> = {
     Every node links to the guide section or primary source that substantiates it.
   </p>
 
-  <style>
+  <style is:global>
     .graph-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 18px 0 14px; }
+    .agent-code { background: #15171a; color: #d2d6dc; border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+    .agent-code code { background: transparent; color: inherit; padding: 0; }
     .gsearch { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: var(--surface); color: var(--muted); flex: 1 1 260px; max-width: 380px; }
     .gsearch input { border: none; outline: none; background: transparent; color: var(--ink); font: inherit; font-size: 15px; width: 100%; }
     .gchips { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -86,7 +117,7 @@ const typeLabels: Record<string, string> = {
     .graph-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 8px 6px 2px; font-size: 12.5px; color: var(--muted); }
     .graph-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
     .dot[data-type="concept"] { background: #8db4d0; }
-    .dot[data-type="algorithm"] { background: #a8c6d4; }
+    .dot[data-type="algorithm"] { background: #a7c59f; }
     .dot[data-type="source"] { background: #cec59d; }
     .dot[data-type="event"] { background: #4353ff; }
     .dot[data-type="claim"] { background: #e58888; }
@@ -104,7 +135,7 @@ const typeLabels: Record<string, string> = {
     #nodes g { cursor: pointer; }
     #nodes g circle { stroke: var(--surface); stroke-width: 2; }
     #nodes g[data-type="concept"] circle { fill: #8db4d0; }
-    #nodes g[data-type="algorithm"] circle { fill: #a8c6d4; }
+    #nodes g[data-type="algorithm"] circle { fill: #a7c59f; }
     #nodes g[data-type="source"] circle { fill: #cec59d; }
     #nodes g[data-type="event"] circle { fill: #4353ff; }
     #nodes g[data-type="claim"] circle { fill: #e58888; }
@@ -126,10 +157,16 @@ const typeLabels: Record<string, string> = {
       var details = document.getElementById('details');
       var NS = 'http://www.w3.org/2000/svg';
       var W = 900, H = 560;
-      var nodes = graphData.nodes.map(function (n, i) {
-        var a = i * 2.399963;
+      var typeCounts = {};
+      graphData.nodes.forEach(function (n) { typeCounts[n.type] = (typeCounts[n.type] || 0) + 1; });
+      var typeIndex = {};
+      var typeX = { concept: 165, algorithm: 390, event: 595, source: 785, claim: 705 };
+      var nodes = graphData.nodes.map(function (n) {
+        var idx = typeIndex[n.type] || 0; typeIndex[n.type] = idx + 1;
+        var count = typeCounts[n.type] || 1;
         return Object.assign({}, n, {
-          x: 450 + 330 * Math.cos(a), y: 280 + 200 * Math.sin(a),
+          x: (typeX[n.type] || 450) + ((idx * 37) % 41) - 20,
+          y: 56 + (idx + 0.5) * (448 / count),
           vx: 0, vy: 0, r: n.type === 'claim' ? 15 : n.type === 'event' ? 12 : 10.5,
         });
       });
@@ -173,19 +210,46 @@ const typeLabels: Record<string, string> = {
         nodes.forEach(function (n) { n.el.setAttribute('transform', 'translate(' + n.x + ',' + n.y + ')'); });
       }
       function step() {
+        // Repulsion between every pair (keeps labels readable)
+        for (var i = 0; i < nodes.length; i++) {
+          var a = nodes[i];
+          for (var j = i + 1; j < nodes.length; j++) {
+            var b = nodes[j], dx = b.x - a.x, dy = b.y - a.y;
+            var d2 = dx * dx + dy * dy + 0.01, dist = Math.sqrt(d2);
+            var force = 9000 / d2;
+            var ux = dx / dist, uy = dy / dist;
+            a.vx -= ux * force; a.vy -= uy * force;
+            b.vx += ux * force; b.vy += uy * force;
+          }
+        }
+        // Gentle centering
         nodes.forEach(function (a) {
-          a.vx += (450 - a.x) * 0.004; a.vy += (280 - a.y) * 0.004;
+          a.vx += (450 - a.x) * 0.0012; a.vy += (280 - a.y) * 0.0012;
         });
+        // Springs along edges
         edges.forEach(function (e) {
           var dx = e.t.x - e.s.x, dy = e.t.y - e.s.y;
           var d = Math.sqrt(dx * dx + dy * dy) || 0.01;
-          var f = (d - 165) * 0.012;
+          var f = (d - 185) * 0.007;
           var ux = dx / d, uy = dy / d;
           e.s.vx += ux * f; e.s.vy += uy * f; e.t.vx -= ux * f; e.t.vy -= uy * f;
         });
+        // Collision separation (label-aware minimum distance)
+        for (var i2 = 0; i2 < nodes.length; i2++) {
+          for (var j2 = i2 + 1; j2 < nodes.length; j2++) {
+            var pItem = nodes[i2], qItem = nodes[j2];
+            var dx2 = qItem.x - pItem.x, dy2 = qItem.y - pItem.y;
+            var d22 = dx2 * dx2 + dy2 * dy2, minDist = 54;
+            if (d22 < minDist * minDist && d22 > 0.01) {
+              var dd = Math.sqrt(d22), pushAmt = (minDist - dd) / 2, ux2 = dx2 / dd, uy2 = dy2 / dd;
+              if (!pItem.fixed) { pItem.x -= ux2 * pushAmt; pItem.y -= uy2 * pushAmt; }
+              if (!qItem.fixed) { qItem.x += ux2 * pushAmt; qItem.y += uy2 * pushAmt; }
+            }
+          }
+        }
         nodes.forEach(function (n) {
           if (n.fixed) return;
-          n.vx *= 0.82; n.vy *= 0.82;
+          n.vx *= 0.84; n.vy *= 0.84;
           n.x += n.vx; n.y += n.vy;
           n.x = Math.max(28, Math.min(W - 28, n.x));
           n.y = Math.max(28, Math.min(H - 28, n.y));
@@ -195,7 +259,7 @@ const typeLabels: Record<string, string> = {
       var raf = null, frames = 0;
       function animate() {
         step();
-        if (++frames < 420 && !dragNode) raf = requestAnimationFrame(animate);
+        if (++frames < 650 && !dragNode) raf = requestAnimationFrame(animate);
         else raf = null;
       }
       render(); animate();

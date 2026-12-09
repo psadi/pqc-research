@@ -2,8 +2,8 @@ This is machine-readable project state for the Keep the Why skill
 (https://keepthewhy.com). See context/index.md.
 
 <!-- keep-the-why:config -->
-- id: psadi---pqs-research
-- canonical: https://github.com/psadi/pqs-research
+- id: psadi---pqc-research
+- canonical: https://github.com/psadi/pqc-research
 - context: `context/`
 - init: complete
 - context-schema: 0.20.3

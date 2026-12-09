@@ -10,7 +10,7 @@ interface Item {
   excerpt: string;
 }
 
-const BASE = '/pqs-research';
+const BASE = '/pqc-research';
 
 function clean(text: string): string {
   return text

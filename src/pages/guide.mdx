@@ -19,7 +19,7 @@ What is happening, which new algorithms to use, how to enable quantum-safe secur
   RSA-2048 has **not** been broken - but data encrypted today can be recorded and read later, "Q-Day" forecasts sit in the 2030s, official deadlines make migration a 2030–2035 programme. Start with hybrid TLS and an inventory; that is the highest-value move you can make this quarter.
 </Callout>
 
-**Audience:** executives, architects, network and platform engineers. Main text in plain language; Appendix A is the technical reference. Companion long-form evidence analysis: [Evidence Analysis](/pqs-research/analysis/). PDF edition: [post-quantum-cryptography-industry-guide.pdf](/pqs-research/post-quantum-cryptography-industry-guide.pdf).
+**Audience:** executives, architects, network and platform engineers. Main text in plain language; Appendix A is the technical reference. Companion long-form evidence analysis: [Evidence Analysis](/pqc-research/analysis/). PDF edition: [post-quantum-cryptography-industry-guide.pdf](/pqc-research/post-quantum-cryptography-industry-guide.pdf).
 
 > **Two words explain most of PQC.** *Key exchange* = how two machines secretly agree on a session key over an open network. *Digital signature* = mathematical proof of who sent something and that it was not altered. Today's versions of both (RSA, elliptic-curve crypto) can be broken by a large enough quantum computer. The new NIST standards simply replace the maths underneath.
 
@@ -176,6 +176,8 @@ PQC's practical surprise is size. A classical X25519 key share is **32 bytes**. 
 | ✗ "Hybrid is pointless complexity." | ✓ Hybrid stays secure if *either* half holds - protection today and tomorrow, plus a migration bridge. Only CNSA/NSS profiles specify pure-PQC configurations [S17][S18]. |
 | ✗ "New standards still aren't ready." | ✓ ML-KEM/ML-DSA/SLH-DSA are final and widely deployed in browsers/cloud. HQC/FN-DSA are the exceptions: selected, not yet published [S1][S2]. |
 
+<a id="watch"></a>
+
 ## Watch - videos on the December 2026 RSA scare (annotated)
 
 Videos are where most people met this story, so treat them as explainers to check against Sections 1–2 above, not as evidence. Each entry says what it is good for and where to be careful. All were published in the week of the NSA advisory unless marked "background."
@@ -321,7 +323,7 @@ Synthesis of NIST IR 8547, CNSA 2.0 FAQ, NCSC/BSI/ANSSI/ASD guidance as summaris
 
 ## Appendix C - Terms, attribution and credits
 
-This guide is a synthesis written in its own words from the referred materials credited below. The original authors and publishers retain full credit for their work. Every factual claim traces to a numbered source on the [References](/pqs-research/references/) page - follow those links for the authoritative originals. Cite the originals (not this guide) when you reuse a fact, figure, or quote.
+This guide is a synthesis written in its own words from the referred materials credited below. The original authors and publishers retain full credit for their work. Every factual claim traces to a numbered source on the [References](/pqc-research/references/) page - follow those links for the authoritative originals. Cite the originals (not this guide) when you reuse a fact, figure, or quote.
 
 ### C1. Terms used in this guide
 
@@ -365,12 +367,12 @@ This guide is a synthesis written in its own words from the referred materials c
 | ✓ Craig Gidney (Google Quantum AI) | RSA-2048 quantum resource estimates (2019 journal version, 2025 preprint) | [arXiv 2505.15917](https://arxiv.org/abs/2505.15917) |
 | Stephen Weis; Eric Lu | Classical factoring records RSA-896 (Sep 2026) plus RSA-260 (Sep 2026) | [saweis.net](https://saweis.net/posts/rsa-896.html) |
 | Video creators: Fireship; KryptoMindz Technologies; Anastasia Marchenkova; Palo Alto Networks | Annotated videos in the Watch section (explainers only, checked against primary sources) | [Watch section](#watch---videos-on-the-december-2026-rsa-scare-annotated) |
-| Reporting: Reuters, TechCrunch, The Verge, New York Times, Nature | Contemporaneous coverage of Dec 2026 events, used only where labelled reported | [References](/pqs-research/references/) |
+| Reporting: Reuters, TechCrunch, The Verge, New York Times, Nature | Contemporaneous coverage of Dec 2026 events, used only where labelled reported | [References](/pqc-research/references/) |
 
 Trademarks belong to their owners. This guide paraphrases and synthesises the referred materials above. Where any summary here differs from an original, the original wins - follow the link and cite it.
 
 ## Sources and further reading
 
-All numbered references [S1]-[S28] cited in this guide live on their own page: [References](/pqs-research/references/). Keep that tab open when fact-checking any claim here - verdicts, deadlines and figures each trace to the numbered source cited beside them.
+All numbered references [S1]-[S28] cited in this guide live on their own page: [References](/pqc-research/references/). Keep that tab open when fact-checking any claim here - verdicts, deadlines and figures each trace to the numbered source cited beside them.
 
-Companion evidence analysis (RSA-break claims, harness claim, factoring records, attack record): [Evidence Analysis](/pqs-research/analysis/). This guide is general information, not compliance advice; confirm deadlines and algorithm profiles against [S17][S18] for your sector and region.
+Companion evidence analysis (RSA-break claims, harness claim, factoring records, attack record): [Evidence Analysis](/pqc-research/analysis/). This guide is general information, not compliance advice; confirm deadlines and algorithm profiles against [S17][S18] for your sector and region.

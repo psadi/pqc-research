@@ -22,17 +22,13 @@ const navLinks = [
   { href: `${base}/graph/`, label: 'Knowledge Graph', icon: 'network', match: '/graph/' },
   { href: `${base}/guide/#watch`, label: 'Videos', icon: 'play', match: '' },
 ] as const;
-const socialLinks = [
-  { href: 'https://github.com/psadi', label: 'GitHub', sub: '@psadi', icon: 'github' },
-  { href: 'https://www.linkedin.com/in/adithya-ps/', label: 'LinkedIn', sub: 'Adithya PS', icon: 'linkedin' },
-] as const;
 const crumb = pathname.startsWith('/guide') ? 'Industry Guide' : pathname.startsWith('/analysis') ? 'Evidence Analysis' : pathname.startsWith('/references') ? 'References' : '';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'PQC - Readiness, Where We Are',
   description,
-  url: 'https://psadi.github.io/pqs-research/',
+  url: 'https://psadi.github.io/pqc-research/',
   publisher: {
     '@type': 'Person',
     name: 'Adithya PS',
@@ -57,7 +53,7 @@ const jsonLd = {
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <link rel="alternate" type="text/markdown" title="Evidence analysis (raw Markdown)" href="https://raw.githubusercontent.com/psadi/pqs-research/main/post-quantum-cryptography-analysis.md" />
+    <link rel="alternate" type="text/markdown" title="Evidence analysis (raw Markdown)" href="https://raw.githubusercontent.com/psadi/pqc-research/main/post-quantum-cryptography-analysis.md" />
     <link rel="alternate" type="application/json" title="Search index (JSON)" href={`${base}/search-index.json`} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
@@ -329,12 +325,6 @@ const jsonLd = {
         <a class="side-link" href={`${base}/guide/#a4-timeline-to-2035`}><Icon name="layers" size={17} />Timeline to 2035</a>
         <a class="side-link" href={`${base}/guide/#9-myths-vs-facts`}><Icon name="alert" size={17} />Myths vs facts</a>
         <a class="side-link" href={`${base}/guide/#appendix-b---layer-by-layer-rollout-checklists`}><Icon name="check" size={17} />Rollout checklists</a>
-        <div class="nav-group">Elsewhere</div>
-        {socialLinks.map((s) => (
-          <a class="side-link" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} profile`}>
-            <Icon name={s.icon} size={17} />{s.label}<span class="sub">{s.sub}</span>
-          </a>
-        ))}
         <p class="nav-blurb">
           Plain-language PQC guide, annotated videos and a fully referenced evidence analysis. December 2026.
         </p>
@@ -434,7 +424,7 @@ const jsonLd = {
         var overlay = document.getElementById('searchOverlay');
         var input = document.getElementById('searchInput');
         var results = document.getElementById('searchResults');
-        var BASE = location.pathname.indexOf('/pqs-research/') === 0 ? '/pqs-research' : '';
+        var BASE = location.pathname.indexOf('/pqc-research/') === 0 ? '/pqc-research' : '';
         var indexData = null, selected = -1, currentItems = [];
         function renderResults(items) {
           currentItems = items; selected = items.length ? 0 : -1;
@@ -517,7 +507,7 @@ const jsonLd = {
         }
         function rawForPage() {
           var path = location.pathname;
-          var gh = 'https://raw.githubusercontent.com/psadi/pqs-research/main/';
+          var gh = 'https://raw.githubusercontent.com/psadi/pqc-research/main/';
           if (path.indexOf('/guide/') !== -1) return { url: gh + 'src/pages/guide.mdx', name: 'pqc-industry-guide.md' };
           if (path.indexOf('/analysis/') !== -1) return { url: gh + 'post-quantum-cryptography-analysis.md', name: 'pqc-evidence-analysis.md' };
           if (path.indexOf('/references/') !== -1) return { url: gh + 'src/pages/references.mdx', name: 'pqc-references.md' };

@@ -1,4 +1,4 @@
-# Agent instructions - pqs-research (Astro + MDX blog)
+# Agent instructions - pqc-research (Astro + MDX blog)
 
 This file is read by OpenCode and other AI agents working in this repo,
 locally and in the `Agentic content update` GitHub Actions workflow. Follow

@@ -11,32 +11,32 @@ verified, reported and debunked material - preserve those labels when quoting.
 
 ## Primary pages
 
-- [Home](https://psadi.github.io/pqs-research/): landing page with entry points to the guide, evidence analysis, videos and PDFs.
-- [Industry Guide](https://psadi.github.io/pqs-research/guide/): main post - developments, algorithms, layer stack, handshake sizes, enablement steps, network operations, myths vs facts, annotated videos, appendices with rollout checklists, terms and attribution.
-- [Evidence Analysis](https://psadi.github.io/pqs-research/analysis/): claim-by-claim fact check - RSA factoring records (RSA-250/260/896), quantum resource estimates (Gidney 2019/2025), Anthropic/OpenAI December 2026 findings, the harness-claim post-mortem, attack record (Salt Typhoon, implementation CVEs).
-- [References](https://psadi.github.io/pqs-research/references/): full bibliography [S1]-[S28] with direct original-source links.
-- [Knowledge Graph](https://psadi.github.io/pqs-research/graph/): interactive graph of concepts, algorithms, sources, events and verdicts with labelled why-edges. Drag, search, filter by type, click a node for detail and neighbours.
+- [Home](https://psadi.github.io/pqc-research/): landing page with entry points to the guide, evidence analysis, videos and PDFs.
+- [Industry Guide](https://psadi.github.io/pqc-research/guide/): main post - developments, algorithms, layer stack, handshake sizes, enablement steps, network operations, myths vs facts, annotated videos, appendices with rollout checklists, terms and attribution.
+- [Evidence Analysis](https://psadi.github.io/pqc-research/analysis/): claim-by-claim fact check - RSA factoring records (RSA-250/260/896), quantum resource estimates (Gidney 2019/2025), Anthropic/OpenAI December 2026 findings, the harness-claim post-mortem, attack record (Salt Typhoon, implementation CVEs).
+- [References](https://psadi.github.io/pqc-research/references/): full bibliography [S1]-[S28] with direct original-source links.
+- [Knowledge Graph](https://psadi.github.io/pqc-research/graph/): interactive graph of concepts, algorithms, sources, events and verdicts with labelled why-edges. Drag, search, filter by type, click a node for detail and neighbours.
 
 ## PDF editions (text-selectable)
 
-- [Industry Guide PDF](https://psadi.github.io/pqs-research/post-quantum-cryptography-industry-guide.pdf)
-- [Executive Brief PDF](https://psadi.github.io/pqs-research/post-quantum-cryptography-executive-brief.pdf)
-- [Evidence Analysis PDF](https://psadi.github.io/pqs-research/post-quantum-cryptography-analysis.pdf)
+- [Industry Guide PDF](https://psadi.github.io/pqc-research/post-quantum-cryptography-industry-guide.pdf)
+- [Executive Brief PDF](https://psadi.github.io/pqc-research/post-quantum-cryptography-executive-brief.pdf)
+- [Evidence Analysis PDF](https://psadi.github.io/pqc-research/post-quantum-cryptography-analysis.pdf)
 
 ## Machine-readable indexes
 
-- [Search index JSON](https://psadi.github.io/pqs-research/search-index.json): 76+ entries (page, heading title, section URL with anchor, excerpt) covering the guide, analysis, references and videos. Built for agent search.
-- [Sitemap](https://psadi.github.io/pqs-research/sitemap-index.xml)
-- [Knowledge graph JSON](https://psadi.github.io/pqs-research/graph.json): nodes (concepts, algorithms, sources, events, verdicts) plus labelled edges (breaks, replaces, standardised by, assessed, mitigated by). Start here for machine traversal of the whole site.
+- [Search index JSON](https://psadi.github.io/pqc-research/search-index.json): 76+ entries (page, heading title, section URL with anchor, excerpt) covering the guide, analysis, references and videos. Built for agent search.
+- [Sitemap](https://psadi.github.io/pqc-research/sitemap-index.xml)
+- [Knowledge graph JSON](https://psadi.github.io/pqc-research/graph.json): nodes (concepts, algorithms, sources, events, verdicts) plus labelled edges (breaks, replaces, standardised by, assessed, mitigated by). Start here for machine traversal of the whole site.
 
 ## Raw Markdown sources (GitHub)
 
-- [Guide MDX source](https://raw.githubusercontent.com/psadi/pqs-research/main/src/pages/guide.mdx)
-- [Evidence Analysis Markdown source](https://raw.githubusercontent.com/psadi/pqs-research/main/post-quantum-cryptography-analysis.md)
-- [References MDX source](https://raw.githubusercontent.com/psadi/pqs-research/main/src/pages/references.mdx)
-- [Home MDX source](https://raw.githubusercontent.com/psadi/pqs-research/main/src/pages/index.mdx)
-- [Specification (product + research contract)](https://raw.githubusercontent.com/psadi/pqs-research/main/spec.md)
-- [Agent instructions (AGENTS.md)](https://raw.githubusercontent.com/psadi/pqs-research/main/AGENTS.md)
+- [Guide MDX source](https://raw.githubusercontent.com/psadi/pqc-research/main/src/pages/guide.mdx)
+- [Evidence Analysis Markdown source](https://raw.githubusercontent.com/psadi/pqc-research/main/post-quantum-cryptography-analysis.md)
+- [References MDX source](https://raw.githubusercontent.com/psadi/pqc-research/main/src/pages/references.mdx)
+- [Home MDX source](https://raw.githubusercontent.com/psadi/pqc-research/main/src/pages/index.mdx)
+- [Specification (product + research contract)](https://raw.githubusercontent.com/psadi/pqc-research/main/spec.md)
+- [Agent instructions (AGENTS.md)](https://raw.githubusercontent.com/psadi/pqc-research/main/AGENTS.md)
 
 ## Key verdicts (preserve the qualifiers)
 

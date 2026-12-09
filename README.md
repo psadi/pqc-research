@@ -43,7 +43,7 @@ Local development:
 
 ```bash
 mise install    # pinned tools: node 22 + opencode 2.4.6 (mise.toml)
-mise run dev    # http://localhost:4321/pqs-research/
+mise run dev    # http://localhost:4321/pqc-research/
 mise run build  # production build into dist/
 mise run pdf    # rebuild all three PDF editions
 mise run check  # build + style greps (AGENTS.md rules)
@@ -60,7 +60,7 @@ alternative is also included - `.gitlab-ci.yml` - but the live site uses GitHub.
 
 ### Option A - GitHub Pages (recommended)
 
-1. Create a public repo (e.g. `pqs-research`) and push this folder to `main`.
+1. Create a public repo (e.g. `pqc-research`) and push this folder to `main`.
 2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. The included workflow (`.github/workflows/pages.yml`, Astro build → `./dist`) deploys on every push to `main`.
 4. Site URL: `https://<user>.github.io/<repo>/` (add a custom domain later if wanted).

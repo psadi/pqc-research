@@ -11,7 +11,7 @@ opencode = "2.4.6"
 # Astro dev/build port is fixed by Astro itself (4321); nothing to override.
 
 [tasks.dev]
-description = "Start the Astro dev server (http://localhost:4321/pqs-research/)"
+description = "Start the Astro dev server (http://localhost:4321/pqc-research/)"
 run = "npm run dev"
 
 [tasks.build]
