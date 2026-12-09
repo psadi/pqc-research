@@ -159,7 +159,9 @@ Standing verdicts (change only on tier 1–3 evidence):
 - Machine-readability (for AI agents given only the URL): `sitemap-index.xml`
   (Astro sitemap), `robots.txt` allowing all crawlers including AI bots,
   `llms.txt` (curated entry point with raw-Markdown source links),
-  `search-index.json` (headings + excerpts for every page), Open Graph/Twitter
+  `search-index.json` (headings + excerpts for every page), the knowledge
+  graph (`/graph/` page plus `/graph.json` nodes/edges with labelled
+  why-relationships, source of truth `src/data/graph.json`), Open Graph/Twitter
   meta, JSON-LD WebSite data, and `rel="alternate" type="text/markdown"` to
   the raw analysis Markdown. Agent updates must keep these indexes accurate:
   new pages or headings must appear in the sitemap/search index contents.

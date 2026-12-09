@@ -126,7 +126,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/pages src/components post-quantum-cryptography-analysis.md pdf-source README.md public/post-quantum-cryptography-industry-guide.pdf post-quantum-cryptography-industry-guide.pdf
+          git add src/pages src/components src/data post-quantum-cryptography-analysis.md pdf-source README.md public/post-quantum-cryptography-industry-guide.pdf post-quantum-cryptography-industry-guide.pdf public/post-quantum-cryptography-executive-brief.pdf post-quantum-cryptography-executive-brief.pdf public/post-quantum-cryptography-analysis.pdf post-quantum-cryptography-analysis.pdf
           if git diff --cached --quiet; then
             echo "No content changes — nothing to commit."
             echo "has_changes=false" >> "$GITHUB_OUTPUT"

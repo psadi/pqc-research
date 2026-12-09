@@ -15,6 +15,7 @@ verified, reported and debunked material - preserve those labels when quoting.
 - [Industry Guide](https://psadi.github.io/pqs-research/guide/): main post - developments, algorithms, layer stack, handshake sizes, enablement steps, network operations, myths vs facts, annotated videos, appendices with rollout checklists, terms and attribution.
 - [Evidence Analysis](https://psadi.github.io/pqs-research/analysis/): claim-by-claim fact check - RSA factoring records (RSA-250/260/896), quantum resource estimates (Gidney 2019/2025), Anthropic/OpenAI December 2026 findings, the harness-claim post-mortem, attack record (Salt Typhoon, implementation CVEs).
 - [References](https://psadi.github.io/pqs-research/references/): full bibliography [S1]-[S28] with direct original-source links.
+- [Knowledge Graph](https://psadi.github.io/pqs-research/graph/): interactive graph of concepts, algorithms, sources, events and verdicts with labelled why-edges. Drag, search, filter by type, click a node for detail and neighbours.
 
 ## PDF editions (text-selectable)
 
@@ -26,6 +27,7 @@ verified, reported and debunked material - preserve those labels when quoting.
 
 - [Search index JSON](https://psadi.github.io/pqs-research/search-index.json): 76+ entries (page, heading title, section URL with anchor, excerpt) covering the guide, analysis, references and videos. Built for agent search.
 - [Sitemap](https://psadi.github.io/pqs-research/sitemap-index.xml)
+- [Knowledge graph JSON](https://psadi.github.io/pqs-research/graph.json): nodes (concepts, algorithms, sources, events, verdicts) plus labelled edges (breaks, replaces, standardised by, assessed, mitigated by). Start here for machine traversal of the whole site.
 
 ## Raw Markdown sources (GitHub)
 

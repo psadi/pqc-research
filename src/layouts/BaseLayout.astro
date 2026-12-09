@@ -19,6 +19,7 @@ const navLinks = [
   { href: `${base}/guide/`, label: 'Industry Guide', icon: 'book', match: '/guide/' },
   { href: `${base}/analysis/`, label: 'Evidence Analysis', icon: 'search', match: '/analysis/' },
   { href: `${base}/references/`, label: 'References', icon: 'list', match: '/references/' },
+  { href: `${base}/graph/`, label: 'Knowledge Graph', icon: 'network', match: '/graph/' },
   { href: `${base}/guide/#watch`, label: 'Videos', icon: 'play', match: '' },
   { href: `${base}/post-quantum-cryptography-industry-guide.pdf`, label: 'Download PDF', icon: 'download', match: '' },
 ];
@@ -278,6 +279,7 @@ const jsonLd = {
           <a class="topnav" href={`${base}/guide/`}><Icon name="book" size={17} /><span>Guide</span></a>
           <a class="topnav" href={`${base}/analysis/`}><Icon name="search" size={17} /><span>Evidence</span></a>
           <a class="topnav" href={`${base}/references/`}><Icon name="list" size={17} /><span>References</span></a>
+          <a class="topnav" href={`${base}/graph/`}><Icon name="network" size={17} /><span>Graph</span></a>
           <button class="search-btn" id="searchOpen" type="button" aria-label="Search (Control K)"><Icon name="search" size={16} /><span class="lbl">Search docs</span><kbd>⌘K</kbd></button>
           <a class="topnav" href={`${base}/guide/#watch`}><Icon name="play" size={17} /><span>Videos</span></a>
           <a href={`${base}/post-quantum-cryptography-industry-guide.pdf`}><Icon name="download" size={17} /><span>PDF</span></a>

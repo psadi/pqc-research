@@ -1,0 +1,331 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import graphData from '../data/graph.json';
+import Icon from '../components/Icon.astro';
+
+const base = import.meta.env.BASE_URL;
+const typeLabels: Record<string, string> = {
+  concept: 'Concepts',
+  algorithm: 'Algorithms',
+  source: 'Sources',
+  event: 'Events',
+  claim: 'Verdicts',
+};
+---
+<BaseLayout
+  title="Knowledge Graph - PQC concepts, algorithms, sources and verdicts"
+  description="Interactive knowledge graph of post-quantum cryptography: concepts, NIST algorithms, primary sources, December 2026 events and verdicts, each edge labelled with why the nodes connect. Machine-readable at /graph.json."
+>
+  <h1>Knowledge Graph</h1>
+  <p>
+    Every concept, algorithm, source, event and verdict on this site, wired together with labelled edges - the <em>why</em> behind each connection
+    (breaks, replaces, standardised by, assessed, mitigated by). Drag nodes, click one for detail, or search by name.
+    Machine-readable version for agents: <a href={`${base}/graph.json`}><code>/graph.json</code></a>.
+  </p>
+  <p class="meta">
+    {graphData.nodes.length} nodes · {graphData.edges.length} edges · generated {graphData.generated} · details in the <a href={`${base}/guide/`}>Industry Guide</a> and <a href={`${base}/analysis/`}>Evidence Analysis</a>
+  </p>
+
+  <div class="graph-controls">
+    <label class="gsearch">
+      <Icon name="search" size={17} />
+      <input id="graphSearch" type="search" placeholder="Search nodes (try ML-KEM, Anthropic, verdict)..." aria-label="Search graph nodes" />
+    </label>
+    <div class="gchips" role="group" aria-label="Filter by node type">
+      <button type="button" class="chip active" data-type="all">All</button>
+      {Object.entries(typeLabels).map(([key, label]) => (
+        <button type="button" class="chip" data-type={key}>{label}</button>
+      ))}
+    </div>
+    <div class="gzoom">
+      <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+      <button type="button" id="zoomFit" aria-label="Reset view">Reset</button>
+      <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+
+  <div class="graph-layout">
+    <div class="graph-stage">
+      <svg id="graphSvg" viewBox="0 0 900 560" role="img" aria-label="Interactive knowledge graph diagram">
+        <g id="viewport">
+          <g id="edges"></g>
+          <g id="edgeLabels"></g>
+          <g id="nodes"></g>
+        </g>
+      </svg>
+      <div class="graph-legend" aria-hidden="true">
+        {Object.entries(typeLabels).map(([key, label]) => (
+          <span><i class="dot" data-type={key}></i>{label}</span>
+        ))}
+      </div>
+    </div>
+    <aside class="graph-details" id="details" aria-live="polite">
+      <p class="meta">Select a node to see why it connects.</p>
+    </aside>
+  </div>
+
+  <p class="meta">
+    How to read it: solid lines are relationships, labels say why (for example “Shor — breaks (on a CRQC) → RSA”,
+    “ML-KEM — replaces → ECC”, “CIRG — assessed impractical → Anthropic lattice papers”).
+    Every node links to the guide section or primary source that substantiates it.
+  </p>
+
+  <style>
+    .graph-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 18px 0 14px; }
+    .gsearch { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: var(--surface); color: var(--muted); flex: 1 1 260px; max-width: 380px; }
+    .gsearch input { border: none; outline: none; background: transparent; color: var(--ink); font: inherit; font-size: 15px; width: 100%; }
+    .gchips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .chip.active { background: #4353ff; border-color: #4353ff; color: #fff; }
+    .gzoom { display: inline-flex; gap: 6px; margin-left: auto; }
+    .gzoom button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; min-width: 40px; min-height: 40px; font: inherit; font-weight: 700; cursor: pointer; }
+    .graph-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+    .graph-stage { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); padding: 10px; }
+    .graph-svg, #graphSvg { width: 100%; height: auto; aspect-ratio: 900 / 560; touch-action: none; cursor: grab; }
+    #graphSvg:active { cursor: grabbing; }
+    .graph-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 8px 6px 2px; font-size: 12.5px; color: var(--muted); }
+    .graph-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+    .dot[data-type="concept"] { background: #8db4d0; }
+    .dot[data-type="algorithm"] { background: #a8c6d4; }
+    .dot[data-type="source"] { background: #cec59d; }
+    .dot[data-type="event"] { background: #4353ff; }
+    .dot[data-type="claim"] { background: #e58888; }
+    .graph-details { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); padding: 16px 18px; position: sticky; top: calc(var(--header-h) + 16px); }
+    .graph-details h3 { margin: 4px 0 6px; font-size: 19px; }
+    .graph-details .type-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+    .graph-details ul { list-style: none; margin: 10px 0 0; padding: 0; font-size: 13.5px; }
+    .graph-details li { margin-bottom: 6px; }
+    .graph-details .rel { color: var(--muted); font-style: italic; }
+    #edges line { stroke: var(--line); stroke-width: 1.4; }
+    #edges line.hot { stroke: #4353ff; stroke-width: 2.2; }
+    #edges line.dim, #nodes g.dim, #edgeLabels text.dim { opacity: .12; }
+    #edgeLabels text { font-size: 10.5px; fill: var(--blue); font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; pointer-events: none; text-anchor: middle; opacity: 0; }
+    #edgeLabels text.hot { opacity: 1; }
+    #nodes g { cursor: pointer; }
+    #nodes g circle { stroke: var(--surface); stroke-width: 2; }
+    #nodes g[data-type="concept"] circle { fill: #8db4d0; }
+    #nodes g[data-type="algorithm"] circle { fill: #a8c6d4; }
+    #nodes g[data-type="source"] circle { fill: #cec59d; }
+    #nodes g[data-type="event"] circle { fill: #4353ff; }
+    #nodes g[data-type="claim"] circle { fill: #e58888; }
+    #nodes g.selected circle { stroke: #4353ff; stroke-width: 3.5; }
+    #nodes text { font-size: 11.5px; font-weight: 650; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3.5px; pointer-events: none; text-anchor: middle; }
+    @media (max-width: 980px) {
+      .graph-layout { grid-template-columns: minmax(0, 1fr); }
+      .graph-details { position: static; }
+    }
+  </style>
+
+  <script is:inline define:vars={{ graphData }}>
+    (function () {
+      var svg = document.getElementById('graphSvg');
+      var viewport = document.getElementById('viewport');
+      var edgesG = document.getElementById('edges');
+      var labelsG = document.getElementById('edgeLabels');
+      var nodesG = document.getElementById('nodes');
+      var details = document.getElementById('details');
+      var NS = 'http://www.w3.org/2000/svg';
+      var W = 900, H = 560;
+      var nodes = graphData.nodes.map(function (n, i) {
+        var a = i * 2.399963;
+        return Object.assign({}, n, {
+          x: 450 + 330 * Math.cos(a), y: 280 + 200 * Math.sin(a),
+          vx: 0, vy: 0, r: n.type === 'claim' ? 15 : n.type === 'event' ? 12 : 10.5,
+        });
+      });
+      var byId = {};
+      nodes.forEach(function (n) { byId[n.id] = n; });
+      var edges = graphData.edges.map(function (e) {
+        return { s: byId[e.source], t: byId[e.target], label: e.label };
+      }).filter(function (e) { return e.s && e.t; });
+
+      function el(name, attrs) {
+        var e = document.createElementNS(NS, name);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        return e;
+      }
+      edges.forEach(function (e) {
+        e.line = el('line', {});
+        edgesG.appendChild(e.line);
+        e.text = el('text', {});
+        e.text.textContent = e.label;
+        labelsG.appendChild(e.text);
+      });
+      nodes.forEach(function (n) {
+        var g = el('g', { 'data-type': n.type, 'data-id': n.id });
+        var c = el('circle', { r: n.r, cx: 0, cy: 0 });
+        var t = el('text', { y: n.r + 14 });
+        t.textContent = n.label;
+        g.appendChild(c); g.appendChild(t);
+        n.el = g;
+        nodesG.appendChild(g);
+      });
+
+      var view = { x: 0, y: 0, k: 1 };
+      function applyView() { viewport.setAttribute('transform', 'translate(' + view.x + ',' + view.y + ') scale(' + view.k + ')'); }
+      function render() {
+        edges.forEach(function (e) {
+          e.line.setAttribute('x1', e.s.x); e.line.setAttribute('y1', e.s.y);
+          e.line.setAttribute('x2', e.t.x); e.line.setAttribute('y2', e.t.y);
+          e.text.setAttribute('x', (e.s.x + e.t.x) / 2);
+          e.text.setAttribute('y', (e.s.y + e.t.y) / 2 - 4);
+        });
+        nodes.forEach(function (n) { n.el.setAttribute('transform', 'translate(' + n.x + ',' + n.y + ')'); });
+      }
+      function step() {
+        nodes.forEach(function (a) {
+          a.vx += (450 - a.x) * 0.004; a.vy += (280 - a.y) * 0.004;
+        });
+        edges.forEach(function (e) {
+          var dx = e.t.x - e.s.x, dy = e.t.y - e.s.y;
+          var d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+          var f = (d - 165) * 0.012;
+          var ux = dx / d, uy = dy / d;
+          e.s.vx += ux * f; e.s.vy += uy * f; e.t.vx -= ux * f; e.t.vy -= uy * f;
+        });
+        nodes.forEach(function (n) {
+          if (n.fixed) return;
+          n.vx *= 0.82; n.vy *= 0.82;
+          n.x += n.vx; n.y += n.vy;
+          n.x = Math.max(28, Math.min(W - 28, n.x));
+          n.y = Math.max(28, Math.min(H - 28, n.y));
+        });
+        render();
+      }
+      var raf = null, frames = 0;
+      function animate() {
+        step();
+        if (++frames < 420 && !dragNode) raf = requestAnimationFrame(animate);
+        else raf = null;
+      }
+      render(); animate();
+
+      var selectedId = null;
+      function neighbors(id) {
+        var set = {};
+        edges.forEach(function (e) {
+          if (e.s.id === id) set[e.t.id] = e;
+          if (e.t.id === id) set[e.s.id] = e;
+        });
+        return set;
+      }
+      function select(id) {
+        selectedId = id;
+        var nb = id ? neighbors(id) : {};
+        nodes.forEach(function (n) {
+          var hot = !id || n.id === id || nb[n.id];
+          n.el.classList.toggle('dim', !hot);
+          n.el.classList.toggle('selected', n.id === id);
+        });
+        edges.forEach(function (e) {
+          var hot = !id || e.s.id === id || e.t.id === id;
+          e.line.classList.toggle('hot', hot && !!id);
+          e.line.classList.toggle('dim', !!id && !hot);
+          e.text.classList.toggle('hot', hot && !!id);
+          e.text.classList.toggle('dim', !!id && !hot);
+        });
+        if (!id || !byId[id]) {
+          details.innerHTML = '<p class="meta">Select a node to see why it connects.</p>';
+          return;
+        }
+        var n = byId[id];
+        var rels = edges.filter(function (e) { return e.s.id === id || e.t.id === id; }).map(function (e) {
+          var other = e.s.id === id ? e.t : e.s;
+          var dir = e.s.id === id ? '→' : '←';
+          return '<li><span class="rel">' + e.label + '</span> ' + dir + ' <a href="#" data-node="' + other.id + '">' + other.label + '</a></li>';
+        }).join('');
+        details.innerHTML =
+          '<span class="type-tag">' + n.type + '</span><h3>' + n.label + '</h3><p>' + n.desc + '</p>' +
+          '<p><a href="' + n.url + '">Open in guide / source ↑</a></p>' +
+          (rels ? '<ul>' + rels + '</ul>' : '') +
+          '<p class="meta" style="margin-top:10px"><a href="#" id="clearSel">Clear selection</a></p>';
+        details.querySelectorAll('[data-node]').forEach(function (a) {
+          a.addEventListener('click', function (ev) { ev.preventDefault(); select(a.getAttribute('data-node')); });
+        });
+        var clr = details.querySelector('#clearSel');
+        if (clr) clr.addEventListener('click', function (ev) { ev.preventDefault(); select(null); });
+      }
+
+      var dragNode = null, dragMoved = false, startPt = null, viewStart = null;
+      function svgPoint(evt) {
+        var r = svg.getBoundingClientRect();
+        return { x: (evt.clientX - r.left) * (W / r.width), y: (evt.clientY - r.top) * (H / r.height) };
+      }
+      nodes.forEach(function (n) {
+        n.el.addEventListener('pointerdown', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          dragNode = n; dragMoved = false; n.fixed = true;
+          var p = svgPoint(ev);
+          startPt = { x: p.x, y: p.y, nx: n.x, ny: n.y };
+          svg.setPointerCapture(ev.pointerId);
+          if (raf) { cancelAnimationFrame(raf); raf = null; }
+        });
+      });
+      svg.addEventListener('pointermove', function (ev) {
+        var p = svgPoint(ev);
+        if (dragNode && startPt) {
+          var dx = (p.x - startPt.x) / view.k, dy = (p.y - startPt.y) / view.k;
+          if (Math.abs(dx) + Math.abs(dy) > 4) dragMoved = true;
+          dragNode.x = startPt.nx + dx; dragNode.y = startPt.ny + dy;
+          render(); return;
+        }
+        if (viewStart) {
+          view.x = viewStart.x + (p.x - viewStart.px);
+          view.y = viewStart.y + (p.y - viewStart.py);
+          applyView();
+        }
+      });
+      svg.addEventListener('pointerup', function (ev) {
+        if (dragNode) {
+          if (!dragMoved) select(dragNode.id);
+          dragNode.fixed = false; dragNode = null; startPt = null;
+          frames = 0; animate();
+          return;
+        }
+        if (viewStart) { viewStart = null; return; }
+        if (ev.target === svg || ev.target.id === 'viewport') select(null);
+      });
+      svg.addEventListener('pointerdown', function (ev) {
+        if (ev.target === svg) {
+          var p = svgPoint(ev);
+          viewStart = { x: view.x, y: view.y, px: p.x, py: p.y };
+        }
+      });
+      function zoom(f) {
+        var nk = Math.max(0.45, Math.min(2.6, view.k * f));
+        var cx = W / 2, cy = H / 2;
+        view.x = cx - (cx - view.x) * (nk / view.k);
+        view.y = cy - (cy - view.y) * (nk / view.k);
+        view.k = nk; applyView();
+      }
+      var zi = document.getElementById('zoomIn'), zo = document.getElementById('zoomOut'), zf = document.getElementById('zoomFit');
+      if (zi) zi.addEventListener('click', function () { zoom(1.25); });
+      if (zo) zo.addEventListener('click', function () { zoom(0.8); });
+      if (zf) zf.addEventListener('click', function () { view = { x: 0, y: 0, k: 1 }; applyView(); });
+
+      var activeType = 'all';
+      document.querySelectorAll('.chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.chip').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeType = btn.getAttribute('data-type');
+          nodes.forEach(function (n) {
+            n.el.style.opacity = (activeType === 'all' || n.type === activeType) ? '' : '0.12';
+          });
+          edges.forEach(function (e) {
+            var ok = activeType === 'all' || e.s.type === activeType || e.t.type === activeType;
+            e.line.style.opacity = ok ? '' : '0.08';
+          });
+        });
+      });
+      var search = document.getElementById('graphSearch');
+      if (search) search.addEventListener('input', function () {
+        var q = search.value.trim().toLowerCase();
+        if (!q) return;
+        var hit = nodes.find(function (n) { return n.label.toLowerCase().indexOf(q) !== -1; });
+        if (hit) select(hit.id);
+      });
+      select('pqc');
+    })();
+  </script>
+</BaseLayout>

@@ -54,9 +54,14 @@ security at every layer. Two content surfaces must stay in sync:
 
 ## Scope of edits
 
-Allowed: `src/pages/*.mdx`, `src/components/*.astro` (content figures only),
+Allowed: `src/pages/*.mdx`, `src/pages/graph.astro`, `src/data/graph.json`,
+`src/components/*.astro` (content figures only),
 `post-quantum-cryptography-analysis.md`, `pdf-source/pqc-industry-guide.html`,
-`README.md` (when setup facts change).
+`pdf-source/executive-brief.html`, `scripts/build-pdfs.py` (PDF output only),
+`README.md` (when setup facts change). Knowledge-graph nodes/edges live in
+`src/data/graph.json` — update them when concepts, sources, or verdicts
+change, keep edge labels as short why-statements, and keep node URLs pointing
+at real guide/analysis anchors.
 
 Not allowed without explicit human instruction in the brief: workflows
 (`.github/workflows/`), `astro.config.mjs`, `package.json`, layouts, CI
