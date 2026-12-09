@@ -125,6 +125,7 @@ const jsonLd = {
       .dl-wrap { position: relative; }
       .dl-btn { display: inline-flex; align-items: center; gap: 7px; background: #4353ff; color: #fff; border: 1px solid #4353ff; border-radius: 9px; padding: 7px 13px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 38px; }
       .dl-btn:hover { background: #5b6bff; }
+      .gh-btn { min-width: 0; padding: 7px 10px; }
       .dl-menu { position: absolute; right: 0; top: calc(100% + 9px); min-width: 248px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 13px; box-shadow: 0 16px 40px rgba(0,0,0,.28); padding: 7px; z-index: 75; }
       .dl-menu a, .dl-menu button { display: flex; width: 100%; align-items: center; gap: 8px; text-align: left; background: none; border: none; font: inherit; font-size: 14.5px; padding: 9px 11px; border-radius: 8px; color: var(--ink); text-decoration: none; cursor: pointer; }
       .dl-menu a:hover, .dl-menu button:hover { background: var(--soft); }
@@ -315,7 +316,14 @@ const jsonLd = {
               <button type="button" id="copyLlm" role="menuitem">⧉ Copy for LLM</button>
             </div>
           </div>
-          <a href="https://github.com/psadi" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (psadi)" title="GitHub — @psadi"><Icon name="github" size={19} /></a>
+          <div class="dl-wrap">
+            <button class="search-btn gh-btn" id="ghBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="GitHub menu" title="GitHub — @psadi"><Icon name="github" size={19} /><span aria-hidden="true">▾</span></button>
+            <div class="dl-menu" id="ghMenu" hidden role="menu" aria-label="GitHub links">
+              <a href="https://github.com/psadi/pqc-research" target="_blank" rel="noopener noreferrer" role="menuitem">Visit repository</a>
+              <a href="https://github.com/psadi/pqc-research/issues/new" target="_blank" rel="noopener noreferrer" role="menuitem">Submit a bug or correction</a>
+              <a href="https://github.com/psadi/pqc-research/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" role="menuitem">Contributor guidelines</a>
+            </div>
+          </div>
           <a href="https://www.linkedin.com/in/adithya-ps/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (Adithya PS)" title="LinkedIn — Adithya PS"><Icon name="linkedin" size={18} /></a>
           <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light/dark mode">
             <span class="icon-sun"><Icon name="sun" size={16} /></span>
@@ -515,6 +523,7 @@ const jsonLd = {
         if (dlBtn && dlMenu) {
           dlBtn.addEventListener('click', function (e) {
             e.stopPropagation();
+            if (typeof closeGh === 'function') closeGh();
             var open = dlMenu.hidden;
             dlMenu.hidden = !open;
             dlBtn.setAttribute('aria-expanded', String(open));
@@ -523,6 +532,22 @@ const jsonLd = {
             if (!dlMenu.hidden && !dlMenu.contains(e.target)) closeDl();
           });
           document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDl(); });
+        }
+        var ghBtn = document.getElementById('ghBtn');
+        var ghMenu = document.getElementById('ghMenu');
+        function closeGh() { if (ghMenu) { ghMenu.hidden = true; if (ghBtn) ghBtn.setAttribute('aria-expanded', 'false'); } }
+        if (ghBtn && ghMenu) {
+          ghBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = ghMenu.hidden;
+            closeDl();
+            ghMenu.hidden = !open;
+            ghBtn.setAttribute('aria-expanded', String(open));
+          });
+          document.addEventListener('click', function (e) {
+            if (!ghMenu.hidden && !ghMenu.contains(e.target)) closeGh();
+          });
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeGh(); });
         }
         function rawForPage() {
           var path = location.pathname;
