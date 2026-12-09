@@ -47,13 +47,13 @@ jobs:
       BRIEF_INPUT: ${{ inputs.brief }}
     steps:
       - name: Checkout (no persisted credentials during agent run)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
 
       - name: Install pinned tools (mise - node + opencode)
-        uses: jdx/mise-action@v2
+        uses: jdx/mise-action@v5
         with:
           install: true
           cache: false
