@@ -42,6 +42,9 @@ every load-bearing claim links to a primary or credible source.
 
 Invariants:
 
+- Why layer: `context/` (Keep the Why format, `.keep-the-why` config) records
+  platform, design, CI, and evidence decisions with rejected alternatives.
+  Read it before reversing a decision; supersede entries, never rewrite them.
 - Guide and PDF carry the same claims. Never ship one without the other.
 - Bibliography numbers `[S#]` are stable once published. New sources take the
   next free number. Never renumber existing sources.

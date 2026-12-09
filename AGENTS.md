@@ -6,6 +6,14 @@ The product/research contract is `spec.md` — read it before any research
 update. If this file and `spec.md` disagree, `spec.md` wins on scope and
 evidence, this file wins on editing mechanics.
 
+## Keep the Why (`context/`)
+
+Before changing a platform, design, CI, or content-evidence decision, read
+`context/index.md` plus the relevant topic file. Record new decisions as
+entries (fresh UUID, `Type`/`Status`/`Evidence` headers, reason, rejected
+alternatives, revisit trigger). Supersede entries explicitly - never
+silently rewrite history. The CI agent does the same on every run.
+
 ## What this site is
 
 A vendor-neutral, fully referenced blog about post-quantum cryptography (PQC):
