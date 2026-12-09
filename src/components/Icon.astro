@@ -37,8 +37,11 @@ const brands = {
 
 type IconName = keyof typeof icons | keyof typeof brands;
 
-const brandPath = brands[name];
-const inner = icons[name] ?? icons.info;
+type BrandName = keyof typeof brands;
+const brandPath = (Object.keys(brands) as BrandName[]).includes(name as BrandName)
+  ? brands[name as BrandName]
+  : undefined;
+const inner = (icons as Record<IconName, string | undefined>)[name] ?? icons.info;
 ---
 {brandPath ? (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={brandPath} /></svg>
