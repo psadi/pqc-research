@@ -21,12 +21,14 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - name: Install dependencies
         run: npm ci
       - name: Build MDX site
         run: npm run build
+      - name: Astro type check
+        run: npx astro check
       - name: Dedupe gate
         run: |
           python3 scripts/content-index.py

@@ -3,7 +3,7 @@
 #         mise run dev|build|pdf|check
 # Docs:   https://mise.jdx.dev
 [tools]
-node = "22"
+node = "24"
 python = "3.13"
 opencode = "2.4.6"
 
@@ -30,6 +30,7 @@ run = "python3 -m pip install -q -r requirements.txt && npm run build && python3
 description = "Build plus style greps from AGENTS.md (no em dash, no comma-and in content)"
 run = """
 npm run build
+npx astro check
 if grep -rn "—" src post-quantum-cryptography-analysis.md README.md pdf-source/pqc-industry-guide.html; then echo "FAIL: em dash found"; exit 1; fi
 if grep -rn ", and " src/pages post-quantum-cryptography-analysis.md; then echo "FAIL: comma-and found"; exit 1; fi
 echo "check OK"

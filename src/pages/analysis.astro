@@ -1,5 +1,6 @@
 ---
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Analysis from '../../post-quantum-cryptography-analysis.md';
 import { cleanHeadingText, createSlugifier } from '../lib/headings';
@@ -7,7 +8,9 @@ import { cleanHeadingText, createSlugifier } from '../lib/headings';
 // Build the TOC headings from the Markdown source itself (Astro does not
 // expose imported-Markdown headings to the layout), using GitHub-style
 // slugs so they match the ids rendered by the Markdown pipeline.
-const raw = readFileSync(new URL('../../post-quantum-cryptography-analysis.md', import.meta.url), 'utf-8');
+// Astro 7 prerenders from dist/.prerender chunks, so import.meta.url no
+// longer resolves to src/pages/. Builds always run from the repo root.
+const raw = readFileSync(join(process.cwd(), 'post-quantum-cryptography-analysis.md'), 'utf-8');
 const slugify = createSlugifier();
 const headings = raw
   .split('\n')
