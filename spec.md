@@ -125,24 +125,25 @@ Standing verdicts (change only on tier 1–3 evidence):
   and never commits it. Credit budget (1025/month): built-in web tools are
   the default, Firecrawl is capped at 8 targeted calls per run.
 - Blast radius: the agent runs with `persist-credentials: false`; the
-  workflow token is attached only afterwards to push one branch named
-  `agentic/update-YYYYMMDD-HHMM`. Nothing pushes to `main` directly.
-- Gates before a PR exists: Markdown/MDX editor rules in `AGENTS.md`,
+  workflow token is attached only afterwards to push one commit directly
+  to `main`. This repo is public documentation collation, not product
+  code, so there is no merge-request gate - the build, dedupe, and PDF
+  gates in the same run are the quality gate before that push.
+- Gates before the push to main: Markdown/MDX editor rules in `AGENTS.md`,
   `npm run build` passes, content dedupe check passes (no duplicate
   headings, bibliography keys/URLs, or graph nodes - see
   `scripts/check-dedupe.py`, fed by `scripts/content-index.py`), PDF
   regenerated, allow-listed paths only. Desloppify CI
   (`.github/workflows/desloppify.yml`, mechanical profile) runs on push/PR
   and gates on the objective score when `DESLOPPIFY_GATE=true`.
-- Output: one pull request with the agent summary, changed-file list, and a
-  reviewer checklist. Auto-merge only when the dispatch input is set and
-  repository settings allow it.
+- Output: one direct commit on `main`, with the agent summary and
+  changed-file list in the job summary. No pull request.
 - Failure behaviour: missing secret → fast fail with setup instructions, no
-  changes. Build failure → no PR. No evidence-supported changes → no PR, job
-  summary says so. Partial PDF failure → content PR still opens with a
-  warning in the body.
+  changes. Build failure → no push. No evidence-supported changes → no commit,
+  job summary says so. Partial PDF failure → push still happens with a
+  warning in the job summary (PDF regeneration is continue-on-error).
 
-## 8. Acceptance criteria for an update PR
+## 8. Acceptance criteria for an agentic update
 
 - [ ] Every new factual claim links to a tier 1–4 source in section 4.
 - [ ] Bibliography `[S#]` numbers are new, unique, cited inline, and sorted.
@@ -181,6 +182,7 @@ Standing verdicts (change only on tier 1–3 evidence):
 ## 10. Non-goals
 
 - No personalised advice, compliance certification, or vendor recommendation.
-- No auto-merging research into `main` without the PR gate.
+- No merge-request gate for docs-collation updates (direct push to `main`
+  after gates). Revisit if this repo gains executable product code.
 - No scraping behind logins, paywall circumvention, or unattributed copying.
   Summarise and link; quote sparingly.
