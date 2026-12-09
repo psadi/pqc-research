@@ -49,13 +49,20 @@ jobs:
         run: |
           python --version
           python -m pip install --quiet --upgrade "desloppify[full]"
+          # pip scripts land in mise-python's bin dir, which is not on PATH by default
+          SCRIPTS_DIR="$(python -c 'import sysconfig; print(sysconfig.get_path("scripts"))')"
+          echo "$SCRIPTS_DIR" >> "$GITHUB_PATH"
+          export PATH="$SCRIPTS_DIR:$PATH"
           desloppify --version
 
       - name: Scan (CI profile)
-        run: desloppify scan --path . --profile ci
+        run: |
+          export PATH="$(python -c 'import sysconfig; print(sysconfig.get_path("scripts"))'):$PATH"
+          desloppify scan --path . --profile ci
 
       - name: Score summary and gate
         run: |
+          export PATH="$(python -c 'import sysconfig; print(sysconfig.get_path("scripts"))'):$PATH"
           desloppify status --json > desloppify-status.json
           python3 - <<'PY'
           import json, os, sys
