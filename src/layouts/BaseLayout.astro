@@ -103,12 +103,12 @@ const crumb = pathname.startsWith('/guide') ? 'Industry Guide' : pathname.starts
       @media (max-width: 640px) { .search-btn { min-width: 0; } .search-btn .lbl, .search-btn kbd { display: none; } }
       html[data-theme="light"] .icon-moon, html[data-theme="dark"] .icon-sun { display: none; }
       :root { --header-h: 64px; }
-      .wrap { width: 100%; margin: 0; padding: 0 0 56px; display: grid; grid-template-columns: 264px minmax(0, 1fr) 264px; gap: 0; align-items: start; }
-      .wrap.no-toc { grid-template-columns: 264px minmax(0, 1fr); }
-      .wrap.no-toc main { max-width: 840px; }
-      main { min-width: 0; max-width: 840px; width: 100%; justify-self: center; padding: 30px 36px 0; }
+      .wrap { width: 100%; margin: 0; padding: 0 0 56px; display: grid; grid-template-columns: 232px minmax(0, 1fr) 248px; gap: 0; align-items: start; }
+      .wrap.no-toc { grid-template-columns: 232px minmax(0, 1fr); }
+      .wrap.no-toc main { max-width: 1080px; }
+      main { min-width: 0; max-width: 1080px; width: 100%; justify-self: center; padding: 28px clamp(22px, 3.2vw, 52px) 0; }
       /* Left navigation sidebar (Ghostty-style docs nav) */
-      aside.nav-side { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow-y: auto; border-right: 1px solid var(--line); padding: 26px 14px 30px 16px; }
+      aside.nav-side { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow-y: auto; border-right: 1px solid var(--line); padding: 26px 12px 26px 14px; display: flex; flex-direction: column; }
       .nav-group { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 20px 10px 8px; }
       .nav-group:first-child { margin-top: 2px; }
       .nav-side a.side-link { display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 550; }
@@ -117,7 +117,8 @@ const crumb = pathname.startsWith('/guide') ? 'Industry Guide' : pathname.starts
       html[data-theme="dark"] .nav-side a.side-link.active { background: #4353ff; color: #fff; }
       .nav-side a.side-link .sub { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 500; }
       .nav-side a.side-link.active .sub { color: inherit; opacity: .75; }
-      .nav-blurb { margin: 22px 10px 0; font-size: 13px; color: var(--muted); line-height: 1.55; border-top: 1px solid var(--line); padding-top: 16px; }
+      .nav-blurb { margin: auto 10px 0; font-size: 13px; color: var(--muted); line-height: 1.55; border-top: 1px solid var(--line); padding-top: 16px; }
+      @media (min-width: 821px) { nav a.topnav { display: none; } }
       .crumbs { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
       .crumbs a { color: var(--muted); text-decoration: none; }
       .crumbs a:hover { color: var(--ink); text-decoration: underline; }
@@ -218,11 +219,11 @@ const crumb = pathname.startsWith('/guide') ? 'Industry Guide' : pathname.starts
           <span>Post-Quantum<br />Cryptography</span>
         </div>
         <nav aria-label="Main">
-          <a href={`${base}/`}><Icon name="home" size={17} /><span>Home</span></a>
-          <a href={`${base}/guide/`}><Icon name="book" size={17} /><span>Guide</span></a>
-          <a href={`${base}/analysis/`}><Icon name="search" size={17} /><span>Evidence</span></a>
+          <a class="topnav" href={`${base}/`}><Icon name="home" size={17} /><span>Home</span></a>
+          <a class="topnav" href={`${base}/guide/`}><Icon name="book" size={17} /><span>Guide</span></a>
+          <a class="topnav" href={`${base}/analysis/`}><Icon name="search" size={17} /><span>Evidence</span></a>
           <button class="search-btn" id="searchOpen" type="button" aria-label="Search (Control K)"><Icon name="search" size={16} /><span class="lbl">Search docs</span><kbd>⌘K</kbd></button>
-          <a href={`${base}/guide/#watch`}><Icon name="play" size={17} /><span>Videos</span></a>
+          <a class="topnav" href={`${base}/guide/#watch`}><Icon name="play" size={17} /><span>Videos</span></a>
           <a href={`${base}/post-quantum-cryptography-industry-guide.pdf`}><Icon name="download" size={17} /><span>PDF</span></a>
           <a href="https://github.com/psadi" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (psadi)" title="GitHub — @psadi"><Icon name="github" size={19} /></a>
           <a href="https://www.linkedin.com/in/adithya-ps/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (Adithya PS)" title="LinkedIn — Adithya PS"><Icon name="linkedin" size={18} /></a>
@@ -242,6 +243,11 @@ const crumb = pathname.startsWith('/guide') ? 'Industry Guide' : pathname.starts
             <Icon name={l.icon} size={17} />{l.label}
           </a>
         ))}
+        <div class="nav-group">Jump to in Guide</div>
+        <a class="side-link" href={`${base}/guide/#3-the-new-algorithms-in-plain-words`}><Icon name="key" size={17} />Algorithms</a>
+        <a class="side-link" href={`${base}/guide/#a4-timeline-to-2035`}><Icon name="layers" size={17} />Timeline to 2035</a>
+        <a class="side-link" href={`${base}/guide/#9-myths-vs-facts`}><Icon name="alert" size={17} />Myths vs facts</a>
+        <a class="side-link" href={`${base}/guide/#appendix-b---layer-by-layer-rollout-checklists`}><Icon name="check" size={17} />Rollout checklists</a>
         <div class="nav-group">Elsewhere</div>
         {socialLinks.map((s) => (
           <a class="side-link" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} profile`}>
