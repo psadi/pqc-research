@@ -38,7 +38,7 @@ What is happening, which new algorithms to use, how to enable quantum-safe secur
 
 ### Standards are finished; deployment is the bottleneck
 
-NIST finalised the first three PQC standards in August 2024 after an eight-year international contest [S1][S2]. Since then the centre of gravity has moved from maths papers to plumbing: the IETF finalised hybrid TLS key exchange (RFC 10024, Aug 2026), browsers and operating systems have been turning hybrid post-quantum TLS on by default, cloud providers are rolling it through load balancers, browsers, internal networks [S3][S4][S5]. In plain terms: **your endpoints and major websites are probably already negotiating post-quantum handshakes today**, whether your security stack shows it or not.
+NIST finalised the first three PQC standards in August 2024 after an eight-year international contest [S1][S2]. Since then the centre of gravity has moved from maths papers to plumbing: the IETF finalised hybrid TLS key exchange (RFC 10024, Aug 2026), browsers and operating systems have been turning hybrid post-quantum TLS on by default, cloud providers are rolling it through load balancers, browsers, internal networks [S3][S4][S5]. In plain terms: **your endpoints and major websites are probably already negotiating post-quantum handshakes today**, whether your security stack shows it or not. F5 Labs measured web PQC adoption in its 2025 State of PQC on the Web report [S35].
 
 ### December 2026: an acceleration, not a break
 
@@ -49,7 +49,7 @@ NIST finalised the first three PQC standards in August 2024 after an eight-year 
 
 ### Industry is moving first, law second
 
-One major cloud provider publicly pulled its own PQC completion target forward to **2029** and publishes customer-facing tooling (inventory dashboards, hybrid TLS defaults, key-management support) [S5]. Security-edge and network vendors now advertise PQC visibility logging and inline inspection in hybrid mode, partners are selling crypto-discovery services on top [S3][S4]. The pattern to copy is not any single vendor: it is **discover → hybridise the wire → fix signatures and firmware → make swapping algorithms routine**.
+One major cloud provider publicly pulled its own PQC completion target forward to **2029** and publishes customer-facing tooling (inventory dashboards, hybrid TLS defaults, key-management support) [S5]. Security-edge and network vendors now advertise PQC visibility logging and inline inspection in hybrid mode, partners are selling crypto-discovery services on top [S3][S4]. AWS published a CISO guide mapping global PQC mandates plus migration scoping [S33]. CSA research frames 2026 as an enterprise migration inflection point [S32]. The pattern to copy is not any single vendor: it is **discover → hybridise the wire → fix signatures and firmware → make swapping algorithms routine**.
 
 <Callout title="About vendor sources in this guide" tone="warn">
   Sections 5–7 draw on published engineering experience from network-security vendors (notably the Zscaler and Palo Alto Networks sources supplied for this research [S3][S4][S14][S15][S16]) and a cloud provider's migration notes [S5]. Product names are deliberately generalised. Verify any vendor's current capabilities, standards compliance, FIPS validation status directly before procurement.
@@ -133,7 +133,7 @@ PQC's practical surprise is size. A classical X25519 key share is **32 bytes**. 
 
 ## 6. How to enable PQC in products (practical steps)
 
-1. **See what you have.** Build the inventory from three angles at once: code/config scan (libraries, certificates, keys), network observation (what algorithms are actually negotiated on the wire), vendor attestations. Record: system, owner, algorithm + parameters, library/version, data lifetime, update path. This is your CBOM [S5][S14][S16].
+1. **See what you have.** Build the inventory from three angles at once: code/config scan (libraries, certificates, keys), network observation (what algorithms are actually negotiated on the wire), vendor attestations. Record: system, owner, algorithm + parameters, library/version, data lifetime, update path. This is your CBOM [S5][S14][S16]. Inventory tooling such as Wiz PQC Readiness is one vendor example of continuous discovery [S36].
 2. **Pick the defaults.** TLS 1.3 + X25519MLKEM768 (or ML-KEM-1024 for CNSA regimes); [ML-DSA-65](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf) signatures for general certs; [SLH-DSA](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.205.pdf) or LMS/XMSS for roots/firmware; AES-256/SHA-384+ where long-term margin is cheap. Write them into standards and procurement [S17][S18].
 3. **Upgrade the crypto plumbing.** Current validated libraries and language stacks first; then load balancers, API gateways, VPN gateways, SSH servers, HSM firmware. Keep a fallback that is hybrid, never classical-only, for sensitive paths.
 4. **Protect the outer tunnel too.** IPsec PPK now; WireGuard PSK on site-to-site; plan ML-KEM IKEv2 when standardised products arrive [S4][S15].
@@ -157,7 +157,7 @@ PQC's practical surprise is size. A classical X25519 key share is **32 bytes**. 
 
 | Role | Do next (this year) |
 |---|---|
-| **Board / CISO** | Assign a named PQC owner; fund inventory + hybrid rollout; require PQC/agility in procurement standards; track coverage metrics (inventory %, hybrid %, firmware readiness %) quarterly. |
+| **Board / CISO** | Assign a named PQC owner; fund inventory + hybrid rollout; require PQC/agility in procurement standards; track coverage metrics (inventory %, hybrid %, firmware readiness %) quarterly. [S34] |
 | **Network security** | Enable per-session crypto logging; fix multi-packet handshake handling; enforce profiles; add IPsec PPK; KPI = % sessions inspected, % hybrid, fail-open count = 0. |
 | **Platform / OS / kernel** | Standardise on validated PQC-capable libraries; test kTLS/IPsec offload and Secure Boot paths; plan boot-key rotation. |
 | **Product / app teams** | TLS 1.3 hybrid by default; ML-DSA-ready certs/tokens; re-wrap stored keys by data lifetime; load-test bigger handshakes/chains. |
@@ -285,7 +285,7 @@ Sizes from FIPS 203/204/205 parameter tables [S2][S14]. NIST categories are comp
 |---|---|---|
 | US federal civilian | Hybrid permitted; ML-KEM-768 default; PQC key establishment by 31 Dec 2030 | PQC signatures by 31 Dec 2031 (high-impact) |
 | US NSS (CNSA 2.0) | **Pure ML-KEM-1024 profiles**; hybrids only if NSA-identified; 2027/2030/2031 milestones | ML-DSA-87; LMS/XMSS for firmware; SLH-DSA not approved for NSS |
-| UK (NCSC) | Hybrid interim accepted; pure profiles acceptable | Discovery 2028 · priority migration 2031 · complete 2035 |
+| UK (NCSC) | Hybrid interim accepted; pure profiles acceptable | Discovery 2028 · priority migration 2031 · complete 2035 [A11] |
 | EU / DE (BSI) / FR (ANSSI) | Hybrid strongly recommended interim | High-risk complete by 2030; medium-risk by 2035 (guidance via national duties) |
 | Australia (ASD) | Pure-leaning; ML-DSA-65/ML-KEM-768 stepping to 1024/87 | Cease traditional asymmetric crypto by end-2030 (recommendation) |
 
@@ -362,6 +362,7 @@ This guide is a synthesis written in its own words from the referred materials c
 | ✓ Google Cloud, Chris Betz (CISO) | Enterprise PQC preparation roadmap plus customer capabilities (4 Dec 2026) | [cloud.google.com](https://cloud.google.com/blog/products/identity-security/moving-to-post-quantum-cryptography-how-enterprises-can-prepare-now) |
 | Zscaler engineering authors: Satish Madraju, Brendon Macaraeg, Yaroslav Rosomakho, Vivek Ganti, Ismeet Singh | PQC visibility logging, hybrid inline inspection, handshake fragmentation, IPsec PPK, key exchange explainer, white paper *Challenges and Opportunities* (vendor material, generalised in prose) | [Zscaler PQC](https://www.zscaler.com/zpedia/what-is-post-quantum-cryptography-pqc) |
 | Palo Alto Networks Cyberpedia + Unit 42 | NIST PQC standards explainer, global policy comparison, readiness checklists | [paloaltonetworks.in/cyberpedia](https://www.paloaltonetworks.in/cyberpedia/pqc-standards) |
+| NCSC, CSA, AWS, NVISO, F5 Labs, Wiz | Tier-1 timelines plus enterprise migration research plus adoption data plus inventory tooling examples (vendor items labelled, generalised in prose) | [References](/pqc-research/references/) |
 | ✓ IETF RFC authors/editors | RFC 10024 hybrid TLS, RFC 8784 IKEv2 PPK, RFC 9980 OpenPGP PQC | [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc10024) |
 | ✓ Cryptography Incident Review Group (CIRG) | Expert assessment of Anthropic lattice results (30 Nov 2026) | [cirg.org/statements/1](https://cirg.org/statements/1/) |
 | ✓ Craig Gidney (Google Quantum AI) | RSA-2048 quantum resource estimates (2019 journal version, 2025 preprint) | [arXiv 2505.15917](https://arxiv.org/abs/2505.15917) |
