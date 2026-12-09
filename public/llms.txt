@@ -17,6 +17,18 @@ verified, reported and debunked material - preserve those labels when quoting.
 - [References](https://psadi.github.io/pqc-research/references/): full grouped bibliography - guide keys [S1]-[S36] plus evidence-analysis keys [A1]-[A51] on one page, with direct original-source links. Duplicate URLs share one entry.
 - [Knowledge Graph](https://psadi.github.io/pqc-research/graph/): interactive graph of concepts, algorithms, sources, events and verdicts with labelled why-edges. Drag, search, filter by type, click a node for detail and neighbours.
 
+## Comparable projects (linked, not competing)
+
+- Frontier Signal (quantum-research-scout): https://github.com/raybeecham/quantum-research-scout
+- FBK PQC Knowledge Base: https://aleph.fbk.eu/pqc-kb/
+- PQDB (Fraunhofer AISEC): https://github.com/Fraunhofer-AISEC/pqdb
+- PQ Today knowledge graph: https://www.pqctoday.com/navigate
+- Paper Signal: https://github.com/Agus76677/paper-signal
+- PQC Research Hub: https://github.com/mrsarthi/PQC-ResearchHub
+- Awesome PQC: https://github.com/AI-in-Transportation-Lab/awesome-pqc
+- Antelope PQC Research: https://github.com/includenull/antelope-pqc-research
+- Chhetri et al. survey (arXiv:2510.10436): https://arxiv.org/abs/2510.10436
+
 ## PDF editions (text-selectable)
 
 - [Industry Guide PDF](https://psadi.github.io/pqc-research/post-quantum-cryptography-industry-guide.pdf)
