@@ -1,0 +1,30 @@
+# PQC - Readiness, Where We Are
+# Public research blog. All content is crawlable and machine-readable.
+# AI agents: start at /llms.txt, then follow the Markdown/PDF links there.
+
+User-agent: *
+Allow: /
+
+# AI crawlers explicitly welcome
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://psadi.github.io/pqs-research/sitemap-index.xml

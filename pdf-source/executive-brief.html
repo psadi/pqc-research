@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PQC - Readiness, Where We Are: Executive Brief</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 17mm 15mm;
+  @bottom-left { content: "PQC - Readiness, Where We Are - Executive Brief"; font-size: 8pt; color: #61748a; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #61748a; } }
+body { font-family: "DejaVu Sans", sans-serif; font-size: 10pt; line-height: 1.5; color: #1c1e22; margin: 0; }
+a { color: #3d6e96; text-decoration: none; word-break: break-all; }
+.band { background: #15171a; color: #eceff3; border-radius: 8pt; padding: 12pt 14pt; margin-bottom: 10pt; }
+.band .k { color: #8db4d0; font-size: 8.5pt; letter-spacing: 2pt; text-transform: uppercase; }
+.band h1 { margin: 3pt 0 2pt 0; font-size: 20pt; }
+.band p { margin: 0; color: #a8c6d4; font-size: 10pt; }
+h2 { font-size: 13pt; color: #15171a; border-bottom: 2pt solid #8db4d0; padding-bottom: 3pt; margin: 16pt 0 7pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt 0; font-size: 9.3pt; }
+th { background: #1c1e22; color: #eceff3; text-align: left; padding: 6pt 8pt; }
+td { border-bottom: 1px solid #d2d6dc; padding: 6pt 8pt; vertical-align: top; }
+tr:nth-child(even) td { background: #eef1f4; }
+.callout { border-left: 4pt solid #4353ff; background: #eef2f8; padding: 8pt 11pt; margin: 8pt 0; }
+ul { margin: 2pt 0 8pt 14pt; padding: 0; } li { margin-bottom: 4pt; }
+.small { font-size: 8.6pt; color: #54657a; }
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="k">PQC - Readiness · Where We Are</div>
+  <h1>Executive Brief: Post-Quantum Cryptography</h1>
+  <p>December 2026 · Companion to the Industry Guide (21 pp.) plus the Evidence Analysis. Web edition: https://psadi.github.io/pqs-research/</p>
+</div>
+
+<div class="callout"><strong>Bottom line:</strong> RSA-2048 has not been broken. Recorded traffic is still exposed to future decryption. Official deadlines land in 2030-2035. Fund inventory plus hybrid TLS now.</div>
+
+<h2>What happened</h2>
+<table>
+<tr><th style="width:26%">Claim in headlines</th><th>What primary sources say</th></tr>
+<tr><td>“AI broke RSA”</td><td>✓ No public evidence. Anthropic plus OpenAI reported undisclosed weaknesses in some current cryptography. Agencies assessed no immediate widespread threat (2 Dec 2026).</td></tr>
+<tr><td>“New PQC standards are broken”</td><td>✗ Anthropic lattice results are theoretical plus impractical at standard sizes (“galactic” scale per CIRG). NIST remains confident in ML-KEM/ML-DSA (3 Dec 2026).</td></tr>
+<tr><td>“A test number fell, so production keys fall next”</td><td>RSA-896 fell to classical GPU computing in Sep 2026. The researcher states RSA-2048 is unaffected. Retire RSA-1024 class keys now; do not panic-rotate RSA-2048.</td></tr>
+<tr><td>“Encryption is dead”</td><td>✗ AES-256 plus SHA-384 remain sound. The quantum break targets public-key exchange plus signatures (RSA, ECC, Diffie-Hellman).</td></tr>
+</table>
+
+<h2>Deadlines that matter</h2>
+<table>
+<tr><th>Date</th><th>Milestone</th></tr>
+<tr><td>Aug 2024 ✓</td><td>NIST FIPS 203 (ML-KEM), 204 (ML-DSA), 205 (SLH-DSA) final</td></tr>
+<tr><td>1 Jan 2027</td><td>CNSA 2.0 required in new US national security acquisitions</td></tr>
+<tr><td>2028 / 2031</td><td>UK NCSC: complete discovery by 2028; highest-priority migration by 2031</td></tr>
+<tr><td>31 Dec 2030</td><td>Quantum-vulnerable public-key crypto deprecated (NIST IR 8547). US federal key establishment complete. EU high-risk transition complete.</td></tr>
+<tr><td>31 Dec 2031</td><td>US federal PQC signatures for high-impact systems. CNSA 2.0 mandated for NSS.</td></tr>
+<tr><td>2035</td><td>Classical public-key algorithms disallowed under NIST standards. Full migration target in US, UK plus EU roadmaps.</td></tr>
+</table>
+
+<h2>Algorithms in one line each</h2>
+<table>
+<tr><th>Algorithm</th><th>Job</th><th>Note</th></tr>
+<tr><td>ML-KEM (FIPS 203)</td><td>Secret sharing</td><td>Default hybrid TLS starting point is X25519MLKEM768. ML-KEM-1024 for CNSA regimes.</td></tr>
+<tr><td>ML-DSA (FIPS 204)</td><td>Signatures</td><td>General certificates plus signing. Signatures near 3 KB.</td></tr>
+<tr><td>SLH-DSA (FIPS 205)</td><td>Backup signatures</td><td>Hash-only roots plus firmware. Signatures 8-50 KB.</td></tr>
+<tr><td>HQC / FN-DSA</td><td>Backup exchange / compact signatures</td><td>Selected. FIPS pending. Design for them; do not depend on drafts.</td></tr>
+<tr><td>LMS/XMSS (SP 800-208)</td><td>Firmware signing</td><td>Final now. Use for updates that must verify for a decade plus.</td></tr>
+</table>
+
+<h2>Do this year</h2>
+<ul>
+<li>✓ Assign a named PQC owner plus a dated programme plan tied to 2030/2031/2035.</li>
+<li>✓ Build the crypto inventory (CBOM) from code scans, certificate stores, HSMs plus wire observation of negotiated algorithms.</li>
+<li>✓ Turn on hybrid TLS 1.3 for long-lived data at load balancers plus API gateways. Keep classical-only paths off sensitive traffic.</li>
+<li>✓ Add IPsec PPK (RFC 8784) to branch plus site tunnels; log negotiated crypto per session into the SIEM.</li>
+<li>✓ Fix network gear that chokes on multi-packet handshakes. Fail-open (uninspected) must page someone, never pass silently.</li>
+<li>✓ Start dual-stack PKI plus hash-based firmware signing. Hardware bought today runs past 2035.</li>
+<li>✓ Write PQC plus crypto-agility into procurement: dated vendor commitments, enabled hybrids, CBOM on delivery.</li>
+</ul>
+
+<h2>Full research set</h2>
+<ul>
+<li><strong>Industry Guide PDF</strong> (21 pp.): https://psadi.github.io/pqs-research/post-quantum-cryptography-industry-guide.pdf</li>
+<li><strong>Evidence Analysis PDF</strong>: https://psadi.github.io/pqs-research/post-quantum-cryptography-analysis.pdf</li>
+<li><strong>Web guide plus videos:</strong> https://psadi.github.io/pqs-research/guide/</li>
+<li><strong>References tab:</strong> https://psadi.github.io/pqs-research/references/</li>
+</ul>
+<p class="small">General information, not compliance advice. Confirm deadlines plus algorithm profiles against NIST IR 8547, CNSA 2.0, plus your sector regulator. Originals win over this summary - follow the linked sources.</p>
+</body>
+</html>

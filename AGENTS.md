@@ -68,9 +68,7 @@ secrets/variables, git history. Never commit secrets, API keys, auth exports,
 ```bash
 npm ci            # first time only
 npm run build     # must pass; fix MDX errors you introduced
-python3 -m weasyprint pdf-source/pqc-industry-guide.html \
-  post-quantum-cryptography-industry-guide.pdf   # if PDF source changed
-cp post-quantum-cryptography-industry-guide.pdf public/
+python3 scripts/build-pdfs.py   # rebuilds all three PDF editions into public/
 grep -rn "—" src post-quantum-cryptography-analysis.md README.md \
   pdf-source/pqc-industry-guide.html   # must print nothing
 grep -rn ", and " src/pages post-quantum-cryptography-analysis.md  # must print nothing

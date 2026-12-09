@@ -37,7 +37,7 @@ every load-bearing claim links to a primary or credible source.
 | Landing page | `src/pages/index.mdx` | Cards, featured videos, entry points | New headline content or video |
 | Industry Guide | `src/pages/guide.mdx` | Main post: developments, algorithms, layers, rollout, videos, appendices, bibliography `[S#]` | Market moves, standards, deadlines, videos |
 | Evidence Analysis | `post-quantum-cryptography-analysis.md` | Long-form fact check with verdicts and records | Any verdict-affecting evidence |
-| PDF edition | `pdf-source/pqc-industry-guide.html` → `public/*.pdf` | Print/download mirror of the guide | Regenerated every content change |
+| PDF editions (3) | `pdf-source/pqc-industry-guide.html`, `pdf-source/executive-brief.html`, `post-quantum-cryptography-analysis.md` via `scripts/build-pdfs.py` → `public/*.pdf` | Industry Guide (full), Executive Brief (short), Evidence Analysis (long-form) | Regenerated every content change |
 | Figures | `src/components/*.astro` | Layer stack, handshake sizes, roadmap, timeline SVGs | Only when facts behind a figure change |
 
 Invariants:
@@ -154,7 +154,15 @@ Standing verdicts (change only on tier 1–3 evidence):
 - Search: header search button (`Ctrl K` / `⌘K`) opening an overlay over a
   build-time index at `/search-index.json` (headings, excerpts, videos).
 - Theme: light/dark toggle, system default, persisted in `localStorage`.
-- Favicon: `public/favicon.svg` (Graphite shield).
+- Favicon: `public/favicon.svg` (Graphite shield). Logo lockup reads
+  "PQC - Readiness · Where We Are" and links home.
+- Machine-readability (for AI agents given only the URL): `sitemap-index.xml`
+  (Astro sitemap), `robots.txt` allowing all crawlers including AI bots,
+  `llms.txt` (curated entry point with raw-Markdown source links),
+  `search-index.json` (headings + excerpts for every page), Open Graph/Twitter
+  meta, JSON-LD WebSite data, and `rel="alternate" type="text/markdown"` to
+  the raw analysis Markdown. Agent updates must keep these indexes accurate:
+  new pages or headings must appear in the sitemap/search index contents.
 - Unicode typography where it aids scanning: ✓ ✗ → ↑ ↓ › · ⌘. No emoji.
 
 ## 10. Non-goals

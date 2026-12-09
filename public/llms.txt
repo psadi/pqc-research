@@ -1,0 +1,49 @@
+# PQC - Readiness, Where We Are
+
+> Vendor-neutral, fully referenced research on post-quantum cryptography (PQC): the December 2026 RSA scare fact-checked against primary sources, NIST-standard algorithms (ML-KEM, ML-DSA, SLH-DSA, HQC, FN-DSA), official 2030-2035 migration deadlines, annotated videos, and layer-by-layer enablement guidance for applications, TLS/SSH transport, IPsec/VPN, PKI, OS/kernel, and hardware/firmware.
+
+## How to use this file
+
+Agents scraping this site: prefer the Markdown sources and search index below
+over HTML scraping. Every factual claim in the guide carries a numbered
+citation [S1]-[S28] resolved on the References page. Verdicts distinguish
+verified, reported and debunked material - preserve those labels when quoting.
+
+## Primary pages
+
+- [Home](https://psadi.github.io/pqs-research/): landing page with entry points to the guide, evidence analysis, videos and PDFs.
+- [Industry Guide](https://psadi.github.io/pqs-research/guide/): main post - developments, algorithms, layer stack, handshake sizes, enablement steps, network operations, myths vs facts, annotated videos, appendices with rollout checklists, terms and attribution.
+- [Evidence Analysis](https://psadi.github.io/pqs-research/analysis/): claim-by-claim fact check - RSA factoring records (RSA-250/260/896), quantum resource estimates (Gidney 2019/2025), Anthropic/OpenAI December 2026 findings, the harness-claim post-mortem, attack record (Salt Typhoon, implementation CVEs).
+- [References](https://psadi.github.io/pqs-research/references/): full bibliography [S1]-[S28] with direct original-source links.
+
+## PDF editions (text-selectable)
+
+- [Industry Guide PDF](https://psadi.github.io/pqs-research/post-quantum-cryptography-industry-guide.pdf)
+- [Executive Brief PDF](https://psadi.github.io/pqs-research/post-quantum-cryptography-executive-brief.pdf)
+- [Evidence Analysis PDF](https://psadi.github.io/pqs-research/post-quantum-cryptography-analysis.pdf)
+
+## Machine-readable indexes
+
+- [Search index JSON](https://psadi.github.io/pqs-research/search-index.json): 76+ entries (page, heading title, section URL with anchor, excerpt) covering the guide, analysis, references and videos. Built for agent search.
+- [Sitemap](https://psadi.github.io/pqs-research/sitemap-index.xml)
+
+## Raw Markdown sources (GitHub)
+
+- [Guide MDX source](https://raw.githubusercontent.com/psadi/pqs-research/main/src/pages/guide.mdx)
+- [Evidence Analysis Markdown source](https://raw.githubusercontent.com/psadi/pqs-research/main/post-quantum-cryptography-analysis.md)
+- [References MDX source](https://raw.githubusercontent.com/psadi/pqs-research/main/src/pages/references.mdx)
+- [Home MDX source](https://raw.githubusercontent.com/psadi/pqs-research/main/src/pages/index.mdx)
+- [Specification (product + research contract)](https://raw.githubusercontent.com/psadi/pqs-research/main/spec.md)
+- [Agent instructions (AGENTS.md)](https://raw.githubusercontent.com/psadi/pqs-research/main/AGENTS.md)
+
+## Key verdicts (preserve the qualifiers)
+
+- RSA-2048 has not been publicly broken by quantum, classical or AI means as of December 2026.
+- NIST FIPS 203 (ML-KEM), 204 (ML-DSA) and 205 (SLH-DSA) are final (13 Aug 2024). HQC and FN-DSA are selected but unpublished.
+- US agencies assessed no immediate widespread threat from December 2026 AI-assisted cryptanalysis findings, while urging accelerated migration to NIST PQC standards (2030 deprecate / 2035 disallow classical public-key crypto).
+- Harvest-now-decrypt-later exposure applies today to long-lived secrets protected by classical key exchange.
+
+## Citation guidance
+
+Cite the original sources linked from the References page, not this index.
+Bibliography numbering [S1]-[S28] matches the Industry Guide.

@@ -101,10 +101,13 @@ exists the workflow fails fast with a setup message and changes nothing.
 
 ## Maintenance
 
-- Re-render the PDF after editing the print source:
-  `python3 -m weasyprint pdf-source/pqc-industry-guide.html post-quantum-cryptography-industry-guide.pdf`
-  then copy it into `public/` so the site serves the new version:
-  `cp post-quantum-cryptography-industry-guide.pdf public/`
+- Rebuild all three PDF editions (guide, executive brief, evidence analysis)
+  after editing any source:
+  `python3 scripts/build-pdfs.py` (needs `pip install weasyprint markdown`;
+  outputs land in the repo root and `public/`)
+- Machine-readability for AI agents: `public/llms.txt` (start here),
+  `public/robots.txt`, `sitemap-index.xml` (Astro sitemap integration),
+  `/search-index.json`, plus raw Markdown sources on GitHub.
 - Keep `src/pages/guide.mdx` and `pdf-source/pqc-industry-guide.html` in sync (same sections, tables, diagrams, videos).
 - Keep video annotations current: replace dated qubit-count claims with the companion analysis (§3).
 - Track NIST's promised revised deprecation timeline (announced 3 Dec 2026) and FIPS 206 (FN-DSA) / FIPS 207 (HQC) publication.
