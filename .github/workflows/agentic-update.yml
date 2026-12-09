@@ -1,6 +1,8 @@
-# Agentic content update — OpenCode researches the latest PQC market
-# developments, updates the MDX pages, validates the build, and opens a
-# review pull request (it never pushes directly to main).
+# Agentic content update - OpenCode researches the latest PQC market
+# developments, updates the MDX pages, validates the build, regenerates
+# the PDFs, and pushes the validated result directly to main.
+# This repo is public documentation collation, not product code, so there
+# is no merge-request gate - build, dedupe and PDF gates run before push.
 #
 # Required repository secret (Settings > Secrets and variables > Actions):
 #   OPENCODE_API_KEY  — your OpenCode Go API key (https://opencode.ai/console).
@@ -25,16 +27,11 @@ on:
         description: "OpenCode model (provider/model). Defaults to the OPENCODE_MODEL variable or opencode-go/muse-ember-1.1-free."
         required: false
         default: ""
-      auto_merge:
-        description: "Auto-merge the PR after required checks (needs repo allow auto-merge)"
-        type: boolean
-        default: false
   schedule:
     - cron: "17 3 * * 1" # Mondays 03:17 UTC
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: agentic-update
@@ -185,60 +182,42 @@ jobs:
             echo "$f pages: $(pdfinfo "$f" 2>/dev/null | awk '/^Pages/{print $2}')"
           done
 
-      - name: Commit changes to a branch
+      - name: Commit changes directly to main
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add src/pages src/components src/data scripts post-quantum-cryptography-analysis.md pdf-source README.md public/post-quantum-cryptography-industry-guide.pdf post-quantum-cryptography-industry-guide.pdf public/post-quantum-cryptography-executive-brief.pdf post-quantum-cryptography-executive-brief.pdf public/post-quantum-cryptography-analysis.pdf post-quantum-cryptography-analysis.pdf
           if git diff --cached --quiet; then
-            echo "No content changes — nothing to commit."
+            echo "No content changes - nothing to commit."
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          BRANCH="agentic/update-$(date +%Y%m%d-%H%M)"
-          git checkout -b "$BRANCH"
           git commit -m "content: agentic PQC research update ($(date +%Y-%m-%d))"
-          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           echo "has_changes=true" >> "$GITHUB_OUTPUT"
           git show --stat --oneline HEAD | head -n 30
 
-      - name: Push branch and open pull request
+      - name: Push directly to main
         if: steps.commit.outputs.has_changes == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push -u origin "${{ steps.commit.outputs.branch }}"
+          git push origin HEAD:main
           {
-            echo "## Agentic PQC content update"
-            echo
-            echo "Opened by the scheduled/manual **Agentic content update (OpenCode)** workflow — not pushed directly to \`main\`."
+            echo "## Agentic PQC content update - pushed to main"
             echo
             echo "- **Model:** \`$MODEL\`"
             echo "- **Brief:** $(cat brief.txt)"
             echo
-            echo "## Agent summary"
-            echo "_(from AGENT_SUMMARY.md in the workflow workspace; see the run logs for the full agent output)_"
-            echo "_(Reviewer: verify each new claim against its linked source before merging.)_"
-            echo
             echo "## Changed files"
             echo '```'
-            git diff --name-only origin/main...HEAD
+            git diff --name-only HEAD~1 HEAD
             echo '```'
-            echo
-            echo "## Reviewer checklist"
-            echo "- [ ] New claims trace to linked primary/credible sources; rumours labelled as such"
-            echo "- [ ] No em-dash characters, no \`, and\` constructions (see AGENTS.md)"
-            echo "- [ ] Bibliography [S#] numbers unique and cited inline"
-            echo "- [ ] PDF regenerated (check the workflow log) or follow-up issued"
-          } > .agentic-pr-body.md
-          gh pr create \
-            --base main \
-            --head "${{ steps.commit.outputs.branch }}" \
-            --title "content: agentic PQC research update ($(date +%Y-%m-%d))" \
-            --body-file .agentic-pr-body.md
-          if [ "${{ inputs.auto_merge }}" = "true" ]; then
-            PR_URL="$(gh pr view "${{ steps.commit.outputs.branch }}" --json url --jq .url)"
-            gh pr merge --auto --squash "$PR_URL" || echo "::warning::Auto-merge could not be enabled (repo setting or required checks). PR left open for review."
-          fi
+            if [ -f AGENT_SUMMARY.md ]; then
+              echo
+              echo "## Agent summary"
+              cat AGENT_SUMMARY.md
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Pushed directly to main (docs collation - build, dedupe and PDF gates passed before push)."

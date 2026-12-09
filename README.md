@@ -79,8 +79,9 @@ Good for audience/discovery and comments, but weaker for this content: long refe
 
 Workflow: `.github/workflows/agentic-update.yml` — an agent researches the
 latest PQC market developments, edits the MDX pages, validates the build,
-regenerates the PDF, and opens a **review pull request** (never pushes to
-`main` directly). Guardrails for the agent live in `AGENTS.md`.
+regenerates the PDFs, and pushes the validated result **directly to
+`main`** (public docs collation - build plus dedupe plus PDF gates run
+before the push, in the same job). Guardrails for the agent live in `AGENTS.md`.
 
 **One-time setup (required before the first run):**
 
