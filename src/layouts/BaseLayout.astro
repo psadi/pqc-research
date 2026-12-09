@@ -102,6 +102,7 @@ const jsonLd = {
           <a class="topnav" href={`${base}/graph/`}><Icon name="network" size={17} /><span>Graph</span></a>
           <button class="search-btn" id="searchOpen" type="button" aria-label="Search (Control K)"><Icon name="search" size={16} /><span class="lbl">Search docs</span><kbd>/</kbd><kbd>⌘K</kbd></button>
           <a class="topnav" href={`${base}/guide/#watch`}><Icon name="play" size={17} /><span>Videos</span></a>
+        </nav>
           <div class="dl-wrap">
             <button class="dl-btn" id="dlBtn" type="button" aria-haspopup="true" aria-expanded="false"><Icon name="download" size={16} /><span class="lbl">Download</span><span aria-hidden="true">▾</span></button>
             <div class="dl-menu" id="dlMenu" hidden role="menu" aria-label="Download options">
@@ -128,9 +129,8 @@ const jsonLd = {
           <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light/dark mode">
             <span class="icon-sun"><Icon name="sun" size={16} /></span>
             <span class="icon-moon"><Icon name="moon" size={16} /></span>
-            <span>Theme</span>
+            <span class="theme-lbl">Theme</span>
           </button>
-        </nav>
       </div>
     </header>
     <div class:list={['wrap', { 'no-toc': toc.length === 0 }]}>

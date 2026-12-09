@@ -68,7 +68,7 @@
       .search-results .r-ex { font-size: 13.5px; color: var(--muted); }
       .search-results .r-empty { padding: 18px 12px; color: var(--muted); font-size: 14px; }
       .search-foot { padding: 9px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-      @media (max-width: 640px) { .search-btn { min-width: 0; } .search-btn .lbl, .search-btn kbd { display: none; } }
+      @media (max-width: 640px) { .search-btn { min-width: 0; } .search-btn kbd { display: none; } }
       html[data-theme="light"] .icon-moon, html[data-theme="dark"] .icon-sun { display: none; }
       :root { --header-h: 64px; }
       .wrap { width: 100%; margin: 0; padding: 0 0 56px; display: grid; grid-template-columns: 232px minmax(0, 1fr) 248px; gap: 0; align-items: start; }
@@ -182,19 +182,27 @@
         .wrap, .wrap.no-toc { grid-template-columns: minmax(0, 1fr); padding: 0 0 48px; }
         aside.nav-side { display: none; }
         main { padding: 22px 16px 0; }
-        /* Header becomes two rows: brand on top, wrapping controls below.
-           Nothing sits off-screen or behind horizontal scrolling. */
-        .site-header .inner { gap: 8px 10px; padding: 10px 14px; }
-        nav { order: 3; width: 100%; margin-left: 0; flex-wrap: wrap; row-gap: 8px; }
-        nav a.topnav { flex: 1 1 48px; justify-content: center; min-height: 44px; }
-        .search-btn { flex: 2 1 150px; min-width: 0; min-height: 44px; }
+        /* Compact mobile topbar (owner request 10 Dec 2026): row 1 holds
+           brand plus actions (Download, GitHub, Theme icon), row 2 is one
+           horizontally scrollable strip with Search first plus labelled
+           section links. Actions never scroll away. */
+        .site-header .inner { gap: 6px 8px; padding: 8px 12px; }
+        .brand { order: 1; }
+        .site-header .dl-wrap { order: 2; margin-left: auto; }
+        .site-header .dl-wrap + .dl-wrap { order: 3; margin-left: 0; }
+        .theme-btn { order: 4; }
+        .theme-lbl { display: none; }
+        nav { order: 5; width: 100%; margin-left: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+        nav::-webkit-scrollbar { display: none; }
+        nav a.topnav { flex: 0 0 auto; justify-content: center; min-height: 44px; padding: 8px 12px; }
+        nav .search-btn { order: -1; flex: 0 0 138px; min-width: 0; min-height: 44px; }
         .dl-btn, .gh-btn, .theme-btn { min-height: 44px; }
       }
       @media (max-width: 640px) {
         .video-card { flex-direction: column; } .thumb-wrap img { width: 100%; }
         body { font-size: 16px; }
-        nav a span { display: none; } nav a { padding: 8px; }
-        .dl-menu { position: fixed; left: 12px; right: 12px; top: 112px; width: auto; }
+        nav a { padding: 8px 10px; }
+        .dl-menu { position: fixed; left: 12px; right: 12px; top: 118px; width: auto; }
         .brand-text { font-size: 18px; }
         .brand-sub { font-size: 8.5px; letter-spacing: .18em; }
         .site-header .inner { padding: 10px 12px; gap: 8px 10px; }
