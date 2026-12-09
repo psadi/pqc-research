@@ -122,9 +122,11 @@ Standing verdicts (change only on tier 1–3 evidence):
 - Model: `OPENCODE_MODEL` variable, default
   `opencode-go/muse-ember-1.1-free` (free model). Tool versions (Node,
   OpenCode, Python) are pinned in `mise.toml` and installed in CI via
-  `jdx/mise-action`. Optional secret `FIRECRAWL_API_KEY` enables the
-  Firecrawl skill/CLI for deep web research in the agent step; without it
-  the agent falls back to built-in web tools.
+  `jdx/mise-action`. Firecrawl runs in CI only: the workflow generates an
+  `opencode.json` MCP server (`mcp.firecrawl.dev/v2/mcp`, API-key Bearer
+  header from the optional `FIRECRAWL_API_KEY` secret, keyless otherwise)
+  and never commits it. Credit budget (1025/month): built-in web tools are
+  the default, Firecrawl is capped at 8 targeted calls per run.
 - Blast radius: the agent runs with `persist-credentials: false`; the
   workflow token is attached only afterwards to push one branch named
   `agentic/update-YYYYMMDD-HHMM`. Nothing pushes to `main` directly.
