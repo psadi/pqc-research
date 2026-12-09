@@ -1,0 +1,24 @@
+# Agent commit allowlist (audit C2/H2) - one pathspec per line.
+# Single source of truth for both the allowlist gate step and commit staging
+# in .github/workflows/agentic-update.yml. Blank lines plus lines starting
+# with # are ignored by both loops. Derived from AGENTS.md "Scope of edits".
+# Deliberately absent: scripts/, workflows, package files, astro.config.mjs,
+# mise.toml, requirements.txt, tsconfig.json, src/layouts/, plus the build
+# pages src/pages/graph.astro, src/pages/analysis.astro,
+# src/pages/search-index.json.ts, src/pages/graph.json.ts. Those protected
+# paths are restored from the base commit after the agent step, before any
+# build or gate step runs. Binaries: only the three public PDFs below.
+src/pages/*.mdx
+src/lib/headings.ts
+src/components/*.astro
+src/data/graph.json
+post-quantum-cryptography-analysis.md
+pdf-source/*.html
+public/llms.txt
+public/robots.txt
+public/post-quantum-cryptography-industry-guide.pdf
+public/post-quantum-cryptography-executive-brief.pdf
+public/post-quantum-cryptography-analysis.pdf
+context/*.md
+context/runs.md
+README.md

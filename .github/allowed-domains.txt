@@ -1,0 +1,43 @@
+# Generated seed for scripts/check-domains.py plus scripts/check-mdx.py.
+# Fail-closed: a new outbound domain must be added here deliberately, in the same change that introduces it.
+# Regenerate by extracting https/http hosts from src/pages/*.mdx, post-quantum-cryptography-analysis.md plus public/llms.txt.
+# Blocked shorteners plus IP-literal hosts are rejected even if listed here.
+arxiv.org
+aws.amazon.com
+blog.nviso.eu
+cirg.org
+claude.com
+claude.dev
+cloud.google.com
+cognition.com
+csrc.nist.gov
+doi.org
+eprint.iacr.org
+eprints.whiterose.ac.uk
+f5.com
+github.com
+labs.cloudsecurityalliance.org
+media.defense.gov
+nvlpubs.nist.gov
+openai.com
+pqca.org
+psadi.github.io
+raw.githubusercontent.com
+saweis.net
+techcrunch.com
+wiz.io
+www.anthropic.com
+www.cisa.gov
+www.nature.com
+www.ncsc.gov.uk
+www.nist.gov
+www.nsa.gov
+www.nytimes.com
+www.paloaltonetworks.in
+www.reuters.com
+www.rfc-editor.org
+www.theverge.com
+www.whitehouse.gov
+www.wolfssl.com
+www.youtube.com
+www.zscaler.com

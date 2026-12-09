@@ -10,6 +10,8 @@
 #                       never paste it into code, PR bodies, or logs.
 # Optional repository variable:
 #   OPENCODE_MODEL    — e.g. opencode-go/muse-ember-1.1-free (default below).
+# Kill switch (audit C6): set repository variable AGENT_ENABLED to "false"
+# to skip the agent job entirely (no agent run, no commit, no push).
 #
 # Triggers: manually (Actions tab > Run workflow, with a research brief) or
 # weekly on Mondays 03:17 UTC.
@@ -39,8 +41,17 @@ concurrency:
 
 jobs:
   update:
+    # Kill switch (C6): AGENT_ENABLED=false skips the whole job.
+    if: vars.AGENT_ENABLED != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # Job-level permissions (override the workflow-level block above for
+    # this job only): contents:write to push, actions:write solely to
+    # dispatch pages.yml after a push (H1 - token pushes do not trigger
+    # other workflows).
+    permissions:
+      contents: write
+      actions: write
     env:
       MODEL: ${{ inputs.model || vars.OPENCODE_MODEL || 'opencode-go/muse-ember-1.1-free' }}
       FALLBACK_MODEL: ${{ vars.OPENCODE_FALLBACK_MODEL }}
@@ -152,6 +163,26 @@ jobs:
           fi
           exit $code
 
+      # Interim containment (audit C1/H2, SI2): reset every protected path
+      # from the trigger commit BEFORE any step below executes agent-writable
+      # code (npm ci/build, pip installs, PDF scripts, dedupe checker). The
+      # workflow checks out github.sha with fetch-depth 0 and the agent never
+      # commits, so BASE_SHA is both the trigger commit and the pre-agent
+      # HEAD. `git reset` unstages any agent staging under protected paths,
+      # `git checkout` restores worktree copies from base, plus `git clean`
+      # removes new untracked files the agent created under protected dirs.
+      # context/runs.md is protected too: agents never write the ledger -
+      # only the commit step below appends to it. Agent edits to content
+      # paths (MDX pages, components, graph data, PDF sources) survive.
+      - name: Restore protected files from base commit (pre-build containment)
+        env:
+          BASE_SHA: ${{ github.sha }}
+        run: |
+          git reset -q "$BASE_SHA" -- scripts package.json package-lock.json astro.config.mjs mise.toml requirements.txt tsconfig.json src/layouts src/pages/graph.astro src/pages/analysis.astro src/pages/search-index.json.ts src/pages/graph.json.ts .github context/runs.md
+          git checkout "$BASE_SHA" -- scripts package.json package-lock.json astro.config.mjs mise.toml requirements.txt tsconfig.json src/layouts src/pages/graph.astro src/pages/analysis.astro src/pages/search-index.json.ts src/pages/graph.json.ts .github context/runs.md
+          git clean -fdx -- scripts src/layouts .github
+          echo "Protected paths restored from $BASE_SHA. Build plus gate steps below run pristine tooling."
+
       # The free model can exit 1 after finishing (observed: a cancelled
       # web-search input request at the very end). Treat a written
       # AGENT_SUMMARY.md as completion evidence; the build + dedupe gates
@@ -186,19 +217,111 @@ jobs:
             echo "$f pages: $(pdfinfo "public/$f" 2>/dev/null | awk '/^Pages/{print $2}')"
           done
 
+      # Allowlist gate (audit C2/H2) - plain git/shell only, executes no agent
+      # code. Protected paths were restored above, so scripts/ plus tooling
+      # used here are pristine. Fails the run when any changed path is outside
+      # .github/agent-allowlist.txt, or when caps are exceeded (12 files /
+      # 400 changed lines per run - tune from context/runs.md data). Changed
+      # files are the union of worktree-vs-base, index-vs-base, base...HEAD
+      # (covers an agent that committed locally) plus untracked files.
+      # Scratch artifacts that are never committed (AGENT_SUMMARY.md,
+      # brief.txt, .agentic-prompt.txt, .content-index.json, generated MCP
+      # config) are excluded. The PDF churn guard runs first here so that
+      # regenerated PDF binaries count only when a PDF source changed.
+      - name: Allowlist gate (paths in .github/agent-allowlist.txt, caps 12 files / 400 lines)
+        env:
+          BASE_SHA: ${{ github.sha }}
+        run: |
+          if [ ! -f .github/agent-allowlist.txt ]; then
+            echo "::error::.github/agent-allowlist.txt missing - refusing to publish without an allowlist."
+            exit 1
+          fi
+          # PDF churn guard: keep regenerated PDFs only when a PDF source changed this run
+          if git diff --quiet "$BASE_SHA" -- src/pages/guide.mdx src/components pdf-source/pqc-industry-guide.html pdf-source/executive-brief.html post-quantum-cryptography-analysis.md; then
+            git checkout "$BASE_SHA" -- public/post-quantum-cryptography-industry-guide.pdf public/post-quantum-cryptography-executive-brief.pdf public/post-quantum-cryptography-analysis.pdf 2>/dev/null || true
+            echo "PDF sources unchanged - restored committed PDFs (no byte churn)."
+          fi
+          mapfile -t changed_all < <( {
+            git diff --name-only "$BASE_SHA" 2>/dev/null
+            git diff --cached --name-only "$BASE_SHA" 2>/dev/null
+            git diff --name-only "$BASE_SHA...HEAD" 2>/dev/null
+            git ls-files --others --exclude-standard
+          } | sort -u )
+          pats=()
+          while IFS= read -r pat; do
+            case "$pat" in ''|'#'*) continue ;; esac
+            pats+=("$pat")
+          done < .github/agent-allowlist.txt
+          changed=()
+          for f in "${changed_all[@]}"; do
+            case "$f" in
+              AGENT_SUMMARY.md|brief.txt|.agentic-prompt.txt|.content-index.json|opencode.json|.opencode/*|.firecrawl/*) continue ;;
+            esac
+            changed+=("$f")
+          done
+          fail=0
+          for f in "${changed[@]}"; do
+            matched=0
+            for pat in "${pats[@]}"; do
+              case "$f" in $pat) matched=1; break ;; esac
+            done
+            if [ "$matched" -ne 1 ]; then
+              echo "::error::Changed path is not on the agent allowlist: $f"
+              fail=1
+            fi
+          done
+          file_count=${#changed[@]}
+          shortstat=$(git diff --shortstat "$BASE_SHA" 2>/dev/null || true)
+          ins=$(printf '%s' "$shortstat" | sed -n 's/.* \([0-9][0-9]*\) insertion.*/\1/p')
+          del=$(printf '%s' "$shortstat" | sed -n 's/.* \([0-9][0-9]*\) deletion.*/\1/p')
+          line_count=$(( ${ins:-0} + ${del:-0} ))
+          # Untracked files do not appear in git diff; count their lines too.
+          while IFS= read -r f; do
+            case "$f" in
+              AGENT_SUMMARY.md|brief.txt|.agentic-prompt.txt|.content-index.json|opencode.json|.opencode/*|.firecrawl/*) continue ;;
+            esac
+            n=$(wc -l < "$f" 2>/dev/null || echo 0)
+            line_count=$(( line_count + n ))
+          done < <(git ls-files --others --exclude-standard)
+          echo "Allowlist gate: $file_count changed file(s), $line_count changed line(s) (caps: 12 files, 400 lines)."
+          if [ "$file_count" -gt 12 ]; then
+            echo "::error::Changed-file count $file_count exceeds cap of 12."
+            fail=1
+          fi
+          if [ "$line_count" -gt 400 ]; then
+            echo "::error::Changed-line count $line_count exceeds cap of 400."
+            fail=1
+          fi
+          if [ "$fail" -ne 0 ]; then
+            echo "::error::Allowlist gate failed - run refuses to publish (audit C2/H2)."
+            exit 1
+          fi
+          echo "Allowlist gate passed."
+
       - name: Commit changes directly to main
         id: commit
+        env:
+          RUN_ID: ${{ github.run_id }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # Avoid byte-only PDF churn: keep regenerated PDFs only when a PDF source changed this run
-          if git diff --quiet -- src/pages/guide.mdx src/components pdf-source/pqc-industry-guide.html pdf-source/executive-brief.html post-quantum-cryptography-analysis.md; then
-            git checkout -- public/post-quantum-cryptography-industry-guide.pdf public/post-quantum-cryptography-executive-brief.pdf public/post-quantum-cryptography-analysis.pdf 2>/dev/null || true
-            echo "PDF sources unchanged - restored committed PDFs (no byte churn)."
-          fi
-          git add src/pages src/components src/data scripts requirements.txt post-quantum-cryptography-analysis.md pdf-source README.md public/post-quantum-cryptography-industry-guide.pdf public/post-quantum-cryptography-executive-brief.pdf public/post-quantum-cryptography-analysis.pdf
+          # Runs ledger (audit SI2): append one row per run BEFORE staging,
+          # fail-soft - a ledger problem must never fail the workflow. The
+          # allowlist staging below then always includes context/runs.md, so
+          # every run (including no-content-change runs) leaves a trace.
+          printf '| %s | %s | %s | completed | - | agentic update |\n' "$(date -u +%Y-%m-%d)" "$RUN_ID" "$EVENT_NAME" >> context/runs.md || true
+          # Stage exactly the allowlist - single source shared with the gate
+          # step above (C2/H2). Patterns with no matching files are tolerated.
+          # PDF churn was already handled in the gate step (binaries restored
+          # when PDF sources are unchanged), so no churn logic is needed here.
+          while IFS= read -r pattern; do
+            case "$pattern" in ''|'#'*) continue ;; esac
+            git add -- "$pattern" 2>/dev/null || true
+          done < .github/agent-allowlist.txt
+          git add -- context/runs.md 2>/dev/null || true
           if git diff --cached --quiet; then
-            echo "No content changes - nothing to commit."
+            echo "Nothing staged (ledger append produced no diff) - nothing to commit."
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -230,3 +353,13 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
           echo "Pushed directly to main (docs collation - build, dedupe and PDF gates passed before push)."
+
+      # H1: pushes made with GITHUB_TOKEN do not trigger other workflows, so
+      # the Pages deploy must be dispatched explicitly after a successful
+      # push. Same condition as the push step: only runs when this run
+      # actually pushed. Needs actions:write on this job (see job permissions).
+      - name: Dispatch Pages workflow (token pushes do not trigger it)
+        if: steps.commit.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref main
