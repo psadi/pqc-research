@@ -188,6 +188,11 @@ const jsonLd = {
       table th:last-child { border-top-right-radius: 13px; }
       table tr:last-child td:first-child { border-bottom-left-radius: 13px; }
       table tr:last-child td:last-child { border-bottom-right-radius: 13px; }
+      .timeline { border-left: 2px solid var(--line); margin: 20px 0 26px 8px; padding-left: 22px; display: grid; gap: 18px; }
+      .tl-item { position: relative; }
+      .tl-item::before { content: ""; position: absolute; left: -29px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: #4353ff; border: 2px solid var(--surface); }
+      .tl-date { font-weight: 800; color: var(--blue); font-size: 13px; letter-spacing: .06em; }
+      .tl-item p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; max-width: 760px; }
       .fig { margin: 20px 0; }
       .fig svg { width: 100%; height: auto; background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
       .fig figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }

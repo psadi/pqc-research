@@ -58,13 +58,13 @@ One major cloud provider publicly pulled its own PQC completion target forward t
 ## 3. The new algorithms, in plain words
 
 | Algorithm | Your job for it | Plain-English idea | Watch out for | Standard / download |
-|---|---|---|---|
-| **ML-KEM** (FIPS 203) | Secret-sharing (key exchange) | Two machines hide a secret inside a hard lattice puzzle. Only the intended receiver can unwrap it. Fast, compact for PQC. | Keys/ciphertexts ~1 KB vs 32 bytes today - handshakes get bigger (Section 5). | [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) |
-| **ML-DSA** (FIPS 204) | Digital signatures (identity, certificates) | The everyday replacement for RSA/ECDSA signatures. Good balance of speed and size. | Signatures ~3 KB. Certificate chains grow; test every handshake and token. | [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) |
-| **SLH-DSA** (FIPS 205) | Backup signatures | Security rests only on hash functions we already trust. Conservative choice for roots of trust and firmware. | Signatures 8–50 KB, slow signing. Use sparingly, where size hardly matters. | [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) |
+|---|---|---|---|---|
+| **ML-KEM** (FIPS 203) | Secret-sharing (key exchange) | Two machines hide a secret inside a hard lattice puzzle. Only the intended receiver can unwrap it. Fast, compact for PQC. | Keys/ciphertexts ~1 KB vs 32 bytes today - handshakes get bigger (Section 5). | [FIPS 203](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.203.pdf) |
+| **ML-DSA** (FIPS 204) | Digital signatures (identity, certificates) | The everyday replacement for RSA/ECDSA signatures. Good balance of speed and size. | Signatures ~3 KB. Certificate chains grow; test every handshake and token. | [FIPS 204](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf) |
+| **SLH-DSA** (FIPS 205) | Backup signatures | Security rests only on hash functions we already trust. Conservative choice for roots of trust and firmware. | Signatures 8–50 KB, slow signing. Use sparingly, where size hardly matters. | [FIPS 205](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.205.pdf) |
 | **HQC** (selected 2025) | Backup secret-sharing | Different maths (error-correcting codes) - insurance if lattice assumptions weaken. | **NOT FINAL** - no published FIPS yet. Design for it; don't deploy against drafts. | [NIST HQC selection](https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption) |
 | **FN-DSA / Falcon** (in development) | Compact signatures | Smallest signatures of the group - attractive for constrained devices. | **NOT FINAL** - no public draft yet; arithmetic redesign proposed Sep 2026. Hard to implement safely. | [NIST PQC project](https://csrc.nist.gov/Projects/post-quantum-cryptography) |
-| **LMS / XMSS** (SP 800-208) | Firmware & software signing | Hash-based signing already finalised for updates that must verify for a decade+. | Stateful: never reuse a key index. Needs careful key management. | [SP 800-208](https://csrc.nist.gov/pubs/sp/800/208/final) |
+| **LMS / XMSS** (SP 800-208) | Firmware & software signing | Hash-based signing already finalised for updates that must verify for a decade+. | Stateful: never reuse a key index. Needs careful key management. | [SP 800-208](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf) |
 | **AES-256 / SHA-384+** | Bulk encryption & hashing | Unchanged. Quantum search only halves effective strength, so 256-bit stays comfortable. | Still patch implementations - most real failures are bugs, weak randomness, bad validation. | [FIPS 197 (AES)](https://csrc.nist.gov/pubs/fips/197/final) |
 
 **Hybrid means belt and braces:** run the proven classical method *and* ML-KEM together, combine both secrets. An attacker must break both. This is the recommended transition mode for TLS/VPN key exchange almost everywhere - with one exception: US National Security Systems under CNSA 2.0 specify pure ML-KEM-1024 profiles, so check which regime applies to each system (Appendix A) [S17][S18].
@@ -90,20 +90,20 @@ Cryptography is not one product. It sits in apps, connections, networks, identit
 
 ### Layer 2 - Transport (TLS, QUIC, SSH)
 
-- **TLS 1.3 hybrid is standardised** (RFC 10024): X25519MLKEM768 is the default starting point; ML-KEM-1024 where CNSA 2.0 applies [S3][S17]. QUIC inherits TLS 1.3 key exchange, so the same groups apply.
+- **TLS 1.3 hybrid is standardised** ([RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html)) X25519MLKEM768 is the default starting point; ML-KEM-1024 where CNSA 2.0 applies [S3][S17]. QUIC inherits TLS 1.3 key exchange, so the same groups apply.
 - **SSH:** use hybrid key exchange builds (ML-KEM hybrids are the common deployment pattern); inventory old servers that only offer classical groups.
 - **Kill TLS 1.0–1.2-only paths** for sensitive traffic: they cannot negotiate PQC hybrids and force downgrades.
 
 ### Layer 3 - Network and VPN
 
-- **IPsec today:** add post-quantum pre-shared keys (PPK, RFC 8784) into IKEv2 key derivation. Even if the Diffie–Hellman exchange is later broken, session keys stay secret. No handshake bloat, deployable on existing gateways [S4][S15].
+- **IPsec today:** add post-quantum pre-shared keys (PPK, [RFC 8784](https://www.rfc-editor.org/rfc/rfc8784.html)) into IKEv2 key derivation. Even if the Diffie–Hellman exchange is later broken, session keys stay secret. No handshake bloat, deployable on existing gateways [S4][S15].
 - **IPsec tomorrow:** track ML-KEM in IKEv2 standardisation for full hybrid key exchange; do not rip out PPK thereafter - layer them.
 - **WireGuard:** its optional pre-shared key plays the same interim role; enable it on site-to-site links carrying long-lived secrets.
 - **Proxies/firewalls:** see Section 5 - this is where most migrations silently fail.
 
 ### Layer 4 - Identity and PKI
 
-- Inventory every certificate, CA hierarchy, HSM partition, signing key (your CBOM). Roots live longest: start dual-stack (classical + ML-DSA) hierarchies now, with SLH-DSA reserved for roots/firmware anchors.
+- Inventory every certificate, CA hierarchy, HSM partition, signing key (your CBOM). Roots live longest: start dual-stack (classical + [ML-DSA](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf)) hierarchies now, with SLH-DSA reserved for roots/firmware anchors.
 - Expect bigger chains: an ML-DSA-65 signature is ~3.3 KB. Test handshake size limits, token size limits, HSM firmware support before issuing at scale.
 - Remember the regional split (Appendix A): some authorities accept pure PQC, others want hybrid signatures during transition, US NSS wants pure CNSA profiles. Document the regime per system [S14][S18].
 
@@ -134,7 +134,7 @@ PQC's practical surprise is size. A classical X25519 key share is **32 bytes**. 
 ## 6. How to enable PQC in products (practical steps)
 
 1. **See what you have.** Build the inventory from three angles at once: code/config scan (libraries, certificates, keys), network observation (what algorithms are actually negotiated on the wire), vendor attestations. Record: system, owner, algorithm + parameters, library/version, data lifetime, update path. This is your CBOM [S5][S14][S16].
-2. **Pick the defaults.** TLS 1.3 + X25519MLKEM768 (or ML-KEM-1024 for CNSA regimes); ML-DSA-65 signatures for general certs; SLH-DSA or LMS/XMSS for roots/firmware; AES-256/SHA-384+ where long-term margin is cheap. Write them into standards and procurement [S17][S18].
+2. **Pick the defaults.** TLS 1.3 + X25519MLKEM768 (or ML-KEM-1024 for CNSA regimes); [ML-DSA-65](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf) signatures for general certs; [SLH-DSA](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.205.pdf) or LMS/XMSS for roots/firmware; AES-256/SHA-384+ where long-term margin is cheap. Write them into standards and procurement [S17][S18].
 3. **Upgrade the crypto plumbing.** Current validated libraries and language stacks first; then load balancers, API gateways, VPN gateways, SSH servers, HSM firmware. Keep a fallback that is hybrid, never classical-only, for sensitive paths.
 4. **Protect the outer tunnel too.** IPsec PPK now; WireGuard PSK on site-to-site; plan ML-KEM IKEv2 when standardised products arrive [S4][S15].
 5. **Re-wrap stored secrets.** Database/backup wrapping keys and long-lived key material: re-encrypt/wrap with hybrid or quantum-safe import paths; schedule the rest by data lifetime [S5].
@@ -180,7 +180,7 @@ PQC's practical surprise is size. A classical X25519 key share is **32 bytes**. 
 
 ## Watch - videos on the December 2026 RSA scare (annotated)
 
-Videos are where most people met this story, so treat them as explainers to check against Sections 1–2 above, not as evidence. Each entry says what it is good for and where to be careful. All were published in the week of the NSA advisory unless marked "background."
+Videos are where most people met this story, so treat them as explainers to check against Sections 1–2 above, not as evidence. Thumbnails load from YouTube and belong to each video creator - open a video to view it on its home page. Each entry says what it is good for and where to be careful. All were published in the week of the NSA advisory unless marked "background."
 
 <VideoCard
   id="_uakNjlJ718"
@@ -257,13 +257,13 @@ Videos are where most people met this story, so treat them as explainers to chec
 
 | Set | Strength class | Public key | Ciphertext / signature | Typical use |
 |---|---|---|---|---|
-| [ML-KEM-512](https://csrc.nist.gov/pubs/fips/203/final) | Cat. 1 | 800 | 768 | Constrained/compact hybrids |
-| **[ML-KEM-768](https://csrc.nist.gov/pubs/fips/203/final)** | Cat. 3 | **1,184** | **1,088** | **Default hybrid TLS starting point** |
-| [ML-KEM-1024](https://csrc.nist.gov/pubs/fips/203/final) | Cat. 5 | 1,568 | 1,568 | CNSA 2.0 NSS profiles |
-| [ML-DSA-44](https://csrc.nist.gov/pubs/fips/204/final) | Cat. 2 | 1,312 | 2,420 | Lightweight signatures |
-| **[ML-DSA-65](https://csrc.nist.gov/pubs/fips/204/final)** | Cat. 3 | **1,952** | **3,309** | **General certificates/signing** |
-| [ML-DSA-87](https://csrc.nist.gov/pubs/fips/204/final) | Cat. 5 | 2,592 | 4,627 | CNSA 2.0 NSS profiles |
-| [SLH-DSA-128s / 256s](https://csrc.nist.gov/pubs/fips/205/final) | Cat. 1 / 5 | 32 / 64 | 7,856 / 29,792 | Roots, firmware (sign rarely) |
+| [ML-KEM-512](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.203.pdf) | Cat. 1 | 800 | 768 | Constrained/compact hybrids |
+| **[ML-KEM-768](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.203.pdf)** | Cat. 3 | **1,184** | **1,088** | **Default hybrid TLS starting point** |
+| [ML-KEM-1024](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.203.pdf) | Cat. 5 | 1,568 | 1,568 | CNSA 2.0 NSS profiles |
+| [ML-DSA-44](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf) | Cat. 2 | 1,312 | 2,420 | Lightweight signatures |
+| **[ML-DSA-65](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf)** | Cat. 3 | **1,952** | **3,309** | **General certificates/signing** |
+| [ML-DSA-87](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf) | Cat. 5 | 2,592 | 4,627 | CNSA 2.0 NSS profiles |
+| [SLH-DSA-128s / 256s](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.205.pdf) | Cat. 1 / 5 | 32 / 64 | 7,856 / 29,792 | Roots, firmware (sign rarely) |
 | X25519 / Ed25519 (today) | classical | 32 / 32 | 32 / 64 | Hybrid component only, long-term |
 
 Sizes from FIPS 203/204/205 parameter tables [S2][S14]. NIST categories are comparisons to AES/SHA attack costs, not raw bit claims.
@@ -289,7 +289,7 @@ Sizes from FIPS 203/204/205 parameter tables [S2][S14]. NIST categories are comp
 | EU / DE (BSI) / FR (ANSSI) | Hybrid strongly recommended interim | High-risk complete by 2030; medium-risk by 2035 (guidance via national duties) |
 | Australia (ASD) | Pure-leaning; ML-DSA-65/ML-KEM-768 stepping to 1024/87 | Cease traditional asymmetric crypto by end-2030 (recommendation) |
 
-Synthesis of NIST IR 8547, CNSA 2.0 FAQ, NCSC/BSI/ANSSI/ASD guidance as summarised in [S14][S17][S18]. Legal force varies by instrument - verify nationally before committing dates.
+Synthesis of [NIST IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/nist.ir.8547.pdf), CNSA 2.0 FAQ, NCSC/BSI/ANSSI/ASD guidance as summarised in [S14][S17][S18]. Legal force varies by instrument - verify nationally before committing dates.
 
 ### A4. Timeline to 2035
 
@@ -334,9 +334,9 @@ This guide is a synthesis written in its own words from the referred materials c
 | Q-Day | Shorthand for the day a CRQC first works. The date is unknown. Forecasts cluster in the 2030s, so plan on official deadlines instead. |
 | Shor algorithm | Quantum method that factors numbers plus solves ECC discrete logs in polynomial time on a large fault-tolerant machine. |
 | Grover algorithm | Quantum search speedup. It halves effective key strength instead of breaking AES outright, so AES-256 stays comfortable. |
-| ML-KEM (FIPS 203) | NIST standard for secret sharing (key exchange), based on module lattices. |
-| ML-DSA (FIPS 204) | NIST standard for digital signatures, based on module lattices. |
-| SLH-DSA (FIPS 205) | Hash-based backup signatures. Tiny public keys, very large signatures, slow signing. |
+| [ML-KEM (FIPS 203)](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.203.pdf) | NIST standard for secret sharing (key exchange), based on module lattices. |
+| [ML-DSA (FIPS 204)](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf) | NIST standard for digital signatures, based on module lattices. |
+| [SLH-DSA (FIPS 205)](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.205.pdf) | Hash-based backup signatures. Tiny public keys, very large signatures, slow signing. |
 | HQC | Code-based backup key exchange selected by NIST in 2025. The FIPS standard is not yet published. |
 | FN-DSA (Falcon) | Compact lattice signatures selected by NIST. The FIPS standard is still in development. |
 | Hybrid | Classical plus PQC algorithms in one handshake. Secure if at least one half holds. |

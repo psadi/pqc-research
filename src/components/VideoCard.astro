@@ -17,6 +17,7 @@ const thumb = playlist ? null : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 <article class="video-card">
   <a class="thumb-wrap" href={href} aria-label={`Watch: ${title}`}>
     {thumb ? <img src={thumb} alt={`Thumbnail for ${title}`} loading="lazy" /> : <span class="thumb-ph"><Icon name="play" size={28} /></span>}
+    <span class="thumb-credit">via YouTube</span>
     <span class="play-badge"><Icon name="play" size={20} /></span>
   </a>
   <div>
@@ -27,6 +28,7 @@ const thumb = playlist ? null : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
   </div>
 </article>
 <style>
-  .thumb-ph { width: 210px; aspect-ratio: 16/9; border-radius: 8px; background: #0b3d66; color: #fff; display: grid; place-items: center; }
+  .thumb-ph { width: 210px; aspect-ratio: 16/9; border-radius: 8px; background: #15171a; color: #eceff3; display: grid; place-items: center; }
+  .thumb-credit { position: absolute; left: 6px; bottom: 6px; font-size: 10px; font-weight: 700; background: rgba(0,0,0,.62); color: #fff; padding: 2px 7px; border-radius: 999px; pointer-events: none; }
   @media (max-width: 640px) { .thumb-ph { width: 100%; } }
 </style>

@@ -54,6 +54,15 @@ any consent tooling Google provides. The measurement ID itself is a public
 identifier, not a secret; the underlying Google account credentials never
 touch this repository.
 
+## Images and thumbnails
+
+Diagrams (layer stack, handshake sizes, roadmap, timeline) and the favicon
+are original to this site. Video thumbnails are loaded from YouTube
+(`i.ytimg.com`) at view time and belong to each video creator - open a
+video to view it on its home page. No other third-party images are
+republished. Generated scorecard images from local tooling are build
+artifacts, not site content.
+
 ## Trademarks
 
 Names such as NIST, NSA, CISA, IETF, Anthropic, OpenAI, Google, Zscaler,
