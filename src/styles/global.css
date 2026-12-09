@@ -186,8 +186,14 @@
            brand plus actions (Download, GitHub, Theme icon), row 2 is one
            horizontally scrollable strip with Search first plus labelled
            section links. Actions never scroll away. */
-        .site-header .inner { gap: 6px 8px; padding: 8px 12px; }
-        .brand { order: 1; }
+        .site-header .inner { gap: 6px; padding: 8px 12px; }
+        .brand { order: 1; min-width: 0; gap: 8px; }
+        .brand .mark { width: 32px; height: 32px; border-radius: 8px; flex: 0 0 auto; }
+        .brand-text { min-width: 0; }
+        .brand-sub { font-size: 8px; letter-spacing: .14em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .dl-btn { padding: 7px 9px; }
+        .gh-btn { padding: 7px 8px; }
+        .theme-btn { padding: 7px 9px; }
         .site-header .dl-wrap { order: 2; margin-left: auto; }
         .site-header .dl-wrap + .dl-wrap { order: 3; margin-left: 0; }
         .theme-btn { order: 4; }
