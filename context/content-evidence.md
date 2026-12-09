@@ -53,14 +53,14 @@ matter most.
 Link graphs show where pages point, not why concepts relate. Curated
 edges cost more per node and repay it every agent run.
 
-## Proposal only: relax the comma-and ban in body prose, pending owner decision
+## Relax the comma-and ban in body prose (adopted 10 Dec 2026)
 
 **Id:** b87f39f2-3701-40dd-917e-cefccb3fdd45
 **Type:** decision
-**Status:** proposed
+**Status:** active
 **Evidence:** inferred
-**Source:** readability review of guide prose, 10 Dec 2026 (forced plus substitutions counted in guide text; AGENTS.md style rules plus mise.toml check task)
-**Revisit when:** owner approves or rejects this proposal; if adopted, review after one agentic content cycle
+**Source:** readability review of guide prose, 10 Dec 2026 (forced plus substitutions counted in guide text; AGENTS.md style rules plus mise.toml check task); owner approved 10 Dec 2026
+**Revisit when:** review after one agentic content cycle
 
 **Decision (proposed, not in force):** allow natural comma-plus-conjunction
 sentences in body prose of the guide, the analysis plus References. Keep the
@@ -89,6 +89,12 @@ narrow the mise.toml check task to headings plus tables, supersede this
 entry to active, then run one human-voiced rewrite pass starting with guide
 sections 1 plus 2. Verbatim paper titles stay exempt either way - a title is
 a quotation, not house style.
+
+**Adoption:** Owner approved 10 Dec 2026. Implemented 10 Dec 2026: the
+AGENTS.md hard style bullet rewritten to the scoped rule, the comma-and
+greps removed from the AGENTS.md verify block plus the mise.toml check
+task, plus a human-voiced rewrite pass over guide Sections 1-2. The
+no-em-dash rule is unchanged.
 
 ## First-use expansion plus lede plus figure gloss rule
 

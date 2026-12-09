@@ -27,12 +27,12 @@ description = "Rebuild all three PDF editions into public/ (pip-installs require
 run = "python3 -m pip install -q -r requirements.txt && npm run build && python3 scripts/build-pdfs.py"
 
 [tasks.check]
-description = "Build plus style greps from AGENTS.md (no em dash, no comma-and in content)"
+description = "Build plus style greps from AGENTS.md (no em dash in content)"
 run = """
 npm run build
 npx astro check
+python3 scripts/check-smoke.py
 if grep -rn "—" src post-quantum-cryptography-analysis.md README.md pdf-source/pqc-industry-guide.html; then echo "FAIL: em dash found"; exit 1; fi
-if grep -rn ", and " src/pages post-quantum-cryptography-analysis.md; then echo "FAIL: comma-and found"; exit 1; fi
 echo "check OK"
 """
 

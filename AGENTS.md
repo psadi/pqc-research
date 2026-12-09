@@ -71,9 +71,15 @@ Content surfaces that must stay in sync:
 - Write in **English only**. No exceptions for headings, tables, or alt text.
 - **No em dash character** anywhere in content or docs. Use a plain hyphen
   `-` with spaces, or restructure the sentence.
-- **No `, and` constructions. No `and,` constructions.** Rewrite instead:
-  split the sentence, use "plus", or use a list. This applies to
-  `AGENTS.md` and `spec.md` themselves - check your own edits with grep.
+- **Conjunctions: natural in body prose, terse in scan surfaces.** Body
+  prose may use natural comma-plus-conjunction sentences - the `, and`
+  form plus the `and,` form - where they read better: prefer short
+  sentences plus lists capped at three items, with conjunctions carried
+  by sentence structure instead of forced vocabulary swaps. Headings,
+  tables plus bibliography entries stay terse with no comma-and chains
+  there. Verbatim paper titles remain quotations, not house style. This
+  scoped rule replaces the former absolute ban on those constructions.
+  The em dash ban above is unchanged everywhere.
 - Plain language first, jargon second. Define a term where a non-specialist
   would stumble, then use it consistently (glossary: Appendix C of the guide).
   The checkable form of this rule, from the 10 Dec 2026 jargon audit:
@@ -296,10 +302,6 @@ npm run build
 mise run pdf
 grep -rn $'\u2014' src post-quantum-cryptography-analysis.md README.md \
   pdf-source/ context/ spec.md AGENTS.md   # must print nothing
-grep -rn ", and " src/pages post-quantum-cryptography-analysis.md \
-  pdf-source/ context/                     # must print nothing
-grep -rn "and, " src/pages post-quantum-cryptography-analysis.md \
-  pdf-source/ context/                     # must print nothing
 ```
 
 Notes:
@@ -315,6 +317,9 @@ Notes:
 - Expansion spot-check: grep the new or edited pages for all-caps tokens
   plus figure SVG text. Confirm each token has a first-use expansion on
   that page or a row in Appendix C. Fix gaps before finishing.
+- Quarterly pin review: revisit the `mise.toml` pins (node, python,
+  opencode) plus the GitHub Actions majors on a quarterly cadence, and
+  update them in one reviewed change.
 
 ## AGENT_SUMMARY.md (required, never committed)
 

@@ -27,8 +27,11 @@ every load-bearing claim links to a primary or credible source.
 - Primary: security leaders, architects, network/platform engineers.
 - Reading level: plain language first. Define jargon on first use, then use
   the term. Short paragraphs. Tables and diagrams over dense prose.
-- English only. No em dash character (use `-`). No `, and` constructions.
-  No marketing voice. Vendor material is labelled as such and generalised.
+- English only. No em dash character (use `-`). Natural comma-and
+  sentences are allowed in body prose. Headings, tables plus
+  bibliography entries stay terse with no comma-and chains there.
+  Verbatim paper titles remain quotations. No marketing voice. Vendor
+  material is labelled as such and generalised.
 
 ## 3. Content model
 
@@ -150,7 +153,9 @@ Standing verdicts (change only on tier 1–3 evidence):
 
 - [ ] Every new factual claim links to a tier 1–4 source in section 4.
 - [ ] Bibliography `[S#]` numbers are new, unique, cited inline, and sorted.
-- [ ] Style greps pass: no em dash, no `, and`, English only.
+- [ ] Style greps pass: no em dash, English only. Comma-and use follows
+      the scoped rule in section 2 (natural in body prose, terse in
+      headings, tables plus bibliography entries).
 - [ ] `npm run build` passes and the PDF was regenerated from the updated
       print source where guide content changed.
 - [ ] Verdict changes (section 6) cite tier 1–3 evidence explicitly.
