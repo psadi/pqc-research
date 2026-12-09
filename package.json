@@ -11,6 +11,6 @@
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",
     "@astrojs/sitemap": "^3.7.7",
-    "astro": "^5.0.0"
+    "astro": "^7.4.14"
   }
 }
