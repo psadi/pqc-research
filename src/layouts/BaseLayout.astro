@@ -590,22 +590,40 @@ const jsonLd = {
           }).catch(function () { showToast('HTML download failed'); });
         });
         var copyBtn = document.getElementById('copyLlm');
-        if (copyBtn) copyBtn.addEventListener('click', function () {
+        if (copyBtn) copyBtn.addEventListener('click', async function () {
           var r = rawForPage();
-          fetch(r.url).then(function (resp) { return resp.text(); }).then(function (text) {
-            var bundle = '# ' + document.title + '\nSource: ' + location.href + '\nSite: PQC - Readiness, Where We Are (index: ' + BASE + '/llms.txt)\n\n' + text;
-            function fallbackCopy() {
-              var ta = document.createElement('textarea');
-              ta.value = bundle; ta.style.position = 'fixed'; ta.style.opacity = '0';
-              document.body.appendChild(ta); ta.select();
-              try { document.execCommand('copy'); showToast('✓ Copied for LLM'); } catch (e) { showToast('Copy failed - use Markdown download'); }
-              ta.remove();
-            }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(bundle).then(function () { showToast('✓ Copied for LLM - paste into any agent'); }).catch(fallbackCopy);
-            } else fallbackCopy();
-            closeDl();
-          }).catch(function () { showToast('Copy failed - use Markdown download'); });
+          var mainEl = document.querySelector('main');
+          var pageText = mainEl && mainEl.innerText ? mainEl.innerText.trim() : '';
+          var seen = {};
+          var linkLines = [];
+          document.querySelectorAll('main a[href]').forEach(function (a) {
+            var href = new URL(a.getAttribute('href'), location.href).href;
+            if (seen[href]) return;
+            seen[href] = true;
+            if (linkLines.length < 120) linkLines.push('- ' + (a.innerText.trim().replace(/\s+/g, ' ') || href) + ': ' + href);
+          });
+          var rawText = '', llmsText = '';
+          try { rawText = await (await fetch(r.url)).text(); } catch (e) {}
+          try { llmsText = await (await fetch(BASE + '/llms.txt')).text(); } catch (e) {}
+          var bundle =
+            '# ' + document.title + '\n' +
+            'Source: ' + location.href + '\n' +
+            'Site: PQC - Readiness, Where We Are (index: ' + BASE + '/llms.txt)\n\n' +
+            '## Page content (rendered text)\n\n' + pageText + '\n\n' +
+            (linkLines.length ? '## Links on this page\n\n' + linkLines.join('\n') + '\n\n' : '') +
+            (rawText ? '## Raw source (' + r.name + ')\n\n' + rawText + '\n\n' : '') +
+            (llmsText ? '## Site index (llms.txt)\n\n' + llmsText : '');
+          function fallbackCopy() {
+            var ta = document.createElement('textarea');
+            ta.value = bundle; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast('✓ Copied for LLM (' + Math.round(bundle.length / 1024) + ' KB)'); } catch (e) { showToast('Copy failed - use Markdown download'); }
+            ta.remove();
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(bundle).then(function () { showToast('✓ Copied for LLM (' + Math.round(bundle.length / 1024) + ' KB)'); }).catch(fallbackCopy);
+          } else fallbackCopy();
+          closeDl();
         });
       })();
     </script>
