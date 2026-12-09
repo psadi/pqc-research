@@ -1,166 +1,82 @@
-# Post-Quantum Cryptography - Industry Guide, Videos and Evidence Analysis
+# PQC - Readiness, Where We Are
 
-A vendor-neutral, fully referenced blog/site answering three questions:
+Vendor-neutral public collation of post-quantum cryptography (PQC) sources: standards, deadlines, deployment guidance, plus evidence with primary-source links.
 
-1. **Has RSA been broken?** (No - with the evidence trail.)
-2. **What happened in December 2026** with Anthropic/OpenAI, the NSA/CISA warning, NIST's response - including the garbled “Anthropic stopped the harness” claim?
-3. **How does industry enable PQC** - algorithms (ML-KEM, ML-DSA, SLH-DSA, HQC, FN-DSA), products, network security, security at every layer (application → transport (TLS/SSH) → network/VPN (IPsec) → PKI → OS/kernel → hardware/firmware)?
+**Live site:** https://psadi.github.io/pqc-research/
 
-## Read / download
+Bottom line: RSA-2048 is not broken. Data encrypted today can be recorded now plus decrypted later.
+Migration target: 2030-2035.
 
-- **Industry guide (MDX site):** `src/pages/guide.mdx` → live route `/guide/`
-- **PDF source (print HTML):** `pdf-source/pqc-industry-guide.html` (kept in sync with the MDX guide)
-- **Industry guide (PDF, 18 pp.):** `post-quantum-cryptography-industry-guide.pdf`
-- **Evidence analysis (Markdown):** `post-quantum-cryptography-analysis.md`
-- **Watch section:** annotated YouTube videos (Fireship and others) inside the guide, each with “good for / careful” notes and primary-source links.
+## Contents
 
-## Key sources (see guide bibliography [S1]–[S28] for full links)
+| Page | What it is |
+|---|---|
+| [Industry Guide](https://psadi.github.io/pqc-research/guide/) | Plain-language guide: algorithms, layers, rollout checklists, annotated videos |
+| [Evidence Analysis](https://psadi.github.io/pqc-research/analysis/) | Claim-by-claim fact check: verified vs reported vs debunked |
+| [References](https://psadi.github.io/pqc-research/references/) | Timeline plus full bibliography ([S1]-[S36], [A1]-[A51]) |
+| [Knowledge Graph](https://psadi.github.io/pqc-research/graph/) | Concepts plus sources as traversable data (`/graph.json`) |
+| [PDF editions](https://psadi.github.io/pqc-research/) | Industry Guide, Executive Brief, Evidence Analysis (Download menu) |
 
-- NIST PQC hub and FIPS 203/204/205 - https://www.nist.gov/pqc
-- NSA/CISA/ONCD joint statement (2 Dec 2026) and NSA advisory PP-26-4956
-- NIST statement on recent research (3 Dec 2026)
-- Anthropic/OpenAI joint statements (2 & 5 Dec 2026)
-- Google Cloud, “Moving to post-quantum cryptography” (4 Dec 2026)
-- Palo Alto Networks Cyberpedia, “What Are NIST PQC Standards?”
-- Zscaler Zpedia, blogs, white paper on PQC challenges/opportunities (visibility logging, inline hybrid inspection, IPsec PPK)
-- IETF RFC 10024 (hybrid TLS 1.3), RFC 8784 (IKEv2 PPK), RFC 9980 (OpenPGP)
+Source files: `src/pages/guide.mdx`, `post-quantum-cryptography-analysis.md`,
+`pdf-source/pqc-industry-guide.html` (PDF mirror of the guide - keep in sync).
 
-## Site structure (Astro + MDX)
+## Run locally
 
-Chosen over Jekyll (dated themes, Ruby toolchain) and over plain HTML/Markdown
-(no components): MDX lets the prose use React-style components for callouts,
-video cards with thumbnails, SVG figures - the best-looking output for a
-static blog, deployed to GitHub Pages with no server.
-
-- `src/pages/index.mdx` - landing page (cards + featured videos)
-- `src/pages/guide.mdx` - the industry guide post (components: `Callout`, `VideoCard`, `LayerStack`, `HandshakeSizes`, `Roadmap`, `Timeline`)
-- `src/pages/analysis.astro` - imports `post-quantum-cryptography-analysis.md`, derives TOC headings from its `##`/`###` lines at build time (so the scroll-spy sidebar works), renders it with the same styles
-- `src/layouts/BaseLayout.astro` - header/nav/footer + global CSS
-- `src/components/` - MDX components (callouts, video cards, extracted SVG figures)
-- `public/` - static assets copied verbatim (the PDF lives here)
-
-Local development:
+Tools are pinned in `mise.toml` (Node 22, Python 3.13, OpenCode 2.4.6).
 
 ```bash
-mise install    # pinned tools: node 22 + opencode 2.4.6 (mise.toml)
-mise run dev    # http://localhost:4321/pqc-research/
-mise run build  # production build into dist/
-mise run pdf    # rebuild all three PDF editions
-mise run check  # build + style greps (AGENTS.md rules)
+mise install
+mise run dev     # local site
+mise run build   # production build
+mise run pdf     # rebuild all three PDFs
+mise run check   # build plus style greps
 ```
 
-Without mise, `npm install && npm run dev/build` works the same (Node 22+).
-Tool versions for the whole SDLC (local + CI) are pinned in `mise.toml`;
-the agentic workflow installs them with `jdx/mise-action`.
+No mise? `npm install && npm run dev` works the same on Node 22+.
 
-## Publishing
+## Deploy
 
-Astro static build deployed to GitHub Pages via Actions. (A GitLab Pages
-alternative is also included - `.gitlab-ci.yml` - but the live site uses GitHub.)
+GitHub Pages via `.github/workflows/pages.yml` on every push to `main`.
+Repo Settings → Pages → Source: **GitHub Actions**.
 
-### Option A - GitHub Pages (recommended)
+## Automated weekly updates
 
-1. Create a public repo (e.g. `pqc-research`) and push this folder to `main`.
-2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. The included workflow (`.github/workflows/pages.yml`, Astro build → `./dist`) deploys on every push to `main`.
-4. Site URL: `https://<user>.github.io/<repo>/` (add a custom domain later if wanted).
+`.github/workflows/agentic-update.yml` - an agent re-checks primary sources,
+edits content, then gates on build plus dedupe plus PDFs before pushing
+directly to `main`. Guardrails: `AGENTS.md`. Decisions history: `context/`.
 
-### Option B - GitLab Pages
+- Schedule: Mondays 03:17 UTC. Manual: Actions → Run workflow with a brief.
+- Setup: secret `OPENCODE_API_KEY` (dedicated key, spend limit, never committed).
+- Optional: variable `OPENCODE_MODEL` (default `opencode-go/muse-ember-1.1-free`),
+  secret `FIRECRAWL_API_KEY` (CI-only, capped credit budget).
+- Safety: no credentials during research, allow-listed paths only, failed
+  gates block the push.
+- Code health: Desloppify runs locally only (`mise run desloppify`), never in CI.
 
-1. Create a public GitLab project and push this folder (project slug becomes the URL path).
-2. The included `.gitlab-ci.yml` `pages` job runs `npm ci && npm run build` and publishes `dist/` on the default branch.
-3. Site URL: `https://<user>.gitlab.io/<project>/`.
+## Contribute
 
-### Option C - General blog platforms (Medium, dev.to, Hashnode, Ghost, WordPress)
+See `CONTRIBUTING.md`. Corrections with primary-source links are the most
+valuable input. Site licence: content CC BY 4.0 (`LICENSE-CONTENT.md`), code
+MIT (`LICENSE`), third-party rights in `NOTICE`.
 
-Good for audience/discovery and comments, but weaker for this content: long reference tables, SVG diagrams, a downloadable PDF are first-class here, while blog platforms compress or strip them and lock your archive to their platform. Recommended pattern if you want both: **publish canonical on GitHub/GitLab Pages, cross-post an excerpt on a blog platform linking back.**
+Analytics is optional: set repo variable `GA_MEASUREMENT_ID` (GA4 `G-...` ID)
+to enable it. Unset ships no tracking scripts.
 
-## Agentic updates (OpenCode in CI)
+## Machine entry points
 
-Workflow: `.github/workflows/agentic-update.yml` - an agent researches the
-latest PQC market developments, edits the MDX pages, validates the build,
-regenerates the PDFs, and pushes the validated result **directly to
-`main`** (public docs collation - build plus dedupe plus PDF gates run
-before the push, in the same job). Guardrails for the agent live in `AGENTS.md`.
+Start at `public/llms.txt`. Also: `robots.txt`, sitemap, `/search-index.json`,
+`/graph.json`, raw sources on GitHub.
 
-**One-time setup (required before the first run):**
+## Related projects (GitHub only)
 
-1. Create/paste your OpenCode Go API key (https://opencode.ai/console) as a
-   repository **secret** named exactly `OPENCODE_API_KEY`:
-   repo *Settings → Secrets and variables → Actions → New repository secret*.
-   Use a dedicated key with a spend limit. Never commit the key, paste it in
-   chat/PRs, or store it as a plain variable (variables are visible).
-2. Optional: set an Actions **variable** `OPENCODE_MODEL`
-   (default `opencode-go/muse-ember-1.1-free`), and optionally a secret
-   `FIRECRAWL_API_KEY` so CI can configure the hosted Firecrawl MCP server
-   (Bearer header, CI-only generated config) for targeted scrapes within a
-   strict credit budget - built-in web tools remain the default.
+No content copied. Primary sources discovered via these projects are collated
+into References with per-entry credit.
 
-**Running it:**
-
-- Manual: *Actions → Agentic content update (OpenCode) → Run workflow*,
-  paste a research brief (topic, sources to check, sections to update),
-  optionally tick auto-merge.
-- Scheduled: Mondays 03:17 UTC with the default brief.
-- Code health: Desloppify runs **locally only** (`mise run desloppify`).
-  There is no Desloppify CI workflow on GitHub; local state under
-  `.desloppify/` plus the project skill under `.opencode/skills/desloppify/`
-  are gitignored and never committed.
-
-**Safety:** the job runs with a 60-minute timeout, `persist-credentials: false`
-while the agent works (token is only attached afterwards for the direct push
-to `main`), only allow-listed content paths are committed, and a failed
-build, dedupe check, or summary gate blocks the push. Until the
-`OPENCODE_API_KEY` secret exists the workflow fails fast with a setup
-message and changes nothing.
-
-## Related projects (GitHub only, not on the website)
-
-Comparable efforts this site learns from and links to. No content is copied
-from them; primary sources discovered through them are collated into the
-References page with per-entry credit.
-
-- [Frontier Signal](https://github.com/raybeecham/quantum-research-scout) -
-  emerging-technology intelligence desk with hourly collection plus patents
-  and federal tracking.
-- [FBK PQC-KB](https://aleph.fbk.eu/pqc-kb/) - primer structured by maths,
-  standards, transition.
-- [PQDB](https://github.com/Fraunhofer-AISEC/pqdb) - scheme properties
-  database (security level, standardisation status, efficiency).
-- [PQ Today knowledge graph](https://www.pqctoday.com/navigate) - hub
-  records with declared relationships at scale.
-- [Paper Signal](https://github.com/Agus76677/paper-signal) - daily PQC
-  hardware plus FHE paper cards with a permanent dedupe ledger.
-- [PQC Research Hub](https://github.com/mrsarthi/PQC-ResearchHub) - team
-  lab notebook (Next.js, Postgres, scoped agent MCP) for long-term PQC
-  research projects.
-- [Awesome PQC](https://github.com/AI-in-Transportation-Lab/awesome-pqc) -
-  curated paper/implementation list, bot-updated daily.
-- [Antelope PQC Research](https://github.com/includenull/antelope-pqc-research) -
-  focused notes on Antelope cryptography plus upgrade paths.
-
-## License and analytics
-
-- **Content:** CC BY 4.0 with attribution (`LICENSE-CONTENT.md`).
-- **Code:** MIT (`LICENSE`).
-- **Third-party sources:** remain the property of their authors. See
-  `NOTICE` for attribution policy plus takedown/correction contact. No
-  promise of immunity from host takedown rules is made or implied.
-- **Analytics (optional):** set repo variable `GA_MEASUREMENT_ID` to your
-  GA4 web stream ID (`G-XXXXXXXXXX`, from analytics.google.com → Admin →
-  Data streams) under Settings → Secrets and variables → Actions →
-  Variables. The Pages workflow passes it to the build as
-  `PUBLIC_GA_MEASUREMENT_ID`; unset means no analytics scripts ship.
-
-## Maintenance
-
-- Rebuild all three PDF editions (guide, executive brief, evidence analysis)
-  after editing any source:
-  `python3 scripts/build-pdfs.py` (needs `pip install weasyprint markdown`;
-  outputs land in the repo root and `public/`)
-- Machine-readability for AI agents: `public/llms.txt` (start here),
-  `public/robots.txt`, `sitemap-index.xml` (Astro sitemap integration),
-  `/search-index.json`, plus raw Markdown sources on GitHub.
-- Keep `src/pages/guide.mdx` and `pdf-source/pqc-industry-guide.html` in sync (same sections, tables, diagrams, videos).
-- Keep video annotations current: replace dated qubit-count claims with the companion analysis (§3).
-- Track NIST's promised revised deprecation timeline (announced 3 Dec 2026) and FIPS 206 (FN-DSA) / FIPS 207 (HQC) publication.
+- [Frontier Signal](https://github.com/raybeecham/quantum-research-scout) - tech intelligence desk, hourly collection
+- [FBK PQC-KB](https://aleph.fbk.eu/pqc-kb/) - primer by maths, standards, transition
+- [PQDB](https://github.com/Fraunhofer-AISEC/pqdb) - scheme properties database
+- [PQ Today](https://www.pqctoday.com/navigate) - large knowledge graph hub
+- [Paper Signal](https://github.com/Agus76677/paper-signal) - daily PQC hardware paper cards
+- [PQC Research Hub](https://github.com/mrsarthi/PQC-ResearchHub) - team lab notebook for PQC research projects
+- [Awesome PQC](https://github.com/AI-in-Transportation-Lab/awesome-pqc) - curated paper list, bot-updated
+- [Antelope PQC Research](https://github.com/includenull/antelope-pqc-research) - Antelope ecosystem upgrade notes
