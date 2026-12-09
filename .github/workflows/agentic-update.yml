@@ -46,6 +46,7 @@ jobs:
     timeout-minutes: 60
     env:
       MODEL: ${{ inputs.model || vars.OPENCODE_MODEL || 'opencode-go/deepseek-v4.1-flash' }}
+      FALLBACK_MODEL: ${{ vars.OPENCODE_FALLBACK_MODEL || 'opencode-go/muse-ember-1.1-free' }}
       BRIEF_INPUT: ${{ inputs.brief }}
     steps:
       - name: Checkout (no persisted credentials during agent run)
@@ -111,7 +112,15 @@ jobs:
             echo "7. CONTENT REUSE: read .content-index.json before writing (existing headings, [S#] sources with URLs, graph nodes/edges, PDFs). If the topic already has a section, source, or graph node, update that entry in place. Add a new heading, [S#] source, or graph node only for genuinely new material - never duplicate an existing heading title, source URL, or node."
             echo "8. Run python3 scripts/content-index.py and python3 scripts/check-dedupe.py. Fix every dedupe failure before finishing."
           } > .agentic-prompt.txt
+          set +e
           opencode run --standalone --auto --model "$MODEL" --title "Agentic PQC content update" --file brief.txt "$(cat .agentic-prompt.txt)"
+          code=$?
+          if [ $code -ne 0 ] && [ -n "$FALLBACK_MODEL" ] && [ "$FALLBACK_MODEL" != "$MODEL" ]; then
+            echo "::warning::Primary model $MODEL failed (exit $code). Retrying once with fallback model $FALLBACK_MODEL (for example after a Go monthly limit)."
+            opencode run --standalone --auto --model "$FALLBACK_MODEL" --title "Agentic PQC content update (fallback)" --file brief.txt "$(cat .agentic-prompt.txt)"
+            code=$?
+          fi
+          exit $code
 
       - name: Validate site build
         run: |
