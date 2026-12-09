@@ -85,6 +85,18 @@ jobs:
           node --version
           opencode --version
 
+      - name: Install Firecrawl skill + CLI (optional research tooling)
+        continue-on-error: true
+        run: |
+          npx -y skills add firecrawl/skills --skill firecrawl --agent opencode -y --copy
+          if [ -d .agents/skills/firecrawl ]; then
+            mkdir -p .opencode/skills
+            cp -r .agents/skills/firecrawl .opencode/skills/firecrawl
+          fi
+          npm install -g firecrawl-cli@latest
+          firecrawl --status || echo "firecrawl CLI present but unauthenticated - agent will fall back to built-in web tools"
+          ls .opencode/skills/firecrawl/SKILL.md .agents/skills/firecrawl/SKILL.md 2>/dev/null || true
+
       - name: Index existing content (agent map - reuse before creating)
         run: |
           python3 scripts/content-index.py --out .content-index.json
@@ -93,6 +105,7 @@ jobs:
       - name: Run OpenCode agent (research + edit)
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
           {
             echo "You are the maintainer agent for this Astro + MDX blog. Read AGENTS.md first and follow it exactly (style bans, evidence rules, MDX pitfalls, allowed files)."
@@ -111,6 +124,7 @@ jobs:
             echo "6. Write AGENT_SUMMARY.md at the repo root: sources consulted (with links), changes per file, deliberate non-changes and why, and anything needing human judgement. Do not commit secrets or scratch files."
             echo "7. CONTENT REUSE: read .content-index.json before writing (existing headings, [S#] sources with URLs, graph nodes/edges, PDFs). If the topic already has a section, source, or graph node, update that entry in place. Add a new heading, [S#] source, or graph node only for genuinely new material - never duplicate an existing heading title, source URL, or node."
             echo "8. Run python3 scripts/content-index.py and python3 scripts/check-dedupe.py. Fix every dedupe failure before finishing."
+            echo "9. WEB RESEARCH TOOLING: a firecrawl skill may be installed (.opencode/skills/firecrawl or .agents/skills/firecrawl) with the firecrawl CLI on PATH. Run 'firecrawl --status' first. If authenticated (or keyless tier works), use the firecrawl skill for search/scrape/map of sources and save raw outputs under .firecrawl/ (scratch, never committed). Auth or credit errors are terminal for firecrawl: stop, fall back to built-in websearch/webfetch tools, and note it in AGENT_SUMMARY.md. Never print API keys."
           } > .agentic-prompt.txt
           set +e
           opencode run --standalone --auto --model "$MODEL" --title "Agentic PQC content update" --file brief.txt "$(cat .agentic-prompt.txt)"
