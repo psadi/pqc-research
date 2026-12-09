@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Noto Sans, sans-serif">
+  <rect width="1200" height="630" fill="#1C1E22"/>
+  <rect x="0" y="0" width="14" height="630" fill="#4353ff"/>
+  <rect x="70" y="92" width="1060" height="2" fill="#8DB4D0" opacity="0.55"/>
+  <text x="70" y="248" font-size="148" font-weight="700" fill="#D2D6DC" letter-spacing="2">PQC</text>
+  <text x="74" y="316" font-size="33" font-weight="700" fill="#8DB4D0" letter-spacing="8">READINESS · WHERE WE ARE</text>
+  <text x="70" y="392" font-size="46" fill="#D2D6DC">Post-quantum cryptography,</text>
+  <text x="70" y="448" font-size="46" fill="#D2D6DC">collated from primary sources.</text>
+  <text x="70" y="502" font-size="28" fill="#A8C6D4">NIST standards · Deadlines to 2035 · Plain-language guide · Evidence analysis</text>
+  <text x="70" y="578" font-size="30" font-weight="700" fill="#8DB4D0">psadi.github.io/pqc-research</text>
+</svg>

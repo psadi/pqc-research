@@ -1,6 +1,7 @@
 # Post-Quantum Cryptography: Document Analysis
 
 **Date:** 9 December 2026  
+**Last human reviewed:** 10 December 2026  
 **Subject:** Is RSA broken? What did Anthropic and OpenAI actually find? What is the real quantum and AI threat to encryption, what should organisations do now?
 
 ---
