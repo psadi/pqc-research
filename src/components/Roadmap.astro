@@ -1,0 +1,15 @@
+---
+// Figure component extracted from the industry guide diagrams.
+---
+<figure class="fig"><svg viewBox="0 0 760 215" role="img" aria-label="Migration roadmap diagram">
+  <text x="10" y="18" font-size="13" font-weight="bold" fill="#0b3d66">Figure 3 — The migration roadmap: four moves, in order</text>
+  <g font-size="11">
+    <polygon points="10,45 185,45 205,80 185,115 10,115" fill="#0b3d66"/><text x="26" y="72" fill="#fff" font-weight="bold">1 · SEE</text><text x="26" y="92" fill="#cfe3ee" font-size="9.5">Inventory · CBOM · wire logs</text>
+    <polygon points="200,45 375,45 395,80 375,115 200,115" fill="#075e8a"/><text x="216" y="72" fill="#fff" font-weight="bold">2 · SWITCH ON</text><text x="216" y="92" fill="#cfe3ee" font-size="9.5">Hybrid TLS/IPsec for long-life data</text>
+    <polygon points="390,45 565,45 585,80 565,115 390,115" fill="#0e7c7b"/><text x="406" y="72" fill="#fff" font-weight="bold">3 · SIGNS &amp; ROOTS</text><text x="406" y="92" fill="#d9f0ec" font-size="9.5">ML-DSA certs · firmware signing · PKI</text>
+    <polygon points="580,45 750,45 750,115 580,115 600,80" fill="#2a9d8f"/><text x="612" y="72" fill="#fff" font-weight="bold">4 · STAY AGILE</text><text x="612" y="92" fill="#e2f4ef" font-size="9.5">Rotate · monitor · remove classical</text>
+    <text x="10" y="150" fill="#22303f">Exit criteria: ① every system inventoried with owner + data lifetime · ② no classical-only path for long-lived secrets ·</text>
+    <text x="10" y="170" fill="#22303f">③ roots/firmware verifiable for 10+ years · ④ algorithm swap rehearsed and logged · ⑤ classical deprecated with dated removal plan.</text>
+    <text x="10" y="196" fill="#54657a" font-size="10">Steps 2–3 can overlap. Step 1 never finishes — keep the inventory alive.</text>
+  </g>
+</svg><figcaption><slot /></figcaption></figure>

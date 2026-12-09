@@ -1,11 +1,12 @@
 # GitLab Pages deployment (alternative: use this if hosting on GitLab instead of GitHub)
-# Publishes the repository root as the_pages site. Requires Pages to be enabled
-# for the project (Settings > Pages) — usually automatic for public projects.
+# Builds the Astro (MDX) site and publishes dist/ as the Pages site.
 pages:
   stage: deploy
+  image: node:22
   script:
-    - mkdir -p public
-    - cp -r index.html pqc-industry-guide.html post-quantum-cryptography-industry-guide.pdf post-quantum-cryptography-analysis.md public/
+    - npm ci
+    - npm run build
+    - mv dist public
   artifacts:
     paths:
       - public

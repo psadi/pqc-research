@@ -1,0 +1,23 @@
+---
+interface Props {
+  /** YouTube video ID */
+  id: string;
+  title: string;
+  meta?: string;
+  good?: string;
+  careful?: string;
+}
+const { id, title, meta, good, careful } = Astro.props;
+const href = `https://www.youtube.com/watch?v=${id}`;
+---
+<article class="video-card">
+  <a href={href} aria-label={`Watch: ${title}`}>
+    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={`Thumbnail for ${title}`} loading="lazy" />
+  </a>
+  <div>
+    <h3><a href={href}>{title}</a></h3>
+    {meta && <p class="meta">{meta}</p>}
+    {good && <p><strong>Good for:</strong> {good}</p>}
+    {careful && <p><strong>Careful:</strong> {careful}</p>}
+  </div>
+</article>

@@ -8,7 +8,8 @@ A vendor-neutral, fully referenced blog/site answering three questions:
 
 ## Read / download
 
-- **Industry guide (HTML):** `pqc-industry-guide.html`
+- **Industry guide (MDX site):** `src/pages/guide.mdx` → live route `/guide/`
+- **PDF source (print HTML):** `pdf-source/pqc-industry-guide.html` (kept in sync with the MDX guide)
 - **Industry guide (PDF, 18 pp.):** `post-quantum-cryptography-industry-guide.pdf`
 - **Evidence analysis (Markdown):** `post-quantum-cryptography-analysis.md`
 - **Watch section:** annotated YouTube videos (Fireship and others) inside the guide, each with “good for / careful” notes and primary-source links.
@@ -24,21 +25,44 @@ A vendor-neutral, fully referenced blog/site answering three questions:
 - Zscaler Zpedia, blogs, and white paper on PQC challenges/opportunities (visibility logging, inline hybrid inspection, IPsec PPK)
 - IETF RFC 10024 (hybrid TLS 1.3), RFC 8784 (IKEv2 PPK), RFC 9980 (OpenPGP)
 
+## Site structure (Astro + MDX)
+
+Chosen over Jekyll (dated themes, Ruby toolchain) and over plain HTML/Markdown
+(no components): MDX lets the prose use React-style components for callouts,
+video cards with thumbnails, and SVG figures — the best-looking output for a
+static blog, deployed to GitHub Pages with no server.
+
+- `src/pages/index.mdx` — landing page (cards + featured videos)
+- `src/pages/guide.mdx` — the industry guide post (components: `Callout`, `VideoCard`, `LayerStack`, `HandshakeSizes`, `Roadmap`, `Timeline`)
+- `src/pages/analysis.mdx` — imports `post-quantum-cryptography-analysis.md` and renders it with the same styles
+- `src/layouts/BaseLayout.astro` — header/nav/footer + global CSS
+- `src/components/` — MDX components (callouts, video cards, extracted SVG figures)
+- `public/` — static assets copied verbatim (the PDF lives here)
+
+Local development:
+
+```bash
+npm install   # once (Node 22+)
+npm run dev   # http://localhost:4321/pqs-research/
+npm run build # production build into dist/
+```
+
 ## Publishing
 
-Static site — no build step. Two ready-made options are included; use one:
+Astro static build deployed to GitHub Pages via Actions. (A GitLab Pages
+alternative is also included — `.gitlab-ci.yml` — but the live site uses GitHub.)
 
 ### Option A — GitHub Pages (recommended)
 
 1. Create a public repo (e.g. `pqs-research`) and push this folder to `main`.
 2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. The included workflow (`.github/workflows/pages.yml`) deploys on every push to `main`.
+3. The included workflow (`.github/workflows/pages.yml`, Astro build → `./dist`) deploys on every push to `main`.
 4. Site URL: `https://<user>.github.io/<repo>/` (add a custom domain later if wanted).
 
 ### Option B — GitLab Pages
 
 1. Create a public GitLab project and push this folder (project slug becomes the URL path).
-2. The included `.gitlab-ci.yml` `pages` job copies the site into `public/` on the default branch.
+2. The included `.gitlab-ci.yml` `pages` job runs `npm ci && npm run build` and publishes `dist/` on the default branch.
 3. Site URL: `https://<user>.gitlab.io/<project>/`.
 
 ### Option C — General blog platforms (Medium, dev.to, Hashnode, Ghost, WordPress)
@@ -47,7 +71,10 @@ Good for audience/discovery and comments, but weaker for this content: long refe
 
 ## Maintenance
 
-- Re-render the PDF after editing the HTML:
-  `python3 -m weasyprint pqc-industry-guide.html post-quantum-cryptography-industry-guide.pdf`
+- Re-render the PDF after editing the print source:
+  `python3 -m weasyprint pdf-source/pqc-industry-guide.html post-quantum-cryptography-industry-guide.pdf`
+  then copy it into `public/` so the site serves the new version:
+  `cp post-quantum-cryptography-industry-guide.pdf public/`
+- Keep `src/pages/guide.mdx` and `pdf-source/pqc-industry-guide.html` in sync (same sections, tables, diagrams, videos).
 - Keep video annotations current: replace dated qubit-count claims with the companion analysis (§3).
 - Track NIST's promised revised deprecation timeline (announced 3 Dec 2026) and FIPS 206 (FN-DSA) / FIPS 207 (HQC) publication.
