@@ -71,7 +71,7 @@ secrets/variables, git history. Never commit secrets, API keys, auth exports,
 ## Verify before finishing
 
 ```bash
-npm ci            # first time only
+mise install      # pinned node + opencode (or: npm ci, first time only)
 npm run build     # must pass; fix MDX errors you introduced
 python3 scripts/build-pdfs.py   # rebuilds all three PDF editions into public/
 grep -rn "—" src post-quantum-cryptography-analysis.md README.md \

@@ -1,0 +1,43 @@
+# SDLC tool pinning — local dev and CI install identical versions via mise.
+# Usage:  mise install            (install pinned tools)
+#         mise run dev|build|pdf|check
+# Docs:   https://mise.jdx.dev
+[tools]
+node = "22"
+opencode = "2.4.6"
+
+[env]
+# Astro dev/build port is fixed by Astro itself (4321); nothing to override.
+
+[tasks.dev]
+description = "Start the Astro dev server (http://localhost:4321/pqs-research/)"
+run = "npm run dev"
+
+[tasks.build]
+description = "Production build into dist/ (Astro + MDX + sitemap + search index)"
+run = "npm run build"
+
+[tasks.preview]
+description = "Preview the production build locally"
+run = "npm run preview"
+
+[tasks.pdf]
+description = "Rebuild all three PDF editions into repo root + public/ (needs system python3 with weasyprint and markdown: pip install weasyprint markdown)"
+run = "python3 scripts/build-pdfs.py"
+
+[tasks.check]
+description = "Build plus style greps from AGENTS.md (no em dash, no comma-and in content)"
+run = """
+npm run build
+if grep -rn "—" src post-quantum-cryptography-analysis.md README.md pdf-source/pqc-industry-guide.html; then echo "FAIL: em dash found"; exit 1; fi
+if grep -rn ", and " src/pages post-quantum-cryptography-analysis.md; then echo "FAIL: comma-and found"; exit 1; fi
+echo "check OK"
+"""
+
+[tasks.versions]
+description = "Show pinned tool versions (node via mise, opencode via mise)"
+run = """
+node --version
+opencode --version
+mise ls
+"""

@@ -54,11 +54,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - name: Install pinned tools (mise: node + opencode)
+        uses: jdx/mise-action@v2
         with:
-          node-version: 22
-          cache: npm
+          install: true
+          cache: false
 
       - name: Resolve research brief (default when scheduled)
         run: |
@@ -79,9 +79,9 @@ jobs:
           fi
           echo "OpenCode secret present. Model: $MODEL"
 
-      - name: Install OpenCode CLI (pinned)
+      - name: Verify pinned tool versions (mise)
         run: |
-          npm install -g @opencode/cli@2.5.0
+          node --version
           opencode --version
 
       - name: Run OpenCode agent (research + edit)

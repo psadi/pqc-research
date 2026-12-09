@@ -117,7 +117,8 @@ Standing verdicts (change only on tier 1–3 evidence):
   secrets. The key is scoped to the agent step, with a spend limit set by
   the owner in the OpenCode console.
 - Model: `OPENCODE_MODEL` variable, default
-  `opencode-go/deepseek-v4.1-flash`.
+  `opencode-go/deepseek-v4.1-flash`. Tool versions (Node, OpenCode) are
+  pinned in `mise.toml` and installed in CI via `jdx/mise-action`.
 - Blast radius: the agent runs with `persist-credentials: false`; the
   workflow token is attached only afterwards to push one branch named
   `agentic/update-YYYYMMDD-HHMM`. Nothing pushes to `main` directly.

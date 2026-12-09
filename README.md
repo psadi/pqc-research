@@ -42,10 +42,16 @@ static blog, deployed to GitHub Pages with no server.
 Local development:
 
 ```bash
-npm install   # once (Node 22+)
-npm run dev   # http://localhost:4321/pqs-research/
-npm run build # production build into dist/
+mise install    # pinned tools: node 22 + opencode 2.4.6 (mise.toml)
+mise run dev    # http://localhost:4321/pqs-research/
+mise run build  # production build into dist/
+mise run pdf    # rebuild all three PDF editions
+mise run check  # build + style greps (AGENTS.md rules)
 ```
+
+Without mise, `npm install && npm run dev/build` works the same (Node 22+).
+Tool versions for the whole SDLC (local + CI) are pinned in `mise.toml`;
+the agentic workflow installs them with `jdx/mise-action`.
 
 ## Publishing
 
