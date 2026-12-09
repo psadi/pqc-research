@@ -1,5 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createSlugifier } from '../lib/headings';
+import pagesData from '../data/pages.json';
 
 export const prerender = true;
 
@@ -10,9 +13,9 @@ interface Item {
   excerpt: string;
 }
 
-const BASE = '/pqc-research';
+const BASE = (import.meta.env.BASE_URL ?? '').replace(/\/$/, '');
 
-function clean(text: string): string {
+function stripMarkdown(text: string): string {
   return text
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
@@ -25,24 +28,20 @@ function clean(text: string): string {
 function indexFile(page: string, route: string, relPath: string, fallbackTitle: string): Item[] {
   let raw = '';
   // The bundled endpoint's import.meta.url does not point at src/pages, so
-  // resolve candidate paths from the project root (cwd during build) first.
+  // resolve candidate paths from the project root (cwd during build). Pick
+  // the first candidate that exists, then read it exactly once.
   const base = relPath.split('/').pop() ?? relPath;
   const candidates = [
-    `${process.cwd()}/src/pages/${base}`,
-    `${process.cwd()}/${base}`,
-    `${process.cwd()}/${relPath.replace(/^\.\.\/\.\.\//, '').replace(/^\.\//, '')}`,
+    fileURLToPath(new URL(relPath, import.meta.url)),
+    join(process.cwd(), 'src/pages', base),
+    join(process.cwd(), base),
+    join(process.cwd(), relPath.replace(/^\.\.\/\.\.\//, '').replace(/^\.\//, '')),
   ];
-  const sources: Array<() => string> = [
-    () => readFileSync(new URL(relPath, import.meta.url), 'utf-8'),
-    ...candidates.map((c) => () => readFileSync(c, 'utf-8')),
-  ];
-  for (const read of sources) {
-    try {
-      raw = read();
-      break;
-    } catch {
-      raw = '';
-    }
+  const found = candidates.find((c) => existsSync(c));
+  if (found) {
+    raw = readFileSync(found, 'utf-8');
+  } else {
+    console.warn(`[search-index] no source file found for ${page} (${candidates.join(', ')})`);
   }
   if (!raw) return [{ page, title: fallbackTitle, url: `${BASE}${route}`, excerpt: '' }];
   const lines = raw.split('\n');
@@ -52,14 +51,14 @@ function indexFile(page: string, route: string, relPath: string, fallbackTitle: 
     const m = lines[i].match(/^(#{1,3})\s+(.+?)\s*$/);
     if (!m) continue;
     const depth = m[1].length;
-    const title = clean(m[2]);
+    const title = stripMarkdown(m[2]);
     const slug = slugify(m[2]);
     if (depth === 1 && items.length > 0) continue;
     let excerpt = '';
     for (let j = i + 1; j < lines.length && j < i + 6; j++) {
       const l = lines[j].trim();
       if (!l || l.startsWith('#') || l.startsWith('---')) continue;
-      excerpt = clean(l).slice(0, 170);
+      excerpt = stripMarkdown(l).slice(0, 170);
       break;
     }
     items.push({ page, title, url: `${BASE}${route}#${slug}`, excerpt });
@@ -67,21 +66,34 @@ function indexFile(page: string, route: string, relPath: string, fallbackTitle: 
   return items;
 }
 
-const videos: Item[] = [
-  { page: 'Watch - Videos', title: 'Fireship - Did AI just crack the 49 year old math that secures the internet?', url: `${BASE}/guide/#watch---videos-on-the-december-2026-rsa-scare-annotated`, excerpt: 'Retelling of how the December 2026 RSA rumour spread. What Anthropic was sitting on. YouTube, 2 Dec 2026.' },
-  { page: 'Watch - Videos', title: 'Quantum Computers vs RSA 2048 - Who Actually Wins?', url: `${BASE}/guide/#watch---videos-on-the-december-2026-rsa-scare-annotated`, excerpt: 'Three meanings of AI broke encryption, Shor algorithm, hardware limits, ML-KEM and ML-DSA.' },
-  { page: 'Watch - Videos', title: 'Did AI Just Crack RSA-2048? Factoring records RSA-250 RSA-260 RSA-896', url: `${BASE}/guide/#watch---videos-on-the-december-2026-rsa-scare-annotated`, excerpt: 'Factoring records explained, why RSA-2048 is tens of billions of times harder.' },
-  { page: 'Watch - Videos', title: 'NSA Encryption Warning - What the AI Labs Found Explained', url: `${BASE}/guide/#watch---videos-on-the-december-2026-rsa-scare-annotated`, excerpt: 'Plain-language walkthrough of the NSA/CISA and Anthropic/OpenAI statements.' },
-  { page: 'Watch - Videos', title: 'Anastasia Marchenkova - Quantum Computing One Weird Trick to Break RSA', url: `${BASE}/guide/#watch---videos-on-the-december-2026-rsa-scare-annotated`, excerpt: 'Foundations: Shor algorithm, logical vs physical qubits, mitigation. Background explainer.' },
-];
+function videoItems(guideRaw: string): Item[] {
+  const items: Item[] = [];
+  const blockRe = /<VideoCard([\s\S]*?)\/>/g;
+  let m: RegExpExecArray | null;
+  while ((m = blockRe.exec(guideRaw)) !== null) {
+    const attrs = Object.fromEntries(
+      [...m[1].matchAll(/(\w+)="([^"]*)"/g)].map((a) => [a[1], a[2]]),
+    );
+    if (!attrs.title) continue;
+    items.push({
+      page: 'Watch - Videos',
+      title: attrs.title,
+      url: `${BASE}/guide/#watch---videos-on-the-december-2026-rsa-scare-annotated`,
+      excerpt: stripMarkdown(attrs.good ?? attrs.meta ?? '').slice(0, 170),
+    });
+  }
+  return items;
+}
 
-export async function GET() {
+export function GET() {
+  interface PageEntry { page?: string; route: string; searchPath?: string; fallbackTitle?: string }
+  const searchable = (pagesData as PageEntry[]).filter(
+    (entry): entry is PageEntry & { page: string; searchPath: string; fallbackTitle: string } =>
+      Boolean(entry.page && entry.searchPath && entry.fallbackTitle),
+  );
   const items: Item[] = [
-    ...indexFile('Home', '/', './index.mdx', 'Post-Quantum Cryptography - home'),
-    ...indexFile('Industry Guide', '/guide/', './guide.mdx', 'Post-Quantum Cryptography - industry guide'),
-    ...indexFile('Evidence Analysis', '/analysis/', '../../post-quantum-cryptography-analysis.md', 'Evidence analysis - has RSA been broken?'),
-    ...indexFile('References', '/references/', './references.mdx', 'References - full bibliography [S1] to [S28]'),
-    ...videos,
+    ...searchable.flatMap((entry) => indexFile(entry.page, entry.route, entry.searchPath, entry.fallbackTitle)),
+    ...videoItems(readFileSync(join(process.cwd(), 'src/pages/guide.mdx'), 'utf-8')),
   ];
   return new Response(JSON.stringify(items), {
     headers: { 'content-type': 'application/json' },

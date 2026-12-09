@@ -1,5 +1,6 @@
 ---
-import Icon from '../components/Icon.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import pagesData from '../data/pages.json';
 import '../styles/global.css';
 
 interface Props {
@@ -16,14 +17,10 @@ const base = import.meta.env.BASE_URL;
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const pathname = Astro.url.pathname.replace(base, '') || '/';
-const navLinks = [
-  { href: `${base}/`, label: 'Home', icon: 'home', match: '/' },
-  { href: `${base}/guide/`, label: 'Industry Guide', icon: 'book', match: '/guide/' },
-  { href: `${base}/analysis/`, label: 'Evidence Analysis', icon: 'search', match: '/analysis/' },
-  { href: `${base}/references/`, label: 'References', icon: 'list', match: '/references/' },
-  { href: `${base}/graph/`, label: 'Knowledge Graph', icon: 'network', match: '/graph/' },
-  { href: `${base}/guide/#watch`, label: 'Videos', icon: 'play', match: '' },
-] as const;
+interface PageEntry { label?: string; icon?: IconName; activePath?: string; route: string }
+const navLinks = (pagesData as PageEntry[])
+  .filter((entry) => entry.label && entry.icon)
+  .map((entry) => ({ href: `${base}${entry.route}`, label: entry.label!, icon: entry.icon!, activePath: entry.activePath ?? '' }));
 const crumb = pathname.startsWith('/guide') ? 'Industry Guide' : pathname.startsWith('/analysis') ? 'Evidence Analysis' : pathname.startsWith('/references') ? 'References' : '';
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -61,17 +58,12 @@ const jsonLd = {
     <meta name="twitter:description" content={description} />
     <link rel="alternate" type="text/markdown" title="Evidence analysis (raw Markdown)" href="https://raw.githubusercontent.com/psadi/pqc-research/main/post-quantum-cryptography-analysis.md" />
     <link rel="alternate" type="application/json" title="Search index (JSON)" href={`${base}/search-index.json`} />
+    <link rel="alternate" type="application/rss+xml" title="Changelog (RSS)" href={`${base}/rss.xml`} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     {gaId && (
-      <>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-        <script is:inline define:vars={{ gaId }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag() { dataLayer.push(arguments); }
-          gtag('js', new Date());
-          gtag('config', gaId);
-        </script>
-      </>
+      <script is:inline define:vars={{ gaId }}>
+        window.__GA_ID = gaId;
+      </script>
     )}
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="shortcut icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
@@ -137,7 +129,7 @@ const jsonLd = {
       <aside class="nav-side" aria-label="Site navigation">
         <div class="nav-group">Site</div>
         {navLinks.map((l) => (
-          <a class:list={['side-link', { active: Boolean(l.match) && pathname === l.match }]} href={l.href} title={l.label}>
+          <a class:list={['side-link', { active: Boolean(l.activePath) && pathname === l.activePath }]} href={l.href} title={l.label}>
             <Icon name={l.icon} size={17} />{l.label}
           </a>
         ))}
@@ -195,7 +187,7 @@ const jsonLd = {
     <button id="toTop" type="button" aria-label="Back to top"><Icon name="arrowUp" size={20} /></button>
     <footer>
       <div class="inner">
-        Vendor-neutral PQC research collation: standards, protocols, PKI plus signatures, deployments, deadlines, attacks plus implementation flaws. Every claim links to its primary source - see <a href={`${base}/references/`}>References</a>.
+        Vendor-neutral PQC research collation: standards, protocols, PKI plus signatures, deployments, deadlines, attacks plus implementation flaws. Every claim links to its primary source - see <a href={`${base}/references/`}>References</a> · <a href={`${base}/about/`}>About plus method</a> · <a href={`${base}/changelog/`}>Changelog</a>.
         <p class="license-line">
           Maintained by Adithya PS · Last human review: 10 Dec 2026 · Compiled with AI agent assistance, human reviewed. Corrections welcome via GitHub.
         </p>
@@ -206,6 +198,14 @@ const jsonLd = {
         </p>
       </div>
     </footer>
+    <div id="gaConsent" class="ga-consent" hidden role="region" aria-label="Analytics consent">
+      <p class="ga-consent-text">This site uses Google Analytics only with your permission. See <a href="https://github.com/psadi/pqc-research/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> for details.</p>
+      <div class="ga-consent-actions">
+        <button type="button" id="gaAccept">Accept</button>
+        <button type="button" id="gaDecline">Decline</button>
+      </div>
+    </div>
+    <script is:inline define:vars={{ siteBase: base }}>window.__SITE_BASE__ = siteBase;</script>
     <script src="../scripts/site.js"></script>
   </body>
 </html>

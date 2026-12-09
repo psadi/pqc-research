@@ -4,7 +4,8 @@ import graphData from '../data/graph.json';
 import Icon from '../components/Icon.astro';
 
 const base = import.meta.env.BASE_URL;
-const typeLabels: Record<string, string> = {
+type NodeType = 'concept' | 'algorithm' | 'source' | 'event' | 'claim';
+const typeLabels: Record<NodeType, string> = {
   concept: 'Concepts',
   algorithm: 'Algorithms',
   source: 'Sources',
@@ -184,25 +185,25 @@ for e in g["edges"]:
         return { s: byId[e.source], t: byId[e.target], label: e.label };
       }).filter(function (e) { return e.s && e.t; });
 
-      function el(name, attrs) {
+      function createSvgElement(name, attrs) {
         var e = document.createElementNS(NS, name);
         for (var k in attrs) e.setAttribute(k, attrs[k]);
         return e;
       }
       edges.forEach(function (e) {
-        e.line = el('line', {});
+        e.line = createSvgElement('line', {});
         edgesG.appendChild(e.line);
-        e.text = el('text', {});
+        e.text = createSvgElement('text', {});
         e.text.textContent = e.label;
         labelsG.appendChild(e.text);
       });
       nodes.forEach(function (n) {
-        var g = el('g', { 'data-type': n.type, 'data-id': n.id });
-        var c = el('circle', { r: n.r, cx: 0, cy: 0 });
-        var t = el('text', { y: n.r + 14 });
+        var g = createSvgElement('g', { 'data-type': n.type, 'data-id': n.id });
+        var c = createSvgElement('circle', { r: n.r, cx: 0, cy: 0 });
+        var t = createSvgElement('text', { y: n.r + 14 });
         t.textContent = n.label;
         g.appendChild(c); g.appendChild(t);
-        n.el = g;
+        n.svgEl = g;
         nodesG.appendChild(g);
       });
 
@@ -215,9 +216,9 @@ for e in g["edges"]:
           e.text.setAttribute('x', (e.s.x + e.t.x) / 2);
           e.text.setAttribute('y', (e.s.y + e.t.y) / 2 - 4);
         });
-        nodes.forEach(function (n) { n.el.setAttribute('transform', 'translate(' + n.x + ',' + n.y + ')'); });
+        nodes.forEach(function (n) { n.svgEl.setAttribute('transform', 'translate(' + n.x + ',' + n.y + ')'); });
       }
-      function step() {
+      function advanceSimulation() {
         // Repulsion between every pair (keeps labels readable)
         for (var i = 0; i < nodes.length; i++) {
           var a = nodes[i];
@@ -266,13 +267,12 @@ for e in g["edges"]:
       }
       var raf = null, frames = 0;
       function animate() {
-        step();
+        advanceSimulation();
         if (++frames < 650 && !dragNode) raf = requestAnimationFrame(animate);
         else raf = null;
       }
       render(); animate();
 
-      var selectedId = null;
       function neighbors(id) {
         var set = {};
         edges.forEach(function (e) {
@@ -282,12 +282,11 @@ for e in g["edges"]:
         return set;
       }
       function select(id) {
-        selectedId = id;
-        var nb = id ? neighbors(id) : {};
+        var neighborEdges = id ? neighbors(id) : {};
         nodes.forEach(function (n) {
-          var hot = !id || n.id === id || nb[n.id];
-          n.el.classList.toggle('dim', !hot);
-          n.el.classList.toggle('selected', n.id === id);
+          var hot = !id || n.id === id || neighborEdges[n.id];
+          n.svgEl.classList.toggle('dim', !hot);
+          n.svgEl.classList.toggle('selected', n.id === id);
         });
         edges.forEach(function (e) {
           var hot = !id || e.s.id === id || e.t.id === id;
@@ -314,8 +313,8 @@ for e in g["edges"]:
         details.querySelectorAll('[data-node]').forEach(function (a) {
           a.addEventListener('click', function (ev) { ev.preventDefault(); select(a.getAttribute('data-node')); });
         });
-        var clr = details.querySelector('#clearSel');
-        if (clr) clr.addEventListener('click', function (ev) { ev.preventDefault(); select(null); });
+        var clearSelectionLink = details.querySelector('#clearSel');
+        if (clearSelectionLink) clearSelectionLink.addEventListener('click', function (ev) { ev.preventDefault(); select(null); });
       }
 
       var dragNode = null, dragMoved = false, startPt = null, viewStart = null;
@@ -324,7 +323,7 @@ for e in g["edges"]:
         return { x: (evt.clientX - r.left) * (W / r.width), y: (evt.clientY - r.top) * (H / r.height) };
       }
       nodes.forEach(function (n) {
-        n.el.addEventListener('pointerdown', function (ev) {
+        n.svgEl.addEventListener('pointerdown', function (ev) {
           ev.preventDefault(); ev.stopPropagation();
           dragNode = n; dragMoved = false; n.fixed = true;
           var p = svgPoint(ev);
@@ -364,16 +363,16 @@ for e in g["edges"]:
         }
       });
       function zoom(f) {
-        var nk = Math.max(0.45, Math.min(2.6, view.k * f));
+        var nextScale = Math.max(0.45, Math.min(2.6, view.k * f));
         var cx = W / 2, cy = H / 2;
-        view.x = cx - (cx - view.x) * (nk / view.k);
-        view.y = cy - (cy - view.y) * (nk / view.k);
-        view.k = nk; applyView();
+        view.x = cx - (cx - view.x) * (nextScale / view.k);
+        view.y = cy - (cy - view.y) * (nextScale / view.k);
+        view.k = nextScale; applyView();
       }
-      var zi = document.getElementById('zoomIn'), zo = document.getElementById('zoomOut'), zf = document.getElementById('zoomFit');
-      if (zi) zi.addEventListener('click', function () { zoom(1.25); });
-      if (zo) zo.addEventListener('click', function () { zoom(0.8); });
-      if (zf) zf.addEventListener('click', function () { view = { x: 0, y: 0, k: 1 }; applyView(); });
+      var zoomInButton = document.getElementById('zoomIn'), zoomOutButton = document.getElementById('zoomOut'), zoomFitButton = document.getElementById('zoomFit');
+      if (zoomInButton) zoomInButton.addEventListener('click', function () { zoom(1.25); });
+      if (zoomOutButton) zoomOutButton.addEventListener('click', function () { zoom(0.8); });
+      if (zoomFitButton) zoomFitButton.addEventListener('click', function () { view = { x: 0, y: 0, k: 1 }; applyView(); });
       var fsBtn = document.getElementById('fsBtn');
       var stageEl = document.querySelector('.graph-stage');
       if (fsBtn && stageEl) fsBtn.addEventListener('click', function () {
@@ -388,7 +387,7 @@ for e in g["edges"]:
           btn.classList.add('active');
           activeType = btn.getAttribute('data-type');
           nodes.forEach(function (n) {
-            n.el.style.opacity = (activeType === 'all' || n.type === activeType) ? '' : '0.28';
+            n.svgEl.style.opacity = (activeType === 'all' || n.type === activeType) ? '' : '0.28';
           });
           edges.forEach(function (e) {
             var ok = activeType === 'all' || e.s.type === activeType || e.t.type === activeType;

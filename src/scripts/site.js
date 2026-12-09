@@ -39,7 +39,7 @@
         var overlay = document.getElementById('searchOverlay');
         var input = document.getElementById('searchInput');
         var results = document.getElementById('searchResults');
-        var BASE = location.pathname.indexOf('/pqc-research/') === 0 ? '/pqc-research' : '';
+        var BASE = (window.__SITE_BASE__ || '').replace(/\/$/, '');
         var indexData = null, selected = -1, currentItems = [];
         function renderResults(items) {
           currentItems = items; selected = items.length ? 0 : -1;
@@ -207,6 +207,7 @@
             var ta = document.createElement('textarea');
             ta.value = bundle; ta.style.position = 'fixed'; ta.style.opacity = '0';
             document.body.appendChild(ta); ta.select();
+            // Intentional legacy fallback. execCommand is deprecated. It stays here for browsers without the Clipboard API.
             try { document.execCommand('copy'); showToast('✓ Copied for LLM (' + Math.round(bundle.length / 1024) + ' KB)'); } catch (e) { showToast('Copy failed - use Markdown download'); }
             ta.remove();
           }
@@ -214,5 +215,47 @@
             navigator.clipboard.writeText(bundle).then(function () { showToast('✓ Copied for LLM (' + Math.round(bundle.length / 1024) + ' KB)'); }).catch(fallbackCopy);
           } else fallbackCopy();
           closeDl();
+        });
+        // Google Analytics: opt-in consent. No analytics script loads until accepted.
+        var GA_CONSENT_KEY = 'pqc-ga-consent';
+        var gaLoaded = false;
+        function loadGA() {
+          if (gaLoaded || !window.__GA_ID) return;
+          gaLoaded = true;
+          var gaScript = document.createElement('script');
+          gaScript.async = true;
+          gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.__GA_ID;
+          document.head.appendChild(gaScript);
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', window.__GA_ID);
+        }
+        function getGaConsent() {
+          try { return localStorage.getItem(GA_CONSENT_KEY); } catch (e) { return null; }
+        }
+        function setGaConsent(value) {
+          try { localStorage.setItem(GA_CONSENT_KEY, value); } catch (e) {}
+        }
+        var gaBanner = document.getElementById('gaConsent');
+        var gaAccept = document.getElementById('gaAccept');
+        var gaDecline = document.getElementById('gaDecline');
+        if (window.__GA_ID && gaBanner) {
+          var storedConsent = getGaConsent();
+          if (storedConsent === 'accepted') {
+            loadGA();
+          } else if (!storedConsent) {
+            gaBanner.hidden = false;
+          }
+        }
+        if (gaAccept) gaAccept.addEventListener('click', function () {
+          setGaConsent('accepted');
+          if (gaBanner) gaBanner.hidden = true;
+          loadGA();
+        });
+        if (gaDecline) gaDecline.addEventListener('click', function () {
+          setGaConsent('declined');
+          if (gaBanner) gaBanner.hidden = true;
         });
       })();

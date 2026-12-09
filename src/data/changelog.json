@@ -1,0 +1,42 @@
+[
+  {
+    "date": "2026-12-10",
+    "title": "Stack upgrade: Astro 7 plus Node 24 plus astro check (PR #3 merge)",
+    "summary": "Astro 7 plus Node 24 plus the astro check type gate merged via PR #3."
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Mobile: tappable homepage tiles, compact topbar with scrollable nav strip",
+    "summary": "Homepage tiles became real links, plus a compact mobile topbar with a scrollable nav strip.",
+    "href": "/"
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Hygiene pass: generated guide PDF, public-only PDFs, layout split, dedupe llms gate",
+    "summary": "Guide PDF now generates from the built page, PDFs live in public/ only, the layout split global CSS plus site JS into own files, plus a dedupe gate checks llms.txt bibliography ranges."
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Jargon pass: first-use expansions, Cat. legend, glossary growth",
+    "summary": "First-use acronym expansions site-wide, a Cat. legend, plain figure labels, plus new glossary rows.",
+    "href": "/guide/"
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Sister-project collation into References further reading",
+    "summary": "Sources mined from sister projects collated into References further reading, deduped against the numbered bibliography.",
+    "href": "/references/#further-reading-collated-from-sister-projects"
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Sources expanded: NCSC, CSA, AWS, NVISO, F5, Wiz (S32-S36)",
+    "summary": "New primary sources from NCSC, CSA, AWS, NVISO, F5 plus Wiz added as S32-S36, with citations plus graph nodes.",
+    "href": "/references/"
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Site launch (guide, evidence analysis, references, graph, PDFs)",
+    "summary": "Launched the Industry Guide, Evidence Analysis, References, Knowledge Graph plus three PDF editions.",
+    "href": "/guide/"
+  }
+]

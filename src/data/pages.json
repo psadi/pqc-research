@@ -1,0 +1,10 @@
+[
+  {"page": "Home", "route": "/", "path": "src/pages/index.mdx", "searchPath": "./index.mdx", "fallbackTitle": "Post-Quantum Cryptography - home", "label": "Home", "icon": "home", "activePath": "/"},
+  {"page": "Industry Guide", "route": "/guide/", "path": "src/pages/guide.mdx", "searchPath": "./guide.mdx", "fallbackTitle": "Post-Quantum Cryptography - industry guide", "label": "Industry Guide", "icon": "book", "activePath": "/guide/"},
+  {"page": "Evidence Analysis", "route": "/analysis/", "path": "post-quantum-cryptography-analysis.md", "searchPath": "../../post-quantum-cryptography-analysis.md", "fallbackTitle": "Evidence analysis - has RSA been broken?", "label": "Evidence Analysis", "icon": "search", "activePath": "/analysis/"},
+  {"page": "References", "route": "/references/", "path": "src/pages/references.mdx", "searchPath": "./references.mdx", "fallbackTitle": "References - full bibliography", "label": "References", "icon": "list", "activePath": "/references/"},
+  {"page": "Knowledge Graph", "route": "/graph/", "path": "src/pages/graph.astro", "label": "Knowledge Graph", "icon": "network", "activePath": "/graph/"},
+  {"route": "/guide/#watch", "label": "Videos", "icon": "play", "activePath": "", "navOnly": true},
+  {"page": "About", "route": "/about/", "path": "src/pages/about.mdx", "searchPath": "./about.mdx", "fallbackTitle": "About plus method", "label": "About", "icon": "info", "activePath": "/about/"},
+  {"page": "Changelog", "route": "/changelog/", "path": "src/pages/changelog.astro"}
+]

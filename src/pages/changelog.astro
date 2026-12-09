@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import changelog from '../data/changelog.json';
+import { createSlugifier } from '../lib/headings';
+
+const base = import.meta.env.BASE_URL;
+const slugify = createSlugifier();
+
+interface ChangelogEntry {
+  date: string;
+  title: string;
+  summary: string;
+  href?: string;
+}
+
+const entries = (changelog as ChangelogEntry[]).map((entry) => ({
+  ...entry,
+  slug: `${entry.date}-${slugify(entry.title)}`,
+}));
+---
+
+<BaseLayout
+  title="Changelog - PQC - Readiness, Where We Are"
+  description="Dated site changes for PQC - Readiness, Where We Are: launch, source additions, jargon plus hygiene passes, a stack upgrade plus mobile fixes. Also available as an RSS feed."
+>
+  <h1>Changelog</h1>
+  <p>
+    Dated changes to this site, newest first. This list is generated from the same data as the
+    <a href={`${base}/rss.xml`}>RSS feed</a>. For what the site covers plus how it is sourced, see
+    <a href={`${base}/about/`}>About plus method</a>.
+  </p>
+
+  <ul class="changelog-list">
+    {
+      entries.map((entry) => (
+        <li id={entry.slug} class="changelog-item">
+          <time datetime={entry.date}>{entry.date}</time>
+          <span class="changelog-body">
+            {entry.href ? (
+              <a href={`${base}${entry.href}`}>{entry.title}</a>
+            ) : (
+              <strong>{entry.title}</strong>
+            )}
+            <span class="changelog-summary"> - {entry.summary}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="meta">
+    Feed: <a href={`${base}/rss.xml`}><code>/rss.xml</code></a>
+  </p>
+</BaseLayout>
+
+<style>
+  .changelog-list {
+    list-style: none;
+    margin: 20px 0;
+    padding: 0;
+  }
+  .changelog-item {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line, #ddd);
+  }
+  .changelog-item time {
+    flex: 0 0 6.5em;
+    color: var(--muted, #666);
+    font-size: 14px;
+    padding-top: 2px;
+  }
+  .changelog-body {
+    flex: 1;
+  }
+  .changelog-summary {
+    color: var(--muted, #666);
+  }
+</style>

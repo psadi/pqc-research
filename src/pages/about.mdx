@@ -1,0 +1,47 @@
+---
+layout: ../layouts/BaseLayout.astro
+title: "About plus method - PQC - Readiness, Where We Are"
+description: "Who maintains PQC - Readiness, Where We Are, how to read it, the source method behind it, plus how to correct it."
+---
+
+# About plus method
+
+This page explains who runs the site, how its pages fit together, how claims are sourced plus checked, plus how to report a problem.
+
+## Who maintains this
+
+This site is maintained by Adithya PS as a personal side project. It collates post-quantum cryptography (PQC) sources in a vendor-neutral way, meaning it gathers plus links published material rather than selling a product. Read it as general information only, not compliance advice plus not a recommendation to buy any named product.
+
+## How to read this site
+
+Start with the [Industry Guide](/pqc-research/guide/), the main post covering what is happening, which algorithms to use, plus how to enable quantum-safe security at each layer. Use the [Evidence Analysis](/pqc-research/analysis/) for the receipts: a claim-by-claim fact check with verdicts plus records. Use [References](/pqc-research/references/) as the bibliography, where numbered sources for the guide plus the analysis sit on one page.
+
+For machines plus agents, start at [llms.txt](/pqc-research/llms.txt) plus [graph.json](/pqc-research/graph.json). A *tier* ranks evidence by trust (see Method below). A *CBOM* (Cryptography Bill of Materials) lists where a system uses cryptography. Site changes are listed on the [Changelog](/pqc-research/changelog/), also available as a Really Simple Syndication (RSS) feed.
+
+## Method
+
+Sources are ranked in tiers, highest trust first:
+
+1. Standards plus government sources: NIST (National Institute of Standards and Technology) standards plus statements, NSA (National Security Agency) plus CISA (Cybersecurity and Infrastructure Security Agency) guidance, IETF (Internet Engineering Task Force) standards, plus allied national cyber bodies.
+2. Company primary statements, such as a vendor describing its own rollout in its own words.
+3. Peer-reviewed or formal research. Preprints (papers shared before peer review) are always labelled as preprints.
+4. Reputable reporting, attributed as reported rather than verified fact.
+5. Videos plus social posts, for discovery only, never as sole support for a claim.
+
+A topic already covered gets updated in place. Bibliography numbers stay fixed once published, plus one source keeps one entry. Verdicts change only on tier 1 to tier 3 evidence. Headlines plus video titles never move a verdict alone. An automated agent re-checks primary sources weekly. Its updates must pass build, dedupe plus PDF gates before pushing live. Human corrections always win over automation.
+
+## AI assistance disclosure
+
+By Adithya PS. Compiled with AI agent assistance. Human reviewed 10 Dec 2026. Dated claims carry source dates in the text, so readers can tell what was true when.
+
+## Corrections
+
+The fastest route is an issue on GitHub. See [CONTRIBUTING.md](https://github.com/psadi/pqc-research/blob/main/CONTRIBUTING.md). A good correction names the page plus section, explains what is wrong or stale, plus links to a primary source that proves it.
+
+## Privacy plus analytics
+
+No analytics ship by default. If the maintainer sets the GA_MEASUREMENT_ID repository variable at build time, a consent banner appears on your first visit. Google Analytics 4 (GA4) tags load only after you click Accept, plus then report aggregate statistics (pages viewed, approximate region, device class). Declining stores your choice locally plus loads no analytics. When that variable is unset, no tracking scripts load plus no banner appears. There are no accounts, comments or forms here. Your browser cookie controls still apply. Details: [NOTICE](https://github.com/psadi/pqc-research/blob/main/NOTICE).
+
+## Licence
+
+Original writing is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). Site code is licensed under MIT. Everything else stays with its original authors, plus third-party rights sit in [NOTICE](https://github.com/psadi/pqc-research/blob/main/NOTICE).

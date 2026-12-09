@@ -17,6 +17,8 @@ verified, reported and debunked material - preserve those labels when quoting.
 - [References](https://psadi.github.io/pqc-research/references/): full grouped bibliography - guide keys [S1]-[S36] plus evidence-analysis keys [A1]-[A51] on one page, with direct original-source links. Duplicate URLs share one entry.
 - [Further reading collated from sister projects](https://psadi.github.io/pqc-research/references/#further-reading-collated-from-sister-projects): themed primary papers discovered via Awesome PQC (191-paper list mined, gap-filling entries only), Paper Signal daily hardware archive (Dec 2026 cards deduped to unique PQC-hardware papers), Antelope notes, Frontier Signal trackers plus vendor primaries, plus the Chhetri et al. survey - each credited to its original authors, deduped against the numbered bibliography.
 - [Knowledge Graph](https://psadi.github.io/pqc-research/graph/): interactive graph of concepts, algorithms, sources, events and verdicts with labelled why-edges. Drag, search, filter by type, click a node for detail and neighbours.
+- [About plus method](https://psadi.github.io/pqc-research/about/): who maintains the site, how to read the guide, evidence analysis plus references, source method, AI assistance disclosure, corrections, privacy plus licence.
+- [Changelog](https://psadi.github.io/pqc-research/changelog/): dated site changes, newest first - launches, source additions, jargon plus hygiene passes, stack upgrades plus mobile fixes. Same data as the RSS feed below.
 
 ## PDF editions (text-selectable)
 
@@ -29,6 +31,7 @@ verified, reported and debunked material - preserve those labels when quoting.
 - [Search index JSON](https://psadi.github.io/pqc-research/search-index.json): 76+ entries (page, heading title, section URL with anchor, excerpt) covering the guide, analysis, references and videos. Built for agent search.
 - [Sitemap](https://psadi.github.io/pqc-research/sitemap-index.xml)
 - [Knowledge graph JSON](https://psadi.github.io/pqc-research/graph.json): nodes (concepts, algorithms, sources, events, verdicts) plus labelled edges (breaks, replaces, standardised by, assessed, mitigated by). Start here for machine traversal of the whole site.
+- [Changelog RSS feed](https://psadi.github.io/pqc-research/rss.xml): RSS 2.0 feed built from the changelog entries - dated titles, summaries plus links to the changelog page.
 
 ## Raw Markdown sources (GitHub)
 
