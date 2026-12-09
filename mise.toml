@@ -4,6 +4,7 @@
 # Docs:   https://mise.jdx.dev
 [tools]
 node = "22"
+python = "3.13"
 opencode = "2.4.6"
 
 [env]
@@ -33,6 +34,10 @@ if grep -rn "—" src post-quantum-cryptography-analysis.md README.md pdf-source
 if grep -rn ", and " src/pages post-quantum-cryptography-analysis.md; then echo "FAIL: comma-and found"; exit 1; fi
 echo "check OK"
 """
+
+[tasks.desloppify]
+description = "Install desloppify and run a full local scan + status"
+run = "python -m pip install --quiet --upgrade 'desloppify[full]' && desloppify scan --path . && desloppify status"
 
 [tasks.versions]
 description = "Show pinned tool versions (node via mise, opencode via mise)"

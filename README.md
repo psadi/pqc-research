@@ -90,7 +90,7 @@ regenerates the PDF, and opens a **review pull request** (never pushes to
    Use a dedicated key with a spend limit. Never commit the key, paste it in
    chat/PRs, or store it as a plain variable (variables are visible).
 2. Optional: set an Actions **variable** `OPENCODE_MODEL`
-   (default `opencode-go/deepseek-v4.1-flash`).
+   (default `opencode-go/muse-ember-1.1-free`).
 
 **Running it:**
 
@@ -98,6 +98,11 @@ regenerates the PDF, and opens a **review pull request** (never pushes to
   paste a research brief (topic, sources to check, sections to update),
   optionally tick auto-merge.
 - Scheduled: Mondays 03:17 UTC with the default brief.
+- Code health: the Desloppify workflow (`.github/workflows/desloppify.yml`)
+  runs the mechanical CI profile on push/PR/weekly, uploads the scorecard,
+  and can enforce an objective-score gate via repo variable
+  `DESLOPPIFY_GATE=true` (threshold `DESLOPPIFY_MIN_OBJECTIVE`, default 75).
+  Local loop: `mise run desloppify`.
 
 **Safety:** the job runs with a 60-minute timeout, `persist-credentials: false`
 while the agent works (token is only attached afterwards to push its branch),
