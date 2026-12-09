@@ -39,7 +39,8 @@ remains welcome; canonical stays on Pages.
 
 **Id:** b4b1f32d-b733-41dd-b3bf-8a9e82c2d6f6
 **Type:** decision
-**Status:** active
+**Status:** superseded
+**Superseded by:** 350b0a06-be71-444b-adc3-abc2c30f314f
 **Evidence:** confirmed
 **Source:** maintainer choice, Dec 2026
 **Revisit when:** the audience or identity moves to GitLab, or a custom
