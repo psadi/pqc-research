@@ -1,0 +1,4 @@
+# PDF build dependencies (scripts/build-pdfs.py). System libraries also
+# needed on Linux: libpango plus fonts-dejavu-core (see mise.toml pdf task).
+weasyprint==70.0
+Markdown==3.11.4

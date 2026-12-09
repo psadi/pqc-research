@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build every PDF edition of the PQC research and copy them into public/.
+"""Build every PDF edition of the PQC research into public/ (site-served copies only).
 
 Editions:
   1. Industry Guide        pdf-source/pqc-industry-guide.html
@@ -7,12 +7,10 @@ Editions:
   3. Evidence Analysis     post-quantum-cryptography-analysis.md
                            (rendered from Markdown)
 
-Requirements: weasyprint, markdown (pip install weasyprint markdown)
+Requirements: requirements.txt (mise run pdf installs it).
 On CI runners also install libpango + fonts-dejavu-core (see workflow).
 """
 import pathlib
-import shutil
-
 import markdown
 from weasyprint import HTML
 
@@ -26,9 +24,8 @@ ANALYSIS_PDF = "post-quantum-cryptography-analysis.pdf"
 
 
 def build_from_html(source: pathlib.Path, out_name: str) -> pathlib.Path:
-    out = ROOT / out_name
+    out = PUBLIC / out_name
     HTML(filename=str(source)).write_pdf(str(out))
-    shutil.copyfile(out, PUBLIC / out_name)
     print(f"built {out_name} ({out.stat().st_size // 1024} KB)")
     return out
 
@@ -68,9 +65,8 @@ def build_analysis_pdf() -> pathlib.Path:
 <p style="color:#a8c6d4;margin:0">Claim-by-claim fact check of the December 2026 RSA scare, with primary sources.</p></div>
 {body_html}
 </body></html>"""
-    out = ROOT / ANALYSIS_PDF
+    out = PUBLIC / ANALYSIS_PDF
     HTML(string=doc).write_pdf(str(out))
-    shutil.copyfile(out, PUBLIC / ANALYSIS_PDF)
     print(f"built {ANALYSIS_PDF} ({out.stat().st_size // 1024} KB)")
     return out
 
@@ -79,4 +75,4 @@ if __name__ == "__main__":
     build_from_html(ROOT / "pdf-source" / "pqc-industry-guide.html", GUIDE_PDF)
     build_from_html(ROOT / "pdf-source" / "executive-brief.html", BRIEF_PDF)
     build_analysis_pdf()
-    print("All PDF editions built into repo root and public/.")
+    print("All PDF editions built into public/.")

@@ -180,10 +180,10 @@ jobs:
         continue-on-error: true
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libpango-1.0-0 libpangoft2-1.0-0 fonts-dejavu-core >/dev/null
-          python3 -m pip install --quiet weasyprint markdown
+          python3 -m pip install --quiet -r requirements.txt
           python3 scripts/build-pdfs.py
           for f in post-quantum-cryptography-industry-guide.pdf post-quantum-cryptography-executive-brief.pdf post-quantum-cryptography-analysis.pdf; do
-            echo "$f pages: $(pdfinfo "$f" 2>/dev/null | awk '/^Pages/{print $2}')"
+            echo "$f pages: $(pdfinfo "public/$f" 2>/dev/null | awk '/^Pages/{print $2}')"
           done
 
       - name: Commit changes directly to main
@@ -193,10 +193,10 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Avoid byte-only PDF churn: keep regenerated PDFs only when a PDF source changed this run
           if git diff --quiet -- pdf-source/pqc-industry-guide.html pdf-source/executive-brief.html post-quantum-cryptography-analysis.md; then
-            git checkout -- post-quantum-cryptography-industry-guide.pdf post-quantum-cryptography-executive-brief.pdf post-quantum-cryptography-analysis.pdf public/post-quantum-cryptography-industry-guide.pdf public/post-quantum-cryptography-executive-brief.pdf public/post-quantum-cryptography-analysis.pdf 2>/dev/null || true
+            git checkout -- public/post-quantum-cryptography-industry-guide.pdf public/post-quantum-cryptography-executive-brief.pdf public/post-quantum-cryptography-analysis.pdf 2>/dev/null || true
             echo "PDF sources unchanged - restored committed PDFs (no byte churn)."
           fi
-          git add src/pages src/components src/data scripts post-quantum-cryptography-analysis.md pdf-source README.md public/post-quantum-cryptography-industry-guide.pdf post-quantum-cryptography-industry-guide.pdf public/post-quantum-cryptography-executive-brief.pdf post-quantum-cryptography-executive-brief.pdf public/post-quantum-cryptography-analysis.pdf post-quantum-cryptography-analysis.pdf
+          git add src/pages src/components src/data scripts requirements.txt post-quantum-cryptography-analysis.md pdf-source README.md public/post-quantum-cryptography-industry-guide.pdf public/post-quantum-cryptography-executive-brief.pdf public/post-quantum-cryptography-analysis.pdf
           if git diff --cached --quiet; then
             echo "No content changes - nothing to commit."
             echo "has_changes=false" >> "$GITHUB_OUTPUT"

@@ -32,7 +32,7 @@ primary sources are welcome.
 - Run `python3 scripts/check-dedupe.py` plus `npm run build`. Both must
   pass. If you change guide content, mirror it in
   `pdf-source/pqc-industry-guide.html` plus run
-  `python3 scripts/build-pdfs.py`.
+  `mise run pdf`.
 - Style: English only. No em dash character (use a hyphen). No ", and" or
   "and, " constructions. Plain language first, jargon second.
 - Vendor-neutral: describe industry patterns. Name a product only as a

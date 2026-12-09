@@ -55,10 +55,10 @@ Content surfaces that must stay in sync:
   `src/pages/analysis.astro`. Shared components live in
   `src/components/`; shared build-time helpers live in `src/lib/`.
 - **PDF editions (3):** Industry Guide, Executive Brief, Evidence Analysis.
-  Built only by `python3 scripts/build-pdfs.py` from
+  Built only by `mise run pdf` (`scripts/build-pdfs.py`) from
   `pdf-source/pqc-industry-guide.html`, `pdf-source/executive-brief.html`,
   plus `post-quantum-cryptography-analysis.md`. Outputs land in the repo
-  root plus `public/`. Never hand-edit a PDF. If guide MDX changes, mirror
+  `public/` only. Never hand-edit a PDF. If guide MDX changes, mirror
   it in the guide PDF source. If a verdict or deadline changes, update the
   executive brief too. The analysis PDF rebuilds from Markdown alone.
 - **Machine-readability:** `public/llms.txt`, `public/robots.txt`,
@@ -293,7 +293,7 @@ mise install
 python3 scripts/content-index.py
 python3 scripts/check-dedupe.py
 npm run build
-python3 scripts/build-pdfs.py
+mise run pdf
 grep -rn $'\u2014' src post-quantum-cryptography-analysis.md README.md \
   pdf-source/ context/ spec.md AGENTS.md   # must print nothing
 grep -rn ", and " src/pages post-quantum-cryptography-analysis.md \
@@ -306,8 +306,7 @@ Notes:
 
 - The em dash grep uses a shell unicode escape so this file does not trip
   its own rule. Keep it that way.
-- `python3 scripts/build-pdfs.py` rebuilds all three PDF editions into
-  the repo root plus `public/`. Check page counts moved only when content
+- `mise run pdf` rebuilds all three PDF editions into `public/`. Check page counts moved only when content
   actually changed; byte-only PDF churn with no source change is a smell -
   investigate before committing it.
 - Regenerate the content index after edits
