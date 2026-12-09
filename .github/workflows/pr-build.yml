@@ -1,0 +1,33 @@
+# Build gate for pull requests (including Dependabot PRs).
+# Build plus dedupe only - deploying stays on push to main via pages.yml.
+name: PR build check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build MDX site
+        run: npm run build
+      - name: Dedupe gate
+        run: |
+          python3 scripts/content-index.py
+          python3 scripts/check-dedupe.py
