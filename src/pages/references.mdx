@@ -1,6 +1,6 @@
 ---
 layout: ../layouts/BaseLayout.astro
-title: "References - Post-Quantum Cryptography bibliography [S1]-[S28]"
+title: "References - Post-Quantum Cryptography bibliography [S1]-[S31] plus [A1]-[A51]"
 description: "Full bibliography for the PQC industry guide: NIST, NSA/CISA, IETF, company statements, vendor engineering sources, books and videos, with [S#] numbering matching in-text citations."
 ---
 
@@ -13,7 +13,14 @@ Full bibliography for the [Industry Guide](/pqc-research/guide/) and [Evidence A
 Direction first, details below. Numbers in brackets are the bibliography keys for each milestone.
 
 <div class="timeline">
-  <div class="tl-item"><span class="tl-date">2016</span><div><strong>NIST opens the PQC standardization contest</strong><p>Eight-year international evaluation begins. [S1]</p></div></div>
+  <div class="tl-item"><span class="tl-date">Dec 2016</span><div><strong>NIST opens the PQC standardization contest</strong><p>Formal call for proposals issued on 20 Dec 2016 after NISTIR 8105. [S1] [S29]</p></div></div>
+  <div class="tl-item"><span class="tl-date">Dec 2017</span><div><strong>Round 1: 69 candidates accepted</strong><p>82 submissions received by 30 Nov 2017; 69 complete and proper submissions enter round 1. [S29]</p></div></div>
+  <div class="tl-item"><span class="tl-date">Jan 2019</span><div><strong>Round 2: 26 candidates</strong><p>Second round narrows the field after first-round analysis. [S29]</p></div></div>
+  <div class="tl-item"><span class="tl-date">Jul 2020</span><div><strong>Round 3: 7 finalists plus 8 alternates</strong><p>Finalists include Kyber, Dilithium plus Falcon. Alternates include HQC, SIKE plus SPHINCS+. [S29]</p></div></div>
+  <div class="tl-item"><span class="tl-date">Oct 2020</span><div><strong><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf">SP 800-208 final</a></strong><p>LMS plus XMSS stateful hash-based signing recommended for firmware signing.</p></div></div>
+  <div class="tl-item"><span class="tl-date">Jul 2022</span><div><strong>First selections announced</strong><p>Kyber, Dilithium, Falcon plus SPHINCS+ chosen for standardization. Four KEMs (BIKE, Classic McEliece, HQC, SIKE) continue to round 4. [S30]</p></div></div>
+  <div class="tl-item"><span class="tl-date">Jul-Aug 2022</span><div><strong>SIKE broken classically</strong><p>Castryck plus Decru key-recovery attack breaks SIKEp434 in about an hour on one core. Candidate eliminated; selected algorithms unaffected. [S31]</p></div></div>
+  <div class="tl-item"><span class="tl-date">Aug 2023</span><div><strong>Draft FIPS 203/204/205 released</strong><p>Draft standards published for public comment on 24 Aug 2023. [S29]</p></div></div>
   <div class="tl-item"><span class="tl-date">Aug 2024</span><div><strong>FIPS 203, 204 plus 205 final</strong><p>ML-KEM, ML-DSA plus SLH-DSA become production standards. [S2]</p></div></div>
   <div class="tl-item"><span class="tl-date">Mar 2025</span><div><strong>HQC selected as backup KEM</strong><p>Code-based diversity alongside lattice ML-KEM. [S2]</p></div></div>
   <div class="tl-item"><span class="tl-date">Sep 2025</span><div><strong>KEM usage guidance final</strong><p>SP 800-227 sets combiner plus parameter rules. [S20]</p></div></div>
@@ -53,6 +60,10 @@ Direction first, details below. Numbers in brackets are the bibliography keys fo
 - **[S20] Transition playbooks:** successful-transition guide, Q-Day primer, NCSC timelines, SP 800-227, CSWP 39 - URLs in the PDF bibliography and analysis document.
 - **[S21] Fireship video.** [https://www.youtube.com/watch?v=_uakNjlJ718](https://www.youtube.com/watch?v=_uakNjlJ718)
 - **[S22]** [https://www.youtube.com/watch?v=ohywCdMic6w](https://www.youtube.com/watch?v=ohywCdMic6w) · **[S23]** [https://www.youtube.com/watch?v=161H4Poa1GQ](https://www.youtube.com/watch?v=161H4Poa1GQ) · **[S24]** [https://www.youtube.com/watch?v=vHDWIv-sAZo](https://www.youtube.com/watch?v=vHDWIv-sAZo) · **[S25]** [https://www.youtube.com/watch?v=UZVIo91NS-Q](https://www.youtube.com/watch?v=UZVIo91NS-Q) · **[S26]** [https://www.youtube.com/watch?v=20EcxhXnQjI](https://www.youtube.com/watch?v=20EcxhXnQjI) · **[S27]** [https://www.youtube.com/watch?v=lnSFpxkftuM](https://www.youtube.com/watch?v=lnSFpxkftuM) · **[S28]** [https://www.youtube.com/playlist?list=PLqATPiC_Bcl8ZGx_EAxQHq0PKa2ii6pNE](https://www.youtube.com/playlist?list=PLqATPiC_Bcl8ZGx_EAxQHq0PKa2ii6pNE)
+
+- **[S29] NIST PQC standardization timeline (CSRC).** [https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/workshops-and-timeline](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/workshops-and-timeline)
+- **[S30] NIST announces first four quantum-resistant algorithms (5 Jul 2022).** CRYSTALS-Kyber, CRYSTALS-Dilithium, FALCON plus SPHINCS+ selected for standardization, with BIKE, Classic McEliece, HQC plus SIKE advancing to round 4. [https://www.nist.gov/news-events/news/2022/07/nist-announces-first-four-quantum-resistant-cryptographic-algorithms](https://www.nist.gov/news-events/news/2022/07/nist-announces-first-four-quantum-resistant-cryptographic-algorithms)
+- **[S31] Castryck & Decru, An efficient key recovery attack on SIDH (ePrint 2022/975, Jul 2022).** Classical break of SIKE (about an hour on one core at level 1). [https://eprint.iacr.org/2022/975](https://eprint.iacr.org/2022/975)
 
 ## Evidence Analysis sources ([A#])
 
