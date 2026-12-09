@@ -169,7 +169,12 @@ Standing verdicts (change only on tier 1–3 evidence):
 - Search: header search button (`Ctrl K` / `⌘K`) opening an overlay over a
   build-time index at `/search-index.json` (headings, excerpts, videos).
 - Theme: light/dark toggle, system default, persisted in `localStorage`.
-- Favicon: `public/favicon.svg` (Graphite shield). Logo lockup reads
+- Favicon: `public/favicon.svg` (Graphite shield).
+- Licensing: original writing CC BY 4.0 (`LICENSE-CONTENT.md`), code MIT
+  (`LICENSE`), third-party material remains its authors' (`NOTICE` holds
+  attribution plus takedown contact). Analytics: optional GA4 injected
+  only when `PUBLIC_GA_MEASUREMENT_ID` is set at build time (repo variable
+  `GA_MEASUREMENT_ID`). Logo lockup reads
   "PQC - Readiness · Where We Are" and links home.
 - Machine-readability (for AI agents given only the URL): `sitemap-index.xml`
   (Astro sitemap), `robots.txt` allowing all crawlers including AI bots,

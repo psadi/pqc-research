@@ -114,6 +114,19 @@ only allow-listed content paths are committed, a failed `npm run build`
 blocks the PR, and a human reviews sources before merging. Until the secret
 exists the workflow fails fast with a setup message and changes nothing.
 
+## License and analytics
+
+- **Content:** CC BY 4.0 with attribution (`LICENSE-CONTENT.md`).
+- **Code:** MIT (`LICENSE`).
+- **Third-party sources:** remain the property of their authors. See
+  `NOTICE` for attribution policy plus takedown/correction contact. No
+  promise of immunity from host takedown rules is made or implied.
+- **Analytics (optional):** set repo variable `GA_MEASUREMENT_ID` to your
+  GA4 web stream ID (`G-XXXXXXXXXX`, from analytics.google.com → Admin →
+  Data streams) under Settings → Secrets and variables → Actions →
+  Variables. The Pages workflow passes it to the build as
+  `PUBLIC_GA_MEASUREMENT_ID`; unset means no analytics scripts ship.
+
 ## Maintenance
 
 - Rebuild all three PDF editions (guide, executive brief, evidence analysis)

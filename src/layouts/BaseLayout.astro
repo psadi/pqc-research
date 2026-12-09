@@ -12,6 +12,7 @@ const {
   headings = [],
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const pathname = Astro.url.pathname.replace(base, '') || '/';
 const navLinks = [
@@ -56,6 +57,17 @@ const jsonLd = {
     <link rel="alternate" type="text/markdown" title="Evidence analysis (raw Markdown)" href="https://raw.githubusercontent.com/psadi/pqc-research/main/post-quantum-cryptography-analysis.md" />
     <link rel="alternate" type="application/json" title="Search index (JSON)" href={`${base}/search-index.json`} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {gaId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', gaId);
+        </script>
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="shortcut icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <script is:inline>
@@ -222,6 +234,7 @@ const jsonLd = {
       #toTop.show { display: grid; }
       footer { border-top: 1px solid var(--line); }
       footer .inner { max-width: none; padding: 20px 24px 34px; color: var(--muted); font-size: 14px; }
+      .license-line { margin: 10px 0 0; font-size: 13px; }
       .social-row { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
       .social-row a { display: inline-flex; align-items: center; gap: 8px; color: var(--link); text-decoration: none; font-weight: 600; }
       .social-row a:hover { text-decoration: underline; }
@@ -375,6 +388,11 @@ const jsonLd = {
       <div class="inner">
         Vendor-neutral research blog. RSA-2048 has not been publicly broken as of December 2026; migration to NIST PQC standards is a 2030–2035 programme.
         Every claim links to its primary source — see the guide bibliography.
+        <p class="license-line">
+          © 2026 Adithya PS. Original writing <a href="https://github.com/psadi/pqc-research/blob/main/LICENSE-CONTENT.md" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> ·
+          code <a href="https://github.com/psadi/pqc-research/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> ·
+          third-party sources remain theirs (<a href="https://github.com/psadi/pqc-research/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a>).
+        </p>
         <div class="social-row">
           <a href="https://github.com/psadi" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (psadi)">
             <span class="soc-icon"><Icon name="github" size={19} /></span> github.com/psadi

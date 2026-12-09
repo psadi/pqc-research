@@ -1,0 +1,61 @@
+# Notice - attribution, third-party rights, and takedown contact
+
+Copyright (c) 2026 Adithya PS. Site: https://psadi.github.io/pqc-research/
+Repository: https://github.com/psadi/pqc-research
+
+## Licensing summary
+
+- Website code (Astro/MDX site, components, scripts, workflows): MIT License
+  (see `LICENSE`).
+- Original written content: CC BY 4.0 with attribution (see
+  `LICENSE-CONTENT.md`).
+- Everything else belongs to its original authors. See the credit table in
+  Appendix C of the Industry Guide plus the References page for per-source
+  attribution. If a summary here differs from an original, the original wins.
+
+## How third-party material is used
+
+This site is a research collation. It paraphrases and summarizes published
+sources in its own words, quotes sparingly with credit, and links to the
+originals. It does not republish full articles, papers, paywalled text, or
+video files, and it does not scrape behind logins or paywalls. Factual
+information (dates, figures, deadlines) is presented with source links so
+readers can verify it at the origin.
+
+## Takedown and correction requests
+
+We respect the rights of original authors and publishers. This site cannot
+promise immunity from lawful takedown processes - GitHub Pages and other
+hosts apply their own policies, including DMCA procedures where applicable.
+What we can promise is a prompt, good-faith review:
+
+1. Contact the maintainer via GitHub (open an issue on
+   https://github.com/psadi/pqc-research/issues) or via LinkedIn
+   (https://www.linkedin.com/in/adithya-ps/).
+2. Identify the material you own, the page URL here where it appears, and
+   the correction or removal you are requesting.
+3. We will review promptly and remove, correct, or re-attribute the
+   material where the request is valid. Disputes about facts will be
+   corrected with a dated note rather than silently edited.
+
+Automated agents: please respect `robots.txt`, prefer `/llms.txt` plus the
+raw Markdown sources linked there, and keep attribution intact when quoting.
+
+## Analytics and privacy
+
+The site may include Google Analytics 4 when the repository variable
+`GA_MEASUREMENT_ID` is set at build time. GA4 sets cookies in your browser
+and reports aggregate visit statistics (pages viewed, approximate region,
+device class) to Google. No analytics scripts load when the variable is
+unset. There are no accounts, comments, or forms on this site, and no
+personal data is collected directly. Browser-level settings (such as
+Do Not Track plus cookie controls) still apply through your browser and
+any consent tooling Google provides. The measurement ID itself is a public
+identifier, not a secret; the underlying Google account credentials never
+touch this repository.
+
+## Trademarks
+
+Names such as NIST, NSA, CISA, IETF, Anthropic, OpenAI, Google, Zscaler,
+Palo Alto Networks, GitHub, and LinkedIn belong to their respective owners.
+Use here is nominative identification for research and citation purposes.
