@@ -39,12 +39,7 @@ def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
 
-    page_files = {
-        "Home": ROOT / "src/pages/index.mdx",
-        "Industry Guide": ROOT / "src/pages/guide.mdx",
-        "Evidence Analysis": ROOT / "post-quantum-cryptography-analysis.md",
-        "References": ROOT / "src/pages/references.mdx",
-    }
+    page_files = {name: ROOT / path for name, _route, path in helpers.PAGES}
     heading_text_pages: dict[str, list[str]] = collections.defaultdict(list)
     for page, path in page_files.items():
         headings = helpers.headings_of(path)

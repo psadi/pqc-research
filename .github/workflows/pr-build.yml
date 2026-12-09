@@ -29,6 +29,8 @@ jobs:
         run: npm run build
       - name: Astro type check
         run: npx astro check
+      - name: Smoke checks
+        run: python3 scripts/check-smoke.py
       - name: Dedupe gate
         run: |
           python3 scripts/content-index.py

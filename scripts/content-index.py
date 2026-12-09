@@ -17,15 +17,18 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+# Single page registry shared with the Astro build (src/data/pages.json):
+# nav links, search index, this indexer plus the dedupe checker all read it.
 PAGES = [
-    ("Home", "/", "src/pages/index.mdx"),
-    ("Industry Guide", "/guide/", "src/pages/guide.mdx"),
-    ("Evidence Analysis", "/analysis/", "post-quantum-cryptography-analysis.md"),
-    ("References", "/references/", "src/pages/references.mdx"),
-    ("Knowledge Graph", "/graph/", "src/pages/graph.astro"),
+    (e["page"], e["route"], e["path"])
+    for e in json.loads((ROOT / "src/data/pages.json").read_text(encoding="utf-8"))
+    if e.get("page") and e.get("path")
 ]
 
 
+# Parity port of src/lib/headings.ts (cleanHeadingText + createSlugifier).
+# The checker runs offline in Python, so the regex chain is mirrored here -
+# keep the two implementations in sync when either changes.
 def clean_heading(text: str) -> str:
     text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
@@ -34,7 +37,7 @@ def clean_heading(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def slugifier_factory():
+def create_slugifier():
     seen = {}
 
     def slugify(text: str) -> str:
@@ -51,7 +54,7 @@ def slugifier_factory():
 def headings_of(path: pathlib.Path):
     if not path.exists():
         return []
-    slugify = slugifier_factory()
+    slugify = create_slugifier()
     out = []
     for line in path.read_text(encoding="utf-8").splitlines():
         m = re.match(r"^(#{1,3})\s+(.+?)\s*$", line)
@@ -65,10 +68,27 @@ def references_of(path: pathlib.Path):
     if not path.exists():
         return []
     text = path.read_text(encoding="utf-8")
+    # Entry headers open with a bold marker (**[S22] ...). Plain
+    # cross-references ("Same source as [S12]"), timeline citations
+    # plus the frontmatter range carry no leading **, so they do not
+    # start entries. Finding markers anywhere in the text also
+    # catches packed entries mid-line (S22-S28 share one bullet),
+    # which the old line-start anchor missed.
+    markers = list(re.finditer(r"\*\*\[((?:S|A)\d+)\]", text))
     items = []
-    for m in re.finditer(r"^-\s+\*\*\[((?:S|A)\d+)\]\s*(.*?)(?=^\-\s+\*\*\[|\Z)", text, flags=re.M | re.S):
-        body = re.sub(r"\s+", " ", m.group(2)).strip()
-        urls = re.findall(r"https?://[^\s)]+", body)
+    for i, m in enumerate(markers):
+        start = m.end()
+        end = markers[i + 1].start() if i + 1 < len(markers) else len(text)
+        # Stop at the next heading or line-start bold bullet (for
+        # example the unkeyed Further reading list after [A51]),
+        # matching the old parser boundary for non-packed entries.
+        boundary = re.search(r"(?m)^(?:#{1,3}\s|-\s+\*\*\[)", text[start:end])
+        if boundary:
+            end = start + boundary.start()
+        body = re.sub(r"\s+", " ", text[start:end]).strip()
+        # Exclude ] so a Markdown link [url](url) yields the URL
+        # itself (twice) instead of one merged url](url token.
+        urls = re.findall(r"https?://[^\s)\]]+", body)
         items.append({"key": m.group(1), "title": body[:120], "urls": urls})
     return items
 
