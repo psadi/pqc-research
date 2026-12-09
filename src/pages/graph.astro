@@ -66,15 +66,16 @@ for e in g["edges"]:
         <button type="button" class="chip" data-type={key}>{label}</button>
       ))}
     </div>
-    <div class="gzoom">
-      <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
-      <button type="button" id="zoomFit" aria-label="Reset view">Reset</button>
-      <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
-    </div>
   </div>
 
   <div class="graph-layout">
     <div class="graph-stage">
+      <div class="graph-tools" role="group" aria-label="Graph view controls">
+        <button type="button" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+        <button type="button" id="zoomFit" title="Center view" aria-label="Center view"><Icon name="target" size={18} /></button>
+        <button type="button" id="fsBtn" title="Fullscreen" aria-label="Fullscreen"><Icon name="expand" size={18} /></button>
+      </div>
       <svg id="graphSvg" viewBox="0 0 900 560" role="img" aria-label="Interactive knowledge graph diagram">
         <g id="viewport">
           <g id="edges"></g>
@@ -111,7 +112,12 @@ for e in g["edges"]:
     .gzoom { display: inline-flex; gap: 6px; margin-left: auto; }
     .gzoom button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; min-width: 40px; min-height: 40px; font: inherit; font-weight: 700; cursor: pointer; }
     .graph-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
-    .graph-stage { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); padding: 10px; }
+    .graph-stage { position: relative; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); padding: 10px; }
+    .graph-tools { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; z-index: 5; }
+    .graph-tools button { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 20px; font-weight: 700; cursor: pointer; display: grid; place-items: center; box-shadow: var(--shadow); }
+    .graph-tools button:hover { background: var(--soft); }
+    .graph-stage:fullscreen { background: var(--surface); padding: 18px; overflow: auto; }
+    .graph-stage:fullscreen #graphSvg { height: calc(100vh - 130px); }
     .graph-svg, #graphSvg { width: 100%; height: auto; aspect-ratio: 900 / 560; touch-action: none; cursor: grab; }
     #graphSvg:active { cursor: grabbing; }
     .graph-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 8px 6px 2px; font-size: 12.5px; color: var(--muted); }
@@ -129,7 +135,9 @@ for e in g["edges"]:
     .graph-details .rel { color: var(--muted); font-style: italic; }
     #edges line { stroke: var(--line); stroke-width: 1.4; }
     #edges line.hot { stroke: #4353ff; stroke-width: 2.2; }
-    #edges line.dim, #nodes g.dim, #edgeLabels text.dim { opacity: .12; }
+    #edges line.dim { opacity: .22; }
+    #nodes g.dim { opacity: .45; }
+    #edgeLabels text.dim { opacity: .15; }
     #edgeLabels text { font-size: 10.5px; fill: var(--blue); font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; pointer-events: none; text-anchor: middle; opacity: 0; }
     #edgeLabels text.hot { opacity: 1; }
     #nodes g { cursor: pointer; }
@@ -366,6 +374,12 @@ for e in g["edges"]:
       if (zi) zi.addEventListener('click', function () { zoom(1.25); });
       if (zo) zo.addEventListener('click', function () { zoom(0.8); });
       if (zf) zf.addEventListener('click', function () { view = { x: 0, y: 0, k: 1 }; applyView(); });
+      var fsBtn = document.getElementById('fsBtn');
+      var stageEl = document.querySelector('.graph-stage');
+      if (fsBtn && stageEl) fsBtn.addEventListener('click', function () {
+        if (document.fullscreenElement) { document.exitFullscreen(); }
+        else if (stageEl.requestFullscreen) { stageEl.requestFullscreen(); }
+      });
 
       var activeType = 'all';
       document.querySelectorAll('.chip').forEach(function (btn) {
@@ -374,11 +388,11 @@ for e in g["edges"]:
           btn.classList.add('active');
           activeType = btn.getAttribute('data-type');
           nodes.forEach(function (n) {
-            n.el.style.opacity = (activeType === 'all' || n.type === activeType) ? '' : '0.12';
+            n.el.style.opacity = (activeType === 'all' || n.type === activeType) ? '' : '0.28';
           });
           edges.forEach(function (e) {
             var ok = activeType === 'all' || e.s.type === activeType || e.t.type === activeType;
-            e.line.style.opacity = ok ? '' : '0.08';
+            e.line.style.opacity = ok ? '' : '0.18';
           });
         });
       });
