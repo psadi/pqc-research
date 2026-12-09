@@ -186,19 +186,19 @@
            brand plus actions (Download, GitHub, Theme icon), row 2 is one
            horizontally scrollable strip with Search first plus labelled
            section links. Actions never scroll away. */
-        .site-header .inner { gap: 6px; padding: 8px clamp(10px, 3vw, 18px); }
-        .brand { order: 1; min-width: 0; gap: clamp(6px, 2vw, 10px); }
+        .site-header .inner { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "brand dl gh theme" "nav nav nav nav"; gap: 6px clamp(6px, 2vw, 10px); padding: 8px clamp(10px, 3vw, 18px); }
+        .brand { grid-area: brand; min-width: 0; gap: clamp(6px, 2vw, 10px); }
         .brand .mark { width: clamp(30px, 8vw, 38px); height: clamp(30px, 8vw, 38px); border-radius: 8px; flex: 0 0 auto; }
         .brand-text { font-size: clamp(16px, 4.6vw, 20px); min-width: 0; }
-        .brand-sub { font-size: clamp(7px, 2.1vw, 9.5px); letter-spacing: clamp(.08em, .6vw, .24em); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .brand-sub { font-size: clamp(7px, 2.1vw, 9.5px); letter-spacing: .12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .dl-btn { padding: 7px 9px; }
         .gh-btn { padding: 7px 8px; }
         .theme-btn { padding: 7px 9px; }
-        .site-header .dl-wrap { order: 2; margin-left: auto; }
-        .site-header .dl-wrap + .dl-wrap { order: 3; margin-left: 0; }
-        .theme-btn { order: 4; }
+        .site-header .dl-wrap { grid-area: dl; }
+        .site-header .dl-wrap + .dl-wrap { grid-area: gh; }
+        .theme-btn { grid-area: theme; }
         .theme-lbl { display: none; }
-        nav { order: 5; width: 100%; margin-left: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+        nav { grid-area: nav; min-width: 0; margin-left: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
         nav::-webkit-scrollbar { display: none; }
         nav a.topnav { flex: 0 0 auto; justify-content: center; min-height: 44px; padding: 8px 12px; }
         nav .search-btn { order: -1; flex: 0 0 138px; min-width: 0; min-height: 44px; }
