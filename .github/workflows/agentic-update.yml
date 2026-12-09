@@ -7,7 +7,7 @@
 #                       Use a dedicated key with a spend limit; never commit it,
 #                       never paste it into code, PR bodies, or logs.
 # Optional repository variable:
-#   OPENCODE_MODEL    — e.g. opencode-go/deepseek-v4.1-flash (default below).
+#   OPENCODE_MODEL    — e.g. opencode-go/muse-ember-1.1-free (default below).
 #
 # Triggers: manually (Actions tab > Run workflow, with a research brief) or
 # weekly on Mondays 03:17 UTC.
@@ -22,7 +22,7 @@ on:
         required: false
         default: "Research the latest post-quantum cryptography developments since the last update: NIST standards and deprecation timelines, NSA/CISA deadlines, IETF protocol work (TLS/IPsec/SSH), browser/cloud/vendor PQC rollouts, and any notable attacks or claims. Update the guide and evidence analysis only where a primary or credible source supports a change, with new references linked and numbered."
       model:
-        description: "OpenCode model (provider/model). Defaults to the OPENCODE_MODEL variable or opencode-go/deepseek-v4.1-flash."
+        description: "OpenCode model (provider/model). Defaults to the OPENCODE_MODEL variable or opencode-go/muse-ember-1.1-free."
         required: false
         default: ""
       auto_merge:
@@ -45,8 +45,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      MODEL: ${{ inputs.model || vars.OPENCODE_MODEL || 'opencode-go/deepseek-v4.1-flash' }}
-      FALLBACK_MODEL: ${{ vars.OPENCODE_FALLBACK_MODEL || 'opencode-go/muse-ember-1.1-free' }}
+      MODEL: ${{ inputs.model || vars.OPENCODE_MODEL || 'opencode-go/muse-ember-1.1-free' }}
+      FALLBACK_MODEL: ${{ vars.OPENCODE_FALLBACK_MODEL }}
       BRIEF_INPUT: ${{ inputs.brief }}
     steps:
       - name: Checkout (no persisted credentials during agent run)

@@ -1,7 +1,8 @@
 node_modules/
 dist/
 .astro/
-.desloppify/
+.desloppify/*
+!.desloppify/config.json
 .content-index.json
 
 __pycache__/

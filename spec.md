@@ -120,7 +120,7 @@ Standing verdicts (change only on tier 1–3 evidence):
   secrets. The key is scoped to the agent step, with a spend limit set by
   the owner in the OpenCode console.
 - Model: `OPENCODE_MODEL` variable, default
-  `opencode-go/deepseek-v4.1-flash`. Tool versions (Node, OpenCode) are
+  `opencode-go/muse-ember-1.1-free`. Tool versions (Node, OpenCode) are
   pinned in `mise.toml` and installed in CI via `jdx/mise-action`.
 - Blast radius: the agent runs with `persist-credentials: false`; the
   workflow token is attached only afterwards to push one branch named
@@ -129,7 +129,9 @@ Standing verdicts (change only on tier 1–3 evidence):
   `npm run build` passes, content dedupe check passes (no duplicate
   headings, bibliography keys/URLs, or graph nodes - see
   `scripts/check-dedupe.py`, fed by `scripts/content-index.py`), PDF
-  regenerated, allow-listed paths only.
+  regenerated, allow-listed paths only. Desloppify CI
+  (`.github/workflows/desloppify.yml`, mechanical profile) runs on push/PR
+  and gates on the objective score when `DESLOPPIFY_GATE=true`.
 - Output: one pull request with the agent summary, changed-file list, and a
   reviewer checklist. Auto-merge only when the dispatch input is set and
   repository settings allow it.
