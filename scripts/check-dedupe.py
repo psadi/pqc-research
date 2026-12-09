@@ -78,6 +78,19 @@ def main() -> int:
         if len(uniq) > 1:
             errors.append(f"References: source URL reused under multiple keys {uniq}: {url}")
 
+    # llms.txt carries human-maintained bibliography ranges; keep them
+    # pinned to the real key maxima so the ranges cannot drift silently.
+    def _key_num(key: str) -> int:
+        digits = "".join(ch for ch in key if ch.isdigit())
+        return int(digits) if digits else 0
+
+    max_s = max((_key_num(r["key"]) for r in refs if r["key"].startswith("S")), default=0)
+    max_a = max((_key_num(r["key"]) for r in refs if r["key"].startswith("A")), default=0)
+    llms_text = (ROOT / "public/llms.txt").read_text(encoding="utf-8")
+    for want in (f"[S1]-[S{max_s}]", f"[A1]-[A{max_a}]"):
+        if want not in llms_text:
+            errors.append(f"llms.txt: bibliography range '{want}' missing or stale")
+
     graph_path = ROOT / "src/data/graph.json"
     if graph_path.exists():
         graph = json.loads(graph_path.read_text(encoding="utf-8"))
