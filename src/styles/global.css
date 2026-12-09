@@ -186,11 +186,11 @@
            brand plus actions (Download, GitHub, Theme icon), row 2 is one
            horizontally scrollable strip with Search first plus labelled
            section links. Actions never scroll away. */
-        .site-header .inner { gap: 6px; padding: 8px 12px; }
-        .brand { order: 1; min-width: 0; gap: 8px; }
-        .brand .mark { width: 32px; height: 32px; border-radius: 8px; flex: 0 0 auto; }
-        .brand-text { min-width: 0; }
-        .brand-sub { font-size: 8px; letter-spacing: .14em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .site-header .inner { gap: 6px; padding: 8px clamp(10px, 3vw, 18px); }
+        .brand { order: 1; min-width: 0; gap: clamp(6px, 2vw, 10px); }
+        .brand .mark { width: clamp(30px, 8vw, 38px); height: clamp(30px, 8vw, 38px); border-radius: 8px; flex: 0 0 auto; }
+        .brand-text { font-size: clamp(16px, 4.6vw, 20px); min-width: 0; }
+        .brand-sub { font-size: clamp(7px, 2.1vw, 9.5px); letter-spacing: clamp(.08em, .6vw, .24em); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .dl-btn { padding: 7px 9px; }
         .gh-btn { padding: 7px 8px; }
         .theme-btn { padding: 7px 9px; }
@@ -209,8 +209,6 @@
         body { font-size: 16px; }
         nav a { padding: 8px 10px; }
         .dl-menu { position: fixed; left: 12px; right: 12px; top: 118px; width: auto; }
-        .brand-text { font-size: 18px; }
-        .brand-sub { font-size: 8.5px; letter-spacing: .18em; }
         .site-header .inner { padding: 10px 12px; gap: 8px 10px; }
         .fig { overflow-x: auto; }
         .fig svg { min-width: 540px; }
