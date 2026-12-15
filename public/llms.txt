@@ -6,7 +6,7 @@
 
 Agents scraping this site: prefer the Markdown sources and search index below
 over HTML scraping. Every factual claim in the guide carries a numbered
-citation [S1]-[S28] resolved on the References page. Verdicts distinguish
+citation [S1]-[S39] resolved on the References page. Verdicts distinguish
 verified, reported and debunked material - preserve those labels when quoting.
 
 ## Primary pages
@@ -14,7 +14,7 @@ verified, reported and debunked material - preserve those labels when quoting.
 - [Home](https://psadi.github.io/pqc-research/): landing page with entry points to the guide, evidence analysis, videos and PDFs.
 - [Industry Guide](https://psadi.github.io/pqc-research/guide/): main post - developments, algorithms, layer stack, handshake sizes, enablement steps, network operations, myths vs facts, annotated videos, appendices with rollout checklists, terms and attribution.
 - [Evidence Analysis](https://psadi.github.io/pqc-research/analysis/): claim-by-claim fact check - RSA factoring records (RSA-250/260/896), quantum resource estimates (Gidney 2019/2025), Anthropic/OpenAI December 2026 findings, the harness-claim post-mortem, attack record (Salt Typhoon, implementation CVEs).
-- [References](https://psadi.github.io/pqc-research/references/): full grouped bibliography - guide keys [S1]-[S36] plus evidence-analysis keys [A1]-[A51] on one page, with direct original-source links. Duplicate URLs share one entry.
+- [References](https://psadi.github.io/pqc-research/references/): full grouped bibliography - guide keys [S1]-[S39] plus evidence-analysis keys [A1]-[A51] on one page, with direct original-source links. Duplicate URLs share one entry.
 - [Further reading collated from sister projects](https://psadi.github.io/pqc-research/references/#further-reading-collated-from-sister-projects): themed primary papers discovered via Awesome PQC (191-paper list mined, gap-filling entries only), Paper Signal daily hardware archive (Dec 2026 cards deduped to unique PQC-hardware papers), Antelope notes, Frontier Signal trackers plus vendor primaries, plus the Chhetri et al. survey - each credited to its original authors, deduped against the numbered bibliography.
 - [Knowledge Graph](https://psadi.github.io/pqc-research/graph/): interactive graph of concepts, algorithms, sources, events and verdicts with labelled why-edges. Drag, search, filter by type, click a node for detail and neighbours.
 - [About plus method](https://psadi.github.io/pqc-research/about/): who maintains the site, how to read the guide, evidence analysis plus references, source method, AI assistance disclosure, corrections, privacy plus licence.
@@ -52,4 +52,4 @@ verified, reported and debunked material - preserve those labels when quoting.
 ## Citation guidance
 
 Cite the original sources linked from the References page, not this index.
-Bibliography numbering: [S1]-[S36] matches the Industry Guide; [A1]-[A51] covers evidence-analysis-only sources on the same References page.
+Bibliography numbering: [S1]-[S39] matches the Industry Guide; [A1]-[A51] covers evidence-analysis-only sources on the same References page.

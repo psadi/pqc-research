@@ -44,7 +44,7 @@ NIST finalised the first three PQC standards in August 2024 after an eight-year 
 
 ### December 2026: an acceleration, not a break
 
-- **30 Nov 2026 - Anthropic lattice research.** A theoretical quantum algorithm for certain structured-lattice problems (a family of grid-like maths problems; ML-KEM and ML-DSA build on module versions of them) behind ML-KEM/ML-DSA. Independent review (Cryptography Incident Review Group, CIRG) assessed it as impractical at standard sizes - "galactic" scale, far beyond breaking RSA/ECC with a quantum machine. Nothing is broken; no vulnerability advisory has been issued and nothing needs patching [S6][S7].
+- **30 Nov 2026 - Anthropic lattice research.** A theoretical quantum algorithm for certain structured-lattice problems (a family of grid-like maths problems; ML-KEM and ML-DSA build on module versions of them) behind ML-KEM/ML-DSA. Independent review (Cryptography Incident Review Group, CIRG) assessed it as impractical at standard sizes - "galactic" scale, far beyond breaking RSA/ECC with a quantum machine. Nothing is broken; no vulnerability advisory has been issued and nothing needs patching [S6][S7]. On 1 Dec 2026 the UK National Cyber Security Centre (NCSC) reached the same assessment for ML-KEM plus ML-DSA. NCSC advice was unchanged [A11].
 - **2 Dec 2026 - US government + industry.** Office of the National Cyber Director (ONCD)/NSA/CISA said frontier AI had disclosed discoveries affecting *some* current cryptography, assessed **no immediate and widespread threat**, and urged an expedited upgrade. NSA told National Security Systems to "immediately accelerate" toward CNSA 2.0 (Commercial National Security Algorithm). Nine technology companies jointly supported faster migration the same day [S8][S9][S10].
 - **3 Dec 2026 - NIST.** "Remains confident" in the PQC standards; will soon release a revised, more aggressive deprecation timeline; prioritise high-risk systems now [S11].
 - **5 & 8 Dec 2026 - AI-lab findings and restrictions.** Anthropic and OpenAI reported separate, still-undisclosed weaknesses in some internet cryptography, unrelated to the lattice papers and not an immediate public threat. Anthropic then barred using Claude to develop new ways to break widely used cryptography [S12][S13]. The widely repeated "harness" version of this story conflates that ban with Anthropic's same-day guidance to remove stale instructions from agent harnesses - see the companion analysis for the full evidence trail.
@@ -92,9 +92,10 @@ Cryptography is not one product. It sits in apps, connections, networks, identit
 
 ### Layer 2 - Transport (TLS, QUIC, SSH)
 
-- **TLS 1.3 hybrid is standardised** ([RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html)) X25519MLKEM768 is the default starting point; ML-KEM-1024 where CNSA 2.0 applies [S3][S17]. QUIC inherits TLS 1.3 key exchange, so the same groups apply.
+- **TLS 1.3 hybrid is standardised** ([RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html), Aug 2026). RFC 10024 defines three hybrid groups: X25519MLKEM768, SecP256r1MLKEM768 plus SecP384r1MLKEM1024. X25519MLKEM768 is the default starting point. Pure ML-KEM-1024 profiles follow CNSA 2.0 rules where that regime applies [S3][S17]. QUIC inherits TLS 1.3 key exchange, so the same groups apply.
+- **Pure ML-KEM TLS is not final yet.** NCSC guidance dated 15 Oct 2026 lists MLKEM768 as an acceptable pure profile in current libraries. The IETF (Internet Engineering Task Force) pure-PQC RFC is still pending [S37].
 - **SSH:** use hybrid key exchange builds (ML-KEM hybrids are the common deployment pattern); inventory old servers that only offer classical groups.
-- **Kill TLS 1.0–1.2-only paths** for sensitive traffic: they cannot negotiate PQC hybrids and force downgrades.
+- **Kill TLS 1.0–1.2-only paths** for sensitive traffic: they cannot negotiate PQC hybrids and force downgrades. NCSC states that only TLS 1.3 supports PQC [S37].
 
 ### Layer 3 - Network and VPN
 
@@ -107,6 +108,7 @@ Cryptography is not one product. It sits in apps, connections, networks, identit
 
 - Start with PKI (public-key infrastructure: certificates, CAs, keys): inventory every certificate, CA hierarchy, HSM (hardware security module) partition, signing key (your CBOM - crypto bill of materials: the inventory you are building in this paragraph). Roots live longest: start dual-stack hierarchies now (classical plus PQC versions run side by side, starting with classical plus [ML-DSA](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf)), with SLH-DSA reserved for roots/firmware anchors.
 - Expect bigger chains: an ML-DSA-65 signature is ~3.3 KB. Test handshake size limits, token size limits, HSM firmware support before issuing at scale.
+- **TLS authentication lags key exchange.** PQC authentication standards for TLS are still in development. NCSC guidance dated 15 Oct 2026 advises continuing ECDSA plus RSA certificates until PQC authentication standards finalise [S37].
 - Remember the regional split (Appendix A): some authorities accept pure PQC, others want hybrid signatures during transition, US national security systems (NSS) want pure CNSA profiles. Document the regime per system [S14][S18].
 
 ### Layer 5 - Operating system and kernel
@@ -135,13 +137,13 @@ PQC's practical surprise is size. A classical X25519 key share is **32 bytes**. 
 
 ## 6. How to enable PQC in products (practical steps)
 
-1. **See what you have.** Build the inventory from three angles at once: code/config scan (libraries, certificates, keys), network observation (what algorithms are actually negotiated on the wire), vendor attestations. Record: system, owner, algorithm + parameters, library/version, data lifetime, update path. This is your CBOM [S5][S14][S16]. Inventory tooling such as Wiz PQC Readiness is one vendor example of continuous discovery [S36].
+1. **See what you have.** Build the inventory from three angles at once: code/config scan (libraries, certificates, keys), network observation (what algorithms are actually negotiated on the wire), vendor attestations. Record: system, owner, algorithm + parameters, library/version, data lifetime, update path. This is your CBOM [S5][S14][S16]. Inventory tooling such as Wiz PQC Readiness is one vendor example of continuous discovery [S36]. Joint vendor-readiness questions from the Australian Signals Directorate (ASD) plus CISA plus NSA (last reviewed 5 Nov 2026) give a structured procurement checklist [S39].
 2. **Pick the defaults.** TLS 1.3 + X25519MLKEM768 (or ML-KEM-1024 for CNSA regimes); [ML-DSA-65](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf) signatures for general certs; [SLH-DSA](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.205.pdf) or LMS/XMSS for roots/firmware; AES-256/SHA-384+ where long-term margin is cheap. Write them into standards and procurement [S17][S18].
 3. **Upgrade the crypto plumbing.** Current validated libraries and language stacks first; then load balancers, API gateways, VPN gateways, SSH servers, HSM firmware. Keep a fallback that is hybrid, never classical-only, for sensitive paths.
 4. **Protect the outer tunnel too.** IPsec PPK now; WireGuard PSK on site-to-site; plan ML-KEM IKEv2 when standardised products arrive [S4][S15].
 5. **Re-wrap stored secrets.** Database/backup wrapping keys and long-lived key material: re-encrypt/wrap with hybrid or quantum-safe import paths; schedule the rest by data lifetime [S5].
 6. **Test like it matters.** Handshake sizes and fragmentation, latency under load, certificate-chain limits in every client (browsers, mobile, embedded, OT gateways), downgrade resistance, logging. Most failures are compatibility, not maths.
-7. **Make swapping routine.** Externalise algorithm choice into configuration; support negotiation with downgrade protection; rehearse a rotation (e.g., ML-KEM → HQC, ML-DSA → FN-DSA for a service) before you need it. Agility you have not rehearsed is agility you do not have [S6][S20].
+7. **Make swapping routine.** Externalise algorithm choice into configuration; support negotiation with downgrade protection; rehearse a rotation (e.g., ML-KEM → HQC, ML-DSA → FN-DSA for a service) before you need it. Agility you have not rehearsed is agility you do not have [S6][S20]. On 3 Dec 2026 NCSC described agility as a spectrum rather than a binary property. Incremental improvements count [S38].
 
 ## 7. Network security operations for the PQC era
 
@@ -165,7 +167,7 @@ PQC's practical surprise is size. A classical X25519 key share is **32 bytes**. 
 | **Product / app teams** | TLS 1.3 hybrid by default; ML-DSA-ready certs/tokens; re-wrap stored keys by data lifetime; load-test bigger handshakes/chains. |
 | **PKI / IAM** | Dual-stack CA design; HSM firmware roadmap; SLH-DSA/LMS for roots and release signing. |
 | **OT / IoT / hardware** | Register every fixed-root device; fund updates or replacement; gateway-wrap what cannot be updated, with audited gateways. |
-| **Procurement / vendors** | Dated PQC commitments, enabled (not merely "supported") hybrids, CBOMs on delivery, notification of crypto changes, FIPS validation evidence. |
+| **Procurement / vendors** | Dated PQC commitments, enabled (not merely "supported") hybrids, CBOMs on delivery, notification of crypto changes, FIPS validation evidence. Joint ASD/CISA/NSA vendor questions (last reviewed 5 Nov 2026) [S39]. |
 
 ## 9. Myths vs. facts
 
@@ -276,7 +278,7 @@ Sizes from FIPS 203/204/205 parameter tables [S2][S14].
 
 | Protocol | Status | Enable now |
 |---|---|---|
-| TLS 1.3 / QUIC | **Standardised** - RFC 10024 hybrids (Aug 2026) | X25519MLKEM768 default; ML-KEM-1024 where CNSA applies; TLS 1.3 only for sensitive paths [S3] |
+| TLS 1.3 / QUIC | **Standardised** - RFC 10024 hybrids (Aug 2026) | X25519MLKEM768 default; SecP256r1MLKEM768 plus SecP384r1MLKEM1024 also standardised; pure MLKEM768 pending final IETF RFC; ML-KEM-1024 where CNSA applies; TLS 1.3 only for sensitive paths [S3][S37] |
 | IPsec / IKEv2 | **Interim standard** - PPK RFC 8784; ML-KEM IKEv2 in progress | PPK on branch/site tunnels now; plan ML-KEM IKEv2 products next [S15] |
 | SSH | **Deployed** - hybrid key exchange in current implementations | Upgrade servers/clients; inventory classical-only hosts |
 | X.509 / PKI | **Algorithms final** - ML-DSA in FIPS 204; LAMPS (IETF certificate working group) profiles advancing [S14] | Dual-stack CAs; test chain sizes/HSMs; SLH-DSA/LMS roots |
@@ -356,6 +358,11 @@ This guide is a synthesis written in its own words from the referred materials c
 | KEM | Key encapsulation mechanism. The ML-KEM style way to agree a secret without Diffie-Hellman exchange. |
 | ClientHello / MTU | The TLS opening message / largest single Ethernet packet (usually 1500 bytes). Hybrid key shares can exceed it, so the message fragments across packets. |
 | NIST | National Institute of Standards and Technology, the US standards body behind FIPS 203 plus FIPS 204 plus FIPS 205. |
+| NCSC | National Cyber Security Centre (UK). UK guidance on PQC migration timelines plus TLS profiles. |
+| CISA | Cybersecurity and Infrastructure Security Agency (US). Federal guidance plus inventory support for PQC migration. |
+| NSA | National Security Agency (US). CNSA 2.0 suite plus NSS transition guidance. |
+| ASD | Australian Signals Directorate (Australia). Australian guidance on PQC migration plus vendor readiness. |
+| ECDSA | Elliptic Curve Digital Signature Algorithm. Classical signature algorithm used in certificates today. |
 | TLS | Transport Layer Security, the protocol used to secure web traffic plus many VPN connections. |
 | PKI | Public-key infrastructure means certificates, certificate authorities (CAs), plus signing keys. |
 | FIPS | Federal Information Processing Standard: the NIST publications that made ML-KEM/ML-DSA/SLH-DSA official standards. |
@@ -392,6 +399,6 @@ Trademarks belong to their owners. This guide paraphrases and synthesises the re
 
 ## Sources and further reading
 
-All numbered references cited in this guide ([S1]-[S36]) plus every evidence-analysis source ([A1]-[A51]) live on their own page: [References](/pqc-research/references/). Keep that tab open when fact-checking any claim here - verdicts, deadlines plus figures each trace to the numbered source cited beside them. Grouped further reading collated from sister projects (migration plus governance, protocols, implementation plus hardware, sector deployments, vendor primaries, surveys) ends that page: [Further reading collated from sister projects](/pqc-research/references/#further-reading-collated-from-sister-projects).
+All numbered references cited in this guide ([S1]-[S39]) plus every evidence-analysis source ([A1]-[A51]) live on their own page: [References](/pqc-research/references/). Keep that tab open when fact-checking any claim here - verdicts, deadlines plus figures each trace to the numbered source cited beside them. Grouped further reading collated from sister projects (migration plus governance, protocols, implementation plus hardware, sector deployments, vendor primaries, surveys) ends that page: [Further reading collated from sister projects](/pqc-research/references/#further-reading-collated-from-sister-projects).
 
 Companion evidence analysis (RSA-break claims, harness claim, factoring records, attack record): [Evidence Analysis](/pqc-research/analysis/). This guide is general information, not compliance advice; confirm deadlines and algorithm profiles against [S17][S18] for your sector and region.
