@@ -47,8 +47,9 @@ directly to `main`. Guardrails: `AGENTS.md`. Decisions history: `context/`.
 
 - Schedule: Mondays 03:17 UTC. Manual: Actions → Run workflow with a brief.
 - Setup: secret `OPENCODE_API_KEY` (dedicated key, spend limit, never committed).
-- Optional: variable `OPENCODE_MODEL` (default `opencode-go/muse-ember-1.1-free`),
-  secret `FIRECRAWL_API_KEY` (CI-only, capped credit budget).
+- Optional: variable `OPENCODE_MODEL` (default `opencode/deepseek-v4.1-flash-free`,
+  free OpenCode provider model; keyless), `OPENCODE_FALLBACK_MODEL` for the one-retry
+  fallback, secret `FIRECRAWL_API_KEY` (CI-only, capped credit budget).
 - Safety: no credentials during research, allow-listed paths only, failed
   gates block the push.
 - Code health: Desloppify runs locally only (`mise run desloppify`), never in CI.

@@ -123,7 +123,8 @@ Standing verdicts (change only on tier 1–3 evidence):
   secrets. The key is scoped to the agent step, with a spend limit set by
   the owner in the OpenCode console.
 - Model: `OPENCODE_MODEL` variable, default
-  `opencode-go/muse-ember-1.1-free` (free model). Tool versions (Node,
+  `opencode/deepseek-v4.1-flash-free` (free OpenCode provider model,
+  keyless; `OPENCODE_FALLBACK_MODEL` optional one-retry fallback). Tool versions (Node,
   OpenCode, Python) are pinned in `mise.toml` and installed in CI via
   `jdx/mise-action`. Firecrawl runs in CI only: the workflow generates an
   `opencode.json` MCP server (`mcp.firecrawl.dev/v2/mcp`, API-key Bearer

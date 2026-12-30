@@ -9,7 +9,9 @@
 #                       Use a dedicated key with a spend limit; never commit it,
 #                       never paste it into code, PR bodies, or logs.
 # Optional repository variable:
-#   OPENCODE_MODEL    — e.g. opencode-go/muse-ember-1.1-free (default below).
+#   OPENCODE_MODEL    — default opencode/deepseek-v4.1-flash-free (free OpenCode
+#                       provider, keyless). Paid opencode-go models use the key.
+#   OPENCODE_FALLBACK_MODEL — optional retry model, e.g. opencode/hy4-flash-free.
 # Kill switch (audit C6): set repository variable AGENT_ENABLED to "false"
 # to skip the agent job entirely (no agent run, no commit, no push).
 #
@@ -26,7 +28,7 @@ on:
         required: false
         default: "Using Firecrawl only when needed (credit budget: at most 8 calls this run), look up the latest PQC news, feeds, articles and PDFs from major cybersecurity organizations - NIST, CISA, NSA, IETF and peer standards bodies. Orchestrate the update yourself: read .content-index.json and the knowledge graph first, update existing sections, sources and graph nodes in place, avoid duplicate content, and keep the knowledge base current across all PQC areas (standards, protocols, deployments, deadlines, attacks, implementations), not only RSA factoring, which is one thread among many. Do basic web research with built-in tools first; spend Firecrawl credits only on targeted scrapes built-ins cannot handle."
       model:
-        description: "OpenCode model (provider/model). Defaults to the OPENCODE_MODEL variable or opencode-go/muse-ember-1.1-free."
+        description: "OpenCode model (provider/model). Defaults to the OPENCODE_MODEL variable or opencode/deepseek-v4.1-flash-free."
         required: false
         default: ""
   schedule:
@@ -53,7 +55,7 @@ jobs:
       contents: write
       actions: write
     env:
-      MODEL: ${{ inputs.model || vars.OPENCODE_MODEL || 'opencode-go/muse-ember-1.1-free' }}
+      MODEL: ${{ inputs.model || vars.OPENCODE_MODEL || 'opencode/deepseek-v4.1-flash-free' }}
       FALLBACK_MODEL: ${{ vars.OPENCODE_FALLBACK_MODEL }}
       BRIEF_INPUT: ${{ inputs.brief }}
     steps:
@@ -82,11 +84,18 @@ jobs:
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
         run: |
-          if [ -z "$OPENCODE_API_KEY" ]; then
-            echo "::error::OPENCODE_API_KEY secret is not set. Add it under Settings > Secrets and variables > Actions (value: your OpenCode Go API key from https://opencode.ai/console). Do not commit the key anywhere."
-            exit 1
-          fi
-          echo "OpenCode secret present. Model: $MODEL"
+          case "$MODEL" in
+            opencode/*)
+              echo "Free OpenCode provider model (keyless). Model: $MODEL"
+              ;;
+            *)
+              if [ -z "$OPENCODE_API_KEY" ]; then
+                echo "::error::OPENCODE_API_KEY secret is not set. Add it under Settings > Secrets and variables > Actions (value: your OpenCode Go API key from https://opencode.ai/console). Do not commit the key anywhere."
+                exit 1
+              fi
+              echo "OpenCode secret present. Model: $MODEL"
+              ;;
+          esac
 
       - name: Verify pinned tool versions (mise)
         run: |
@@ -153,12 +162,23 @@ jobs:
             echo "8. Run python3 scripts/content-index.py and python3 scripts/check-dedupe.py. Fix every dedupe failure before finishing."
             echo "9. WEB RESEARCH (credit-frugal, CI only): built-in websearch/webfetch are the DEFAULT for basic research - prefer direct webfetch of known primary-source URLs (NIST, CISA, IETF) and use websearch sparingly. A Firecrawl MCP server (opencode.json, generated in CI) may be available as tools.firecrawl.* - use it ONLY when needed: JS-heavy pages, bulk scrape of known primary URLs, site-map discovery, or when built-in fetch fails. Budget: at most 8 Firecrawl calls per run (the monthly pool is only 1025 credits), check .firecrawl/ cache before re-fetching, never crawl whole sites, never scrape the same URL twice in one run, and make every call earn an update or a verified non-change in AGENT_SUMMARY.md. Auth or credit errors are terminal for Firecrawl: stop, fall back to built-ins, note it in the summary. Orchestrate the whole update yourself: content index first, dedupe check last, knowledge graph updated with any new concept/source/verdict. Never print API keys."
           } > .agentic-prompt.txt
+          # Free OpenCode provider models (opencode/*) are keyless. Unset the
+          # Go API key for those runs so the CLI does not try to use it as an
+          # OpenCode Console credential; paid opencode-go models keep the key.
+          run_model() {
+            local model="$1"; shift
+            if [[ "$model" == opencode/* ]]; then
+              env -u OPENCODE_API_KEY opencode run --standalone --auto --model "$model" "$@"
+            else
+              opencode run --standalone --auto --model "$model" "$@"
+            fi
+          }
           set +e
-          opencode run --standalone --auto --model "$MODEL" --title "Agentic PQC content update" --file brief.txt "$(cat .agentic-prompt.txt)"
+          run_model "$MODEL" --title "Agentic PQC content update" --file brief.txt "$(cat .agentic-prompt.txt)"
           code=$?
           if [ $code -ne 0 ] && [ -n "$FALLBACK_MODEL" ] && [ "$FALLBACK_MODEL" != "$MODEL" ]; then
-            echo "::warning::Primary model $MODEL failed (exit $code). Retrying once with fallback model $FALLBACK_MODEL (for example after a Go monthly limit)."
-            opencode run --standalone --auto --model "$FALLBACK_MODEL" --title "Agentic PQC content update (fallback)" --file brief.txt "$(cat .agentic-prompt.txt)"
+            echo "::warning::Primary model $MODEL failed (exit $code). Retrying once with fallback model $FALLBACK_MODEL (for example after a model rotation or limit)."
+            run_model "$FALLBACK_MODEL" --title "Agentic PQC content update (fallback)" --file brief.txt "$(cat .agentic-prompt.txt)"
             code=$?
           fi
           exit $code

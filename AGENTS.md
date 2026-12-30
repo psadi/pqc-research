@@ -255,10 +255,12 @@ already exists". Rules:
 
 ## Model and tool discipline
 
-- Default CI model is the free model
-  (`opencode-go/muse-ember-1.1-free`, overridable via the `OPENCODE_MODEL`
-  repo variable). Never silently switch models mid-run. Record the model
-  actually used in `AGENT_SUMMARY.md`.
+- Default CI model is the free OpenCode provider model
+  (`opencode/deepseek-v4.1-flash-free`, keyless, overridable via the
+  `OPENCODE_MODEL` repo variable; `OPENCODE_FALLBACK_MODEL` supplies the
+  one-retry fallback). Free model IDs rotate - check the live catalog
+  before pinning a new default. Never silently switch models mid-run.
+  Record the model actually used in `AGENT_SUMMARY.md`.
 - Tool versions come from `mise.toml` (Node 22, OpenCode 2.4.6, Python
   3.13). Never install global npm/pip tools ad hoc in CI beyond what the
   workflow already declares (Firecrawl MCP needs no local install).
