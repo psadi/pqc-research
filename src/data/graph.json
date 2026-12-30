@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2026-12-30",
   "description": "Knowledge graph for PQC - Issues, Readiness (psadi.github.io/pqc-research). Nodes are concepts, algorithms, sources, events and verdicts. Edges are labelled with the relationship (the why) between them. Every node links to the guide section or source that substantiates it.",
   "nodes": [
     {
@@ -115,6 +115,13 @@
       "desc": "Standardised hybrid groups X25519MLKEM768 plus SecP256r1MLKEM768 plus SecP384r1MLKEM1024 for TLS 1.3 plus QUIC, finalised Aug 2026 [S3]. Pure MLKEM768 pending final RFC [S37]."
     },
     {
+      "id": "compositemldsa",
+      "label": "Composite ML-DSA (RFC 10073)",
+      "type": "concept",
+      "url": "/pqc-research/guide/#layer-4---identity-and-pki",
+      "desc": "Hybrid signature algorithms combining ML-DSA with classical RSA, ECDSA, Ed25519 or Ed448 in one X.509 certificate signature (RFC 10073, Nov 2026), with signed-message conventions in RFC 10082 [S40][S41]. TLS 1.3 authentication code points entered working-group last call on 21 Dec 2026 [S43]."
+    },
+    {
       "id": "ipsec",
       "label": "IPsec / IKEv2",
       "type": "concept",
@@ -189,7 +196,7 @@
       "label": "IETF",
       "type": "source",
       "url": "/pqc-research/references/",
-      "desc": "Protocol standardisation: RFC 10024 hybrid TLS, RFC 8784 IKEv2 PPK, RFC 9980 OpenPGP PQC."
+      "desc": "Protocol standardisation: RFC 10024 hybrid TLS, RFC 8784 IKEv2 PPK, RFC 9980 OpenPGP PQC, RFC 10073 plus RFC 10082 Composite ML-DSA. TLS composite ML-DSA draft in working-group last call and pure ML-KEM plus ML-DSA TLS drafts in RFC Editor queue [S43][S44]."
     },
     {
       "id": "anthropic",
@@ -281,6 +288,13 @@
       "type": "event",
       "url": "/pqc-research/guide/#c1-terms-used-in-this-guide",
       "desc": "NIST candidate broken classically in about an hour on a laptop. Lesson: candidates need public scrutiny before deployment."
+    },
+    {
+      "id": "mceliece2026",
+      "label": "BSI Classic McEliece advisory (2026)",
+      "type": "event",
+      "url": "/pqc-research/guide/#3-the-new-algorithms-in-plain-words",
+      "desc": "BSI TR-02102-1 v2026-01 (23 Jan 2026) reported 2026 cryptanalysis progress against Classic McEliece and advised against new developments, while noting no practical attack on recommended parameter sets [S45]."
     },
     {
       "id": "verdict",
@@ -474,6 +488,21 @@
       "label": "standardised RFC 8784"
     },
     {
+      "source": "ietf",
+      "target": "compositemldsa",
+      "label": "standardised RFC 10073 plus RFC 10082"
+    },
+    {
+      "source": "hybrid",
+      "target": "compositemldsa",
+      "label": "extended to signatures"
+    },
+    {
+      "source": "mldsa",
+      "target": "compositemldsa",
+      "label": "combined with classical algorithms in"
+    },
+    {
       "source": "ppk",
       "target": "ipsec",
       "label": "protects IKEv2 today"
@@ -552,6 +581,16 @@
       "source": "sike",
       "target": "pqc",
       "label": "lesson: scrutiny before deployment"
+    },
+    {
+      "source": "sike",
+      "target": "mceliece2026",
+      "label": "earlier candidate-break precedent"
+    },
+    {
+      "source": "mceliece2026",
+      "target": "hqc",
+      "label": "leaves HQC as code-based backup"
     },
     {
       "source": "zscaler",

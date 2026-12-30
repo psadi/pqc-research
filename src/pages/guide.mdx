@@ -40,7 +40,7 @@ What is happening, which new algorithms to use, how to enable quantum-safe secur
 
 ### Standards are finished; deployment is the bottleneck
 
-NIST finalised the first three PQC standards in August 2024 after an eight-year international contest [S1][S2]. Since then the centre of gravity has moved from maths papers to plumbing: the IETF (Internet Engineering Task Force) finalised hybrid TLS key exchange (RFC 10024, Aug 2026), browsers and operating systems have been turning hybrid post-quantum TLS on by default, cloud providers are rolling it through load balancers, browsers, and internal networks [S3][S4][S5]. In plain terms: **your endpoints and major websites are probably already negotiating post-quantum handshakes (the opening exchange that agrees session keys) today**, whether your security stack shows it or not. F5 Labs measured web PQC adoption in its 2025 State of PQC on the Web report [S35].
+NIST finalised the first three PQC standards in August 2024 after an eight-year international contest [S1][S2]. Since then the centre of gravity has moved from maths papers to plumbing: the IETF (Internet Engineering Task Force) finalised hybrid TLS key exchange in Request for Comments (RFC) 10024 (Aug 2026), browsers and operating systems have been turning hybrid post-quantum TLS on by default, cloud providers are rolling it through load balancers, browsers, and internal networks [S3][S4][S5]. In plain terms: **your endpoints and major websites are probably already negotiating post-quantum handshakes (the opening exchange that agrees session keys) today**, whether your security stack shows it or not. F5 Labs measured web PQC adoption in its 2025 State of PQC on the Web report [S35].
 
 ### December 2026: an acceleration, not a break
 
@@ -71,6 +71,8 @@ One major cloud provider publicly pulled its own PQC completion target forward t
 
 **Hybrid means belt and braces:** run the proven classical method *and* ML-KEM together, combine both secrets. An attacker must break both. This is the recommended transition mode for TLS/VPN key exchange almost everywhere - with one exception: US National Security Systems under CNSA 2.0 specify pure ML-KEM-1024 profiles, so check which regime applies to each system (Appendix A) [S17][S18].
 
+**Candidate scrutiny is not limited to lattice maths.** In Technical Guideline TR-02102-1 (version 2026-01, 23 Jan 2026), Germany's Federal Office for Information Security (BSI) reported significant 2026 cryptanalysis progress against Classic McEliece, a code-based NIST round-4 candidate, and advised against using it for new developments while noting no practical attack on the parameter sets in its guideline. NIST did not select Classic McEliece for standardisation; HQC remains its code-based backup [S45].
+
 <Callout title="PQC is not “quantum cryptography”">
   PQC is ordinary software maths running on today's computers. Quantum key distribution (QKD) uses special optical hardware and dedicated links; agencies such as NSA do not recommend it for national security systems until its limits are overcome. You will deploy PQC with software updates, not fibre [S1][S14].
 </Callout>
@@ -93,7 +95,7 @@ Cryptography is not one product. It sits in apps, connections, networks, identit
 ### Layer 2 - Transport (TLS, QUIC, SSH)
 
 - **TLS 1.3 hybrid is standardised** ([RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html), Aug 2026). RFC 10024 defines three hybrid groups: X25519MLKEM768, SecP256r1MLKEM768 plus SecP384r1MLKEM1024. X25519MLKEM768 is the default starting point. Pure ML-KEM-1024 profiles follow CNSA 2.0 rules where that regime applies [S3][S17]. QUIC inherits TLS 1.3 key exchange, so the same groups apply.
-- **Pure ML-KEM TLS is not final yet.** NCSC guidance dated 15 Oct 2026 lists MLKEM768 as an acceptable pure profile in current libraries. The IETF (Internet Engineering Task Force) pure-PQC RFC is still pending [S37].
+- **Pure ML-KEM TLS is not final yet.** NCSC guidance dated 15 Oct 2026 lists MLKEM768 as an acceptable pure profile in current libraries. The IETF (Internet Engineering Task Force) pure-PQC RFC is still pending: as of 30 Dec 2026 both the pure ML-KEM and pure ML-DSA TLS drafts sat in the RFC Editor queue [S37][S44].
 - **SSH:** use hybrid key exchange builds (ML-KEM hybrids are the common deployment pattern); inventory old servers that only offer classical groups.
 - **Kill TLS 1.0–1.2-only paths** for sensitive traffic: they cannot negotiate PQC hybrids and force downgrades. NCSC states that only TLS 1.3 supports PQC [S37].
 
@@ -107,8 +109,9 @@ Cryptography is not one product. It sits in apps, connections, networks, identit
 ### Layer 4 - Identity and PKI
 
 - Start with PKI (public-key infrastructure: certificates, CAs, keys): inventory every certificate, CA hierarchy, HSM (hardware security module) partition, signing key (your CBOM - crypto bill of materials: the inventory you are building in this paragraph). Roots live longest: start dual-stack hierarchies now (classical plus PQC versions run side by side, starting with classical plus [ML-DSA](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf)), with SLH-DSA reserved for roots/firmware anchors.
+- **Hybrid signatures are standardised for certificates and signed messages.** RFC 10073 (Nov 2026) defines Composite ML-DSA: a single signature algorithm combining ML-DSA with a classical RSA or elliptic-curve signature for X.509 certificates. RFC 10082 (Nov 2026) applies the same algorithms to signed data in the Cryptographic Message Syntax (CMS) used by email and document signing. This gives a bridge for regimes that ask for hybrid signatures, while TLS authentication still needs its own profiles and standardisation [S37][S40][S41].
 - Expect bigger chains: an ML-DSA-65 signature is ~3.3 KB. Test handshake size limits, token size limits, HSM firmware support before issuing at scale.
-- **TLS authentication lags key exchange.** PQC authentication standards for TLS are still in development. NCSC guidance dated 15 Oct 2026 advises continuing ECDSA plus RSA certificates until PQC authentication standards finalise [S37].
+- **TLS authentication lags key exchange.** PQC authentication standards for TLS are still in development. On 21 Dec 2026 the IETF TLS working group placed draft-ietf-tls-composite-mldsa-01 (Use of Composite ML-DSA in TLS 1.3) into its working-group last call, the final review step before publication. The draft defines 16 TLS signature scheme identifiers, restricts RSA-PKCS1-v1_5-based composites to certificate signatures, and bars their use in TLS 1.2. It is an Internet-Draft, not a final RFC. NCSC guidance dated 15 Oct 2026 still advises continuing ECDSA plus RSA certificates until PQC authentication standards finalise [S37][S43].
 - Remember the regional split (Appendix A): some authorities accept pure PQC, others want hybrid signatures during transition, US national security systems (NSS) want pure CNSA profiles. Document the regime per system [S14][S18].
 
 ### Layer 5 - Operating system and kernel
@@ -278,11 +281,11 @@ Sizes from FIPS 203/204/205 parameter tables [S2][S14].
 
 | Protocol | Status | Enable now |
 |---|---|---|
-| TLS 1.3 / QUIC | **Standardised** - RFC 10024 hybrids (Aug 2026) | X25519MLKEM768 default; SecP256r1MLKEM768 plus SecP384r1MLKEM1024 also standardised; pure MLKEM768 pending final IETF RFC; ML-KEM-1024 where CNSA applies; TLS 1.3 only for sensitive paths [S3][S37] |
+| TLS 1.3 / QUIC | **Key exchange standardised** - RFC 10024 hybrids (Aug 2026); authentication drafts in progress | X25519MLKEM768 default; SecP256r1MLKEM768 plus SecP384r1MLKEM1024 also standardised; pure MLKEM768 pending final IETF RFC; composite ML-DSA TLS in working-group last call (21 Dec 2026); ML-KEM-1024 where CNSA applies; TLS 1.3 only for sensitive paths [S3][S37][S43][S44] |
 | IPsec / IKEv2 | **Interim standard** - PPK RFC 8784; ML-KEM IKEv2 in progress | PPK on branch/site tunnels now; plan ML-KEM IKEv2 products next [S15] |
 | SSH | **Deployed** - hybrid key exchange in current implementations | Upgrade servers/clients; inventory classical-only hosts |
-| X.509 / PKI | **Algorithms final** - ML-DSA in FIPS 204; LAMPS (IETF certificate working group) profiles advancing [S14] | Dual-stack CAs; test chain sizes/HSMs; SLH-DSA/LMS roots |
-| OpenPGP / S/MIME | **Profiles emerging** - e.g. RFC 9980 (OpenPGP) | Pilot; do not promise quantum-safe messaging until endpoints support it |
+| X.509 / PKI | **Algorithms final** - ML-DSA in FIPS 204; Composite ML-DSA profile RFC 10073 (Nov 2026); LAMPS (IETF certificate working group) profiles advancing [S14][S40] | Dual-stack CAs; test chain sizes/HSMs; SLH-DSA/LMS roots |
+| OpenPGP / S/MIME | **Profiles emerging** - RFC 9980 (OpenPGP); Composite ML-DSA in CMS RFC 10082 (Nov 2026) [S19][S41] | Pilot; do not promise quantum-safe messaging until endpoints support it |
 | Secure boot / firmware | **Final (hash-based)** - SP 800-208 LMS/XMSS; SLH-DSA FIPS 205 | Sign releases with hash-based schemes; ensure field update path |
 
 ### A3. Regional regimes differ - document yours per system
@@ -358,6 +361,8 @@ This guide is a synthesis written in its own words from the referred materials c
 | KEM | Key encapsulation mechanism. The ML-KEM style way to agree a secret without Diffie-Hellman exchange. |
 | ClientHello / MTU | The TLS opening message / largest single Ethernet packet (usually 1500 bytes). Hybrid key shares can exceed it, so the message fragments across packets. |
 | NIST | National Institute of Standards and Technology, the US standards body behind FIPS 203 plus FIPS 204 plus FIPS 205. |
+| BSI | Federal Office for Information Security (Germany), publisher of TR-02102-1 cryptographic guidance. |
+| RFC | Request for Comments, the numbered IETF standards and specification series. |
 | NCSC | National Cyber Security Centre (UK). UK guidance on PQC migration timelines plus TLS profiles. |
 | CISA | Cybersecurity and Infrastructure Security Agency (US). Federal guidance plus inventory support for PQC migration. |
 | NSA | National Security Agency (US). CNSA 2.0 suite plus NSS transition guidance. |
@@ -388,7 +393,8 @@ This guide is a synthesis written in its own words from the referred materials c
 | Palo Alto Networks Cyberpedia + Unit 42 | NIST PQC standards explainer, global policy comparison, readiness checklists | [paloaltonetworks.in/cyberpedia](https://www.paloaltonetworks.in/cyberpedia/pqc-standards) |
 | NCSC, CSA, AWS, NVISO, F5 Labs, Wiz | Tier-1 timelines plus enterprise migration research plus adoption data plus inventory tooling examples (vendor items labelled, generalised in prose) | [References](/pqc-research/references/) |
 | Sister projects (Awesome PQC, Paper Signal, Antelope PQC Research, Chhetri et al. survey) | Discovery provenance for Further reading entries in References - original papers plus notes remain their authors work, linked per entry | [Further reading](/pqc-research/references/#further-reading-collated-from-sister-projects) |
-| ✓ IETF RFC authors/editors | RFC 10024 hybrid TLS, RFC 8784 IKEv2 PPK, RFC 9980 OpenPGP PQC | [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc10024) |
+| ✓ IETF RFC authors/editors | RFC 10024 hybrid TLS, RFC 8784 IKEv2 PPK, RFC 9980 OpenPGP PQC, RFC 10073 plus RFC 10082 Composite ML-DSA, draft-ietf-tls-composite-mldsa-01 | [rfc-editor.org](https://www.rfc-editor.org/rfc/rfc10024) |
+| ✓ BSI (Germany) | TR-02102-1 version 2026-01, Classic McEliece cryptanalysis note | [BSI TR-02102-1](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.html) |
 | ✓ Cryptography Incident Review Group (CIRG) | Expert assessment of Anthropic lattice results (30 Nov 2026) | [cirg.org/statements/1](https://cirg.org/statements/1/) |
 | ✓ Craig Gidney (Google Quantum AI) | RSA-2048 quantum resource estimates (2019 journal version, 2025 preprint) | [arXiv 2505.15917](https://arxiv.org/abs/2505.15917) |
 | Stephen Weis; Eric Lu | Classical factoring records RSA-896 (Sep 2026) plus RSA-260 (Sep 2026) | [saweis.net](https://saweis.net/posts/rsa-896.html) |
@@ -399,6 +405,6 @@ Trademarks belong to their owners. This guide paraphrases and synthesises the re
 
 ## Sources and further reading
 
-All numbered references cited in this guide ([S1]-[S39]) plus every evidence-analysis source ([A1]-[A51]) live on their own page: [References](/pqc-research/references/). Keep that tab open when fact-checking any claim here - verdicts, deadlines plus figures each trace to the numbered source cited beside them. Grouped further reading collated from sister projects (migration plus governance, protocols, implementation plus hardware, sector deployments, vendor primaries, surveys) ends that page: [Further reading collated from sister projects](/pqc-research/references/#further-reading-collated-from-sister-projects).
+All numbered references cited in this guide ([S1]-[S45]) plus every evidence-analysis source ([A1]-[A51]) live on their own page: [References](/pqc-research/references/). Keep that tab open when fact-checking any claim here - verdicts, deadlines plus figures each trace to the numbered source cited beside them. Grouped further reading collated from sister projects (migration plus governance, protocols, implementation plus hardware, sector deployments, vendor primaries, surveys) ends that page: [Further reading collated from sister projects](/pqc-research/references/#further-reading-collated-from-sister-projects).
 
 Companion evidence analysis (RSA-break claims, harness claim, factoring records, attack record): [Evidence Analysis](/pqc-research/analysis/). This guide is general information, not compliance advice; confirm deadlines and algorithm profiles against [S17][S18] for your sector and region.

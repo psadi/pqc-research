@@ -13,7 +13,7 @@ Migration target: 2030-2035.
 |---|---|
 | [Industry Guide](https://psadi.github.io/pqc-research/guide/) | Plain-language guide: algorithms, layers, rollout checklists, annotated videos |
 | [Evidence Analysis](https://psadi.github.io/pqc-research/analysis/) | Claim-by-claim fact check: verified vs reported vs debunked |
-| [References](https://psadi.github.io/pqc-research/references/) | Timeline plus full bibliography ([S1]-[S36], [A1]-[A51]) |
+| [References](https://psadi.github.io/pqc-research/references/) | Timeline plus full bibliography ([S1]-[S45], [A1]-[A51]) |
 | [Knowledge Graph](https://psadi.github.io/pqc-research/graph/) | Concepts plus sources as traversable data (`/graph.json`) |
 | [PDF editions](https://psadi.github.io/pqc-research/) | Industry Guide, Executive Brief, Evidence Analysis (Download menu) |
 
