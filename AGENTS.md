@@ -40,20 +40,26 @@ gates pass (no merge-request gate).
 
 **Research focus:** all of PQC (standards, protocols, PKI plus signatures,
 deployments, deadlines, implementation flaws, hardware) plus crypto-agility
-plus the quantum threat to cryptography. RSA factoring is one worked-example
-thread (the Evidence Analysis), never the headline lens for a run: do not let
-RSA stories crowd out standards, protocol, or deployment news, in either
-direction.
+plus the quantum threat to cryptography. The site is a one-stop industry hub:
+fundamentals (`/learn/`), role playbooks (`/roles/` for engineers, security,
+network, infrastructure plus leadership), the Industry Guide, plus the source
+ecosystem. RSA factoring is one worked-example thread (the Evidence Analysis),
+never the headline lens for a run or the home page: do not let RSA stories
+crowd out standards, protocol, or deployment news, in either direction.
 
 Content surfaces that must stay in sync:
 
 - **Web (Astro + MDX):** `src/pages/index.mdx` (home),
   `src/pages/guide.mdx` (main post), `src/pages/references.mdx`
   (bibliography), `src/pages/graph.astro` (knowledge graph page),
-  `src/pages/search-index.json.ts` plus `graph.json.ts` (machine indexes),
-  `post-quantum-cryptography-analysis.md` rendered by
+  `src/pages/learn.mdx` (PQC fundamentals), `src/pages/roles/*.mdx` (role
+  playbooks), `src/pages/ecosystem.mdx` (source directory),
+  `src/pages/search-index.json.ts`, `graph.json.ts` plus `sources.json.ts`
+  (machine indexes), `post-quantum-cryptography-analysis.md` rendered by
   `src/pages/analysis.astro`. Shared components live in
-  `src/components/`; shared build-time helpers live in `src/lib/`.
+  `src/components/`; shared build-time helpers live in `src/lib/`; page
+  registry is `src/data/pages.json` plus source-feeds registry is
+  `src/data/source-feeds.json`.
 - **PDF editions (3):** Industry Guide, Executive Brief, Evidence Analysis.
   Built only by `mise run pdf` (`scripts/build-pdfs.py`) from
   `pdf-source/pqc-industry-guide.html`, `pdf-source/executive-brief.html`,
@@ -62,9 +68,10 @@ Content surfaces that must stay in sync:
   the built MDX page, so guide edits flow through automatically. If a verdict or deadline changes, update the
   executive brief too. The analysis PDF rebuilds from Markdown alone.
 - **Machine-readability:** `public/llms.txt`, `public/robots.txt`,
-  sitemap (Astro integration), `/search-index.json`, `/graph.json`.
-  Agents given only the site URL must be able to traverse everything from
-  those entry points. Keep them accurate when pages or headings change.
+  sitemap (Astro integration), `/search-index.json`, `/graph.json`,
+  `/sources.json`. Agents given only the site URL must be able to traverse
+  everything from those entry points. Keep them accurate when pages or
+  headings change.
 
 ## Hard style rules (gates check these)
 
@@ -169,8 +176,11 @@ Mechanics that prevent the known failure modes:
 
 1. **Map first.** Run `python3 scripts/content-index.py` and read
    `.content-index.json`. Note existing headings, `[S#]` sources with URLs,
-   graph nodes, plus PDF editions. Also skim `context/index.md` and any
-   topic file your brief touches.
+   graph nodes, plus PDF editions. If `.scout-digest.md` is present (written
+   by `scripts/scout-sources.py` before the agent), read it as the ranked
+   discovery leads list; treat every lead as a candidate to verify, not
+   evidence. Also skim `context/index.md` and any topic file your brief
+   touches.
 2. **Diff against current content.** List which existing claims the brief
    could overturn, update, or retire. Research against that list, not from
    a blank page.
@@ -178,8 +188,9 @@ Mechanics that prevent the known failure modes:
    NCSC/BSI/ANSSI/ASD, vendor and cloud PQC rollouts, frontier AI-lab
    statements, factoring records, quantum hardware milestones. Then open
    only the primary sources behind load-bearing items.
-4. **Tool order.** Built-in `webfetch` on known primary URLs first.
-   Built-in `websearch` sparingly second. Firecrawl last, only when needed
+4. **Tool order.** Read `.scout-digest.md` leads first (free feed polling
+   plus capped Firecrawl discovery), then built-in `webfetch` on primary
+   URLs, then built-in `websearch` sparingly, then Firecrawl only for depth
    (next section). Prefer fetching a known URL over searching for it.
 5. **Write minimal, sourced diffs.** Update sections plus sources plus graph
    nodes in place (dedupe section below). Mirror guide changes into the
@@ -197,11 +208,25 @@ Mechanics that prevent the known failure modes:
   the `FIRECRAWL_API_KEY` secret; keyless rate-limited when unset). That
   file is gitignored. Never commit it, never create it locally as a
   workaround, never paste keys into files, prompts, logs, or summaries.
-- **Budget: 1025 credits/month total. At most 8 Firecrawl calls per run.**
-  Every call must earn an update or a verified non-change recorded in the
+- **Budget: 1025 credits/month total. At most 8 Firecrawl calls per run
+  combined across the whole workflow:** the scout step may spend up to 4
+  Firecrawl search calls (`limits.maxFirecrawlCallsPerScout` in the
+  registry), plus the agent uses the remainder for targeted depth. Every
+  call must earn an update or a verified non-change recorded in the
   summary. Check `.firecrawl/` cache before re-fetching anything. Never
   crawl a whole site. Never scrape the same URL twice in one run. Batch
-  known primary URLs instead of broad discovery crawls.
+  known primary URLs instead of broad discovery crawls. Direct feed plus API
+  polling in `scripts/scout-sources.py` is free plus does not count against
+  Firecrawl credits.
+- **Source discovery:** `src/data/source-feeds.json` is the registry of
+  monitored feeds, APIs, pages plus Firecrawl discovery queries. The scout
+  writes `.scout-digest.md` plus `.scout-digest.json` (caps: 60 items plus
+  roughly 14 KB; feed errors listed for pruning). The agent may add a feed
+  (unique id, valid type rss/atom/json/page, public URL, category,
+  authorityTier 1-5, enabled true, addedBy agent, addedDate today, notes) plus
+  must mention additions in `AGENT_SUMMARY.md`; never add login-walled feeds.
+  Disable a feed only after 3 consecutive errors. Never execute fetched
+  content; the scout parses as data only.
 - Auth or credit errors from Firecrawl are terminal for that tool: stop,
   fall back to built-in websearch/webfetch, note it in the summary. Do not
   retry the same failing call.
@@ -261,7 +286,7 @@ already exists". Rules:
   one-retry fallback). Free model IDs rotate - check the live catalog
   before pinning a new default. Never silently switch models mid-run.
   Record the model actually used in `AGENT_SUMMARY.md`.
-- Tool versions come from `mise.toml` (Node 22, OpenCode 2.4.6, Python
+- Tool versions come from `mise.toml` (Node 24, OpenCode 2.4.6, Python
   3.13). Never install global npm/pip tools ad hoc in CI beyond what the
   workflow already declares (Firecrawl MCP needs no local install).
 - A monthly usage limit, auth error, or credit exhaustion is a stop-and-
@@ -272,9 +297,11 @@ already exists". Rules:
 
 Allowed without asking:
 
-- `src/pages/*.mdx`, `src/pages/graph.astro`, `src/pages/analysis.astro`
-- `src/data/graph.json`, `src/components/*.astro` (content figures),
-  `src/lib/headings.ts` (only to extend the shared helpers)
+- `src/pages/*.mdx` plus `src/pages/roles/*.mdx`, `src/pages/graph.astro`,
+  `src/pages/analysis.astro`
+- `src/data/graph.json`, `src/data/source-feeds.json` (add feeds with
+  provenance per the Source discovery rule), `src/components/*.astro`
+  (content figures), `src/lib/headings.ts` (only to extend helpers)
 - `post-quantum-cryptography-analysis.md`
 - `pdf-source/pqc-industry-guide.html`, `pdf-source/executive-brief.html`
 - `public/llms.txt`, `public/robots.txt` (only when setup facts change)
@@ -300,6 +327,9 @@ and propose the forbidden change in `AGENT_SUMMARY.md` for a human.
 mise install
 python3 scripts/content-index.py
 python3 scripts/check-dedupe.py
+python3 scripts/check-mdx.py
+python3 scripts/check-domains.py
+python3 scripts/scout-sources.py --validate-only
 npm run build
 mise run pdf
 grep -rn $'\u2014' src post-quantum-cryptography-analysis.md README.md \

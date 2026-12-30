@@ -1,0 +1,51 @@
+---
+layout: ../../layouts/BaseLayout.astro
+title: "PQC Playbook for Security Teams - Risk, Inventory plus Governance"
+description: "Post-quantum cryptography (PQC) playbook for security architecture, risk plus compliance teams: build the cryptographic inventory, set policy, ask vendors the right questions plus track deadlines."
+---
+
+# PQC Playbook for Security Teams
+
+Security teams turn the quantum threat into a managed programme. That means knowing where cryptography is used, deciding what must move first, setting policy plus procurement rules, plus tracking deadlines across regimes without letting the December 2026 headlines set your priorities.
+
+## What security owns
+
+- The cryptographic inventory plus bill of materials (CBOM): algorithms, keys, certificates, libraries, owners plus data lifetimes across systems.
+- Risk assessment for harvest-now-decrypt-later exposure plus the migration roadmap with dates plus owners.
+- Policy: approved algorithms plus profiles, hybrid transition rules, exception handling plus cryptographic agility requirements.
+- Third-party risk: vendor roadmap evidence, contract clauses plus validation questions.
+- Monitoring: new cryptanalysis results, standards changes plus implementation vulnerabilities.
+
+## Build the risk picture
+
+Inventory first, using automated discovery where available plus manual sampling for shadow systems. Record system, owner, algorithm plus parameters, library or module version, data lifetime plus update path. The [Industry Guide section 6](/pqc-research/guide/#6-how-to-enable-pqc-in-products-practical-steps) lists what to record; the [security operations section](/pqc-research/guide/#7-network-security-operations-for-the-pqc-era) covers ongoing monitoring. Prioritise by data lifetime plus exposure: long-lived secrets recorded today are the harvest-now-decrypt-later risk, while signatures plus firmware need earlier attention where re-issue cycles are long. The [Evidence Analysis](/pqc-research/analysis/) separates verified findings from rumour plus projections.
+
+## Governance plus policy
+
+Set deadlines against the regimes that bind you, not a generic "2030-2035". For US federal civilian plus high-impact systems, [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final) deprecates quantum-vulnerable public-key algorithms after 2030 plus disallows them after 2035, alongside [Executive Order 14412](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/) plus OMB (Office of Management and Budget) M-26-15 deadlines for key establishment (2030) plus signatures (2031). US national security systems follow [NSA (National Security Agency) CNSA 2.0](https://www.nsa.gov/Resources/CNSA-Suite/) with its own 2027/2030/2031 milestones plus pure ML-KEM-1024 plus ML-DSA-87 profiles. The UK [NCSC (National Cyber Security Centre) timelines](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines), EU, German BSI plus French ANSSI produce different legal force plus profiles; the [regional regimes table](/pqc-research/guide/#a3-regional-regimes-differ---document-yours-per-system) summarizes them.
+
+Require cryptographic agility in policy: algorithm plus parameter choices must be configurable, inventory must stay current, plus a practiced swap plan must exist. NIST CSWP 39-upd1 plus NIST SP 800-227 describe agility plus key-encapsulation mechanism practices. Treat a "quantum-safe" vendor claim as unproven until you see enabled configurations, validated modules plus dated commitments.
+
+## Vendor plus procurement questions
+
+Ask every vendor for concrete evidence, not a slide:
+
+- Which products plus versions support ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205), and is hybrid TLS 1.3 on by default?
+- Is the implementation in a validated cryptographic module, plus what is the firmware plus software update path for algorithm changes?
+- How do you handle certificate chain, handshake plus key size growth in your product limits?
+- What is your roadmap for FN-DSA, HQC plus pure PQC profiles, plus which dates are committed?
+- How will you notify customers of cryptographic changes plus vulnerabilities?
+
+The ASD (Australian Signals Directorate) plus CISA (Cybersecurity and Infrastructure Security Agency) plus NSA vendor questionnaire in [References [S39]](/pqc-research/references/) is a ready-made baseline. Include flow-down plus audit rights plus termination or replacement options if a vendor slips dates.
+
+## Monitor plus respond
+
+Patch implementation vulnerabilities as seriously as algorithm migration: most published failures are bugs, weak randomness or misconfiguration, not breaks in the standard maths. AI-assisted cryptanalysis research raises the pace of implementation review; verify claims against primary sources plus the [Evidence Analysis](/pqc-research/analysis/). Watch standards changes on NIST plus IETF (Internet Engineering Task Force) plus deadlines in the [timeline](/pqc-research/references/#timeline---how-the-story-unfolded). Keep an incident playbook for a future algorithm break: which systems are affected, what hybrid fallback remains, plus how fast you can rotate.
+
+## Security research materials
+
+- [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final) plus [NIST SP 800-227](https://csrc.nist.gov/pubs/sp/800/227/final) - transition plus key-establishment guidance.
+- [NSA CNSA 2.0](https://www.nsa.gov/Resources/CNSA-Suite/) plus [CISA PQC initiative](https://www.cisa.gov/topics/risk-management/quantum) - US government requirements plus guidance.
+- [Industry Guide sections 7-8](/pqc-research/guide/#7-network-security-operations-for-the-pqc-era) plus [Appendix B](/pqc-research/guide/#appendix-b---layer-by-layer-rollout-checklists) - operations, roles plus checklists.
+- [References](/pqc-research/references/) plus [Source ecosystem](/pqc-research/ecosystem/) - primary documents plus feeds to monitor.
+- [Evidence Analysis](/pqc-research/analysis/) - worked example of separating verified, reported plus debunked claims.

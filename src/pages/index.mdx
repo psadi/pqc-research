@@ -1,49 +1,61 @@
 ---
 layout: ../layouts/BaseLayout.astro
-title: "Post-Quantum Cryptography - Industry Guide, Videos and Evidence Analysis"
-description: "Post-quantum cryptography in plain language: NIST (National Institute of Standards and Technology) standards, migration deadlines, layer-by-layer rollout guidance, annotated videos plus a referenced evidence analysis (worked example: the December 2026 RSA scare)."
+title: "PQC - Readiness, Where We Are | Post-Quantum Cryptography Industry Guide plus Source Hub"
+description: "One-stop shop for post-quantum cryptography (PQC): what PQC is, why it exists, NIST standards (ML-KEM, ML-DSA, SLH-DSA, HQC, FN-DSA), migration guidance plus research materials for engineers, security, network plus infrastructure teams."
 ---
 
 import Callout from '../components/Callout.astro';
 import VideoCard from '../components/VideoCard.astro';
 import Icon from '../components/Icon.astro';
 
-# Post-Quantum Cryptography
+# Post-Quantum Cryptography: Readiness, Where We Are
 
-Post-quantum cryptography (PQC) replaces RSA plus elliptic-curve crypto with algorithms standardised by NIST (National Institute of Standards and Technology). This site collates the standards, the deadlines, plus rollout guidance in plain language - from applications down to the kernel.
-
-The December 2026 RSA scare is the worked example in the evidence analysis: a live test of how rumours outrun primary sources. Start with the guide. Dig into the evidence when you want receipts.
+Post-quantum cryptography (PQC) is the migration from classical public-key cryptography such as RSA plus elliptic-curve cryptography to new algorithms standardised by NIST (National Institute of Standards and Technology). This site is a vendor-neutral, fully referenced one-stop shop for the full transition: what PQC is, why it exists, the standards plus deadlines, what to do by role, plus every source behind the work. Start with [PQC Fundamentals](/pqc-research/learn/) if you are new, or open the [Industry Guide](/pqc-research/guide/) for the complete practitioner reference.
 
 <div class="feature-grid">
+  <a class="feature" href="/pqc-research/learn/">
+    <div class="ficon" style="background:#1c1e22"><Icon name="key" size={22} /></div>
+    <h3>PQC Fundamentals</h3>
+    <p>What PQC is, why the quantum threat matters, which standards exist, plus the five practical moves in plain language.</p>
+  </a>
+  <a class="feature" href="/pqc-research/roles/">
+    <div class="ficon" style="background:#3d6e96"><Icon name="target" size={22} /></div>
+    <h3>Role Playbooks</h3>
+    <p>Dedicated guidance plus research materials for engineers, security teams, network teams, infrastructure plus leadership.</p>
+  </a>
   <a class="feature" href="/pqc-research/guide/">
-    <div class="ficon" style="background:#1c1e22"><Icon name="book" size={22} /></div>
+    <div class="ficon" style="background:#5b84a8"><Icon name="book" size={22} /></div>
     <h3>Industry Guide</h3>
-    <p>Algorithms, layer-by-layer rollout, diagrams and checklists - in plain language, with an 18-page PDF.</p>
+    <p>Algorithms, layer-by-layer rollout, diagrams, checklists, appendices plus downloadable PDF editions.</p>
   </a>
-  <a class="feature" href="/pqc-research/analysis/">
-    <div class="ficon" style="background:#3d6e96"><Icon name="shield" size={22} /></div>
-    <h3>Evidence Analysis</h3>
-    <p>The receipts behind the guide. Each big December 2026 claim checked against primary sources: a record RSA factoring that still leaves RSA-2048 safe, undisclosed AI-lab findings, plus a viral story that turned out to be two different announcements mashed together.</p>
-  </a>
-  <a class="feature" href="/pqc-research/guide/#watch">
-    <div class="ficon" style="background:#5b84a8"><Icon name="play" size={22} /></div>
-    <h3>Annotated Videos</h3>
-    <p>Fireship and five more December 2026 explainers - each with what it's good for and where to be careful.</p>
-  </a>
-  <a class="feature" href="/pqc-research/guide/#4-security-at-every-layer---where-pqc-must-land">
+  <a class="feature" href="/pqc-research/ecosystem/">
     <div class="ficon" style="background:#7fa3b8"><Icon name="layers" size={22} /></div>
-    <h3>Every Layer</h3>
-    <p>Apps → TLS/SSH → VPN → PKI → OS/kernel → hardware/firmware: where PQC lands and who owns it. TLS (Transport Layer Security), SSH (Secure Shell), VPN (virtual private network), PKI (public-key infrastructure), kernel (core software layer of an operating system), firmware (built-in device software).</p>
+    <h3>Source Ecosystem</h3>
+    <p>Every monitored standards body, vendor, research feed, library plus reporting outlet, ranked by authority plus exposed as JSON.</p>
   </a>
 </div>
 
 <div class="card">
 
-## Industry Guide - read this first
+## By role - what to do in your job
 
-Plain language · 18-page PDF · Algorithms, layer-by-layer rollout, diagrams, annotated videos
+- [Engineers](/pqc-research/roles/engineers/) - applications, libraries, TLS (Transport Layer Security), certificates plus code signing.
+- [Security teams](/pqc-research/roles/security/) - inventory, risk, policy, vendor questions plus deadlines.
+- [Network teams](/pqc-research/roles/network/) - TLS, IPsec (Internet Protocol Security), IKEv2 (Internet Key Exchange version 2), SSH (Secure Shell), load balancers plus handshake sizes.
+- [Infrastructure teams](/pqc-research/roles/infrastructure/) - cloud, platform, operating systems, kernel, hardware plus data at rest.
+- [Leadership](/pqc-research/roles/leadership/) - budget, sequencing, governance, metrics plus board questions.
 
-What's happening in the industry, which new NIST algorithms to use (ML-KEM, ML-DSA, SLH-DSA, HQC, FN-DSA - full names plus plain explanations in guide Section 3), why bigger TLS handshakes (the opening exchange where two machines agree session keys) break old firewalls, how to enable PQC in applications, transport, VPNs, PKI, the OS/kernel, hardware - plus what to do by role before the 2030–2035 deadlines.
+New here? Read [PQC Fundamentals](/pqc-research/learn/) first, then pick the role closest to your work.
+
+</div>
+
+<div class="card">
+
+## Industry Guide - the complete reference
+
+Plain language plus technical appendices · Guide PDF · Algorithms, layer-by-layer rollout, diagrams, rollout checklists, annotated video notes
+
+The guide covers what is happening in the industry, all NIST (National Institute of Standards and Technology) algorithms plus their status (ML-KEM, ML-DSA, SLH-DSA, HQC, FN-DSA), every layer from applications down to hardware plus firmware, why larger handshakes affect network gear, practical enablement steps plus what to do by role before the 2030-2035 deadlines.
 
 [Read the guide](/pqc-research/guide/) · [Guide PDF](/pqc-research/post-quantum-cryptography-industry-guide.pdf) · [Executive brief PDF](/pqc-research/post-quantum-cryptography-executive-brief.pdf) · [Evidence analysis PDF](/pqc-research/post-quantum-cryptography-analysis.pdf)
 
@@ -51,17 +63,17 @@ What's happening in the industry, which new NIST algorithms to use (ML-KEM, ML-D
 
 <div class="card">
 
-## Evidence Analysis - the receipts
+## Evidence Analysis - worked example: the December 2026 RSA scare
 
 Claim-by-claim fact check · verified vs reported vs debunked · primary sources linked · attack record
 
-The long-form analysis behind the guide: what was verified from primary sources, what was reported-but-unconfirmed, what was debunked - including why "RSA is broken" headlines were wrong and where the garbled "Anthropic stopped the harness" story came from.
+The December 2026 episode is one worked example of this site's evidence method, not the main subject. The analysis separates verified facts from rumour, including why "RSA is broken" headlines were wrong, what the AI-lab findings did plus did not say, plus where the garbled "harness" story came from.
 
-[Read the evidence analysis](/pqc-research/analysis/)
+[Read the evidence analysis](/pqc-research/analysis/) · [All numbered references](/pqc-research/references/) · [Knowledge graph](/pqc-research/graph/)
 
 </div>
 
-## Watch first - the December 2026 RSA scare in video
+## Video explainers - December 2026 RSA scare (worked example)
 
 <VideoCard
   id="_uakNjlJ718"
@@ -83,6 +95,6 @@ The long-form analysis behind the guide: what was verified from primary sources,
 
 <small>Compiled by Adithya PS with AI agent assistance. Human reviewed 10 Dec 2026. Corrections welcome via the GitHub menu above.</small>
 
-<Callout title="Short version">
-  RSA-2048 is not broken. The urgent work is an inventory plus hybrid key exchange for data that must stay secret for years. The [guide](/pqc-research/guide/) opens with the full verdict.
+<Callout title="Start here">
+  New to post-quantum cryptography (PQC)? Read [PQC Fundamentals](/pqc-research/learn/) for what it is plus why it exists, then choose your [role playbook](/pqc-research/roles/) for what to do next. Browse the [source ecosystem](/pqc-research/ecosystem/) for all monitored research feeds.
 </Callout>

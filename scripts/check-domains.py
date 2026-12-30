@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Domain allowlist gate for CI: fail closed on new outbound hosts.
 
-Scanned files: every ``src/pages/*.mdx`` page, plus
+Scanned files: every ``src/pages`` page (recursive ``*.mdx``), plus
 ``post-quantum-cryptography-analysis.md``, plus ``public/llms.txt``.
 
 Hard failures (exit 1):
@@ -92,7 +92,7 @@ def scan_files() -> tuple[list[pathlib.Path], list[str]]:
     ]
     errors = [f"{display_path(p)}: scanned file missing" for p in named if not p.exists()]
     files = list(named)
-    for extra in sorted((ROOT / "src/pages").glob("*.mdx")):
+    for extra in sorted((ROOT / "src/pages").rglob("*.mdx")):
         if extra not in files:
             files.append(extra)
     return [p for p in files if p.exists()], errors

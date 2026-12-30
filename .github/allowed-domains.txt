@@ -4,6 +4,7 @@
 # Blocked shorteners plus IP-literal hosts are rejected even if listed here.
 arxiv.org
 aws.amazon.com
+blog.cloudflare.com
 blog.nviso.eu
 cirg.org
 claude.com
@@ -11,9 +12,12 @@ claude.dev
 cloud.google.com
 cognition.com
 csrc.nist.gov
+cyberscoop.com
+datatracker.ietf.org
 doi.org
 eprint.iacr.org
 eprints.whiterose.ac.uk
+export.arxiv.org
 f5.com
 github.com
 labs.cloudsecurityalliance.org
@@ -21,13 +25,25 @@ media.defense.gov
 nvlpubs.nist.gov
 openai.com
 pqca.org
+pqshield.com
 psadi.github.io
+quantumcomputingreport.com
+quantumzeitgeist.com
 raw.githubusercontent.com
 saweis.net
+security.googleblog.com
 techcrunch.com
+thequantuminsider.com
 wiz.io
 www.anthropic.com
+www.bleepingcomputer.com
+www.bsi.bund.de
 www.cisa.gov
+www.cyber.gov.au
+www.digicert.com
+www.federalregister.gov
+www.gov.uk
+www.microsoft.com
 www.nature.com
 www.ncsc.gov.uk
 www.nist.gov

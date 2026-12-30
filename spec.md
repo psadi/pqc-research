@@ -38,6 +38,9 @@ every load-bearing claim links to a primary or credible source.
 | Surface | File(s) | Role | Update trigger |
 |---|---|---|---|
 | Landing page | `src/pages/index.mdx` | Cards, featured videos, entry points | New headline content or video |
+| PQC Fundamentals | `src/pages/learn.mdx` | What PQC is, why it exists, standards plus five practical moves | Standard, deadline or reader-onboarding changes |
+| Role playbooks | `src/pages/roles/*.mdx` | Practical guidance plus research materials for engineers, security, network, infrastructure plus leadership | Role-specific guidance, tools or standards changes |
+| Source ecosystem | `src/pages/ecosystem.mdx`, `src/data/source-feeds.json`, `src/pages/sources.json.ts` | Directory plus machine registry of monitored sources | New feeds, source classes or monitoring changes |
 | Industry Guide | `src/pages/guide.mdx` | Main post: developments, algorithms, layers, rollout, videos, appendices, bibliography `[S#]` | Market moves, standards, deadlines, videos |
 | Evidence Analysis | `post-quantum-cryptography-analysis.md` | Long-form fact check with verdicts and records | Any verdict-affecting evidence |
 | PDF editions (3) | `pdf-source/pqc-industry-guide.html`, `pdf-source/executive-brief.html`, `post-quantum-cryptography-analysis.md` via `scripts/build-pdfs.py` → `public/*.pdf` | Industry Guide (full), Executive Brief (short), Evidence Analysis (long-form) | Regenerated every content change |
@@ -79,11 +82,13 @@ For each update cycle (manual brief or weekly schedule):
 
 1. **Diff against current content.** List claims in the affected sections
    that new evidence could overturn, update, or retire. Start there.
-2. **Search breadth first, depth second.** Check: NIST PQC + IR 8547
-   amendments, NSA/CISA advisories, IETF LAMPS/TLS/IPsec work, CNSA 2.0
-   FAQ revisions, browser/cloud PQC rollouts, frontier AI-lab cryptography
-   statements, factoring records, quantum hardware milestones (peer-reviewed
-   only for verdict changes).
+2. **Search breadth first, depth second.** Start from the scout digest
+   (`.scout-digest.md`, written by `scripts/scout-sources.py` from the
+   registry feeds plus capped Firecrawl discovery), then check: NIST PQC +
+   IR 8547 amendments, NSA/CISA advisories, IETF LAMPS/TLS/IPsec/PQUIP/CFRG
+   work, CNSA 2.0 FAQ revisions, vendor plus cloud PQC rollouts, frontier
+   AI-lab cryptography statements, factoring records plus quantum hardware
+   milestones (peer-reviewed only for verdict changes).
 3. **Verify load-bearing facts twice.** Dates, deadlines, parameter sizes,
    and "broken/not broken" verdicts need a primary source or two independent
    credible sources. Open the source; do not trust search snippets.
@@ -130,7 +135,11 @@ Standing verdicts (change only on tier 1–3 evidence):
   `opencode.json` MCP server (`mcp.firecrawl.dev/v2/mcp`, API-key Bearer
   header from the optional `FIRECRAWL_API_KEY` secret, keyless otherwise)
   and never commits it. Credit budget (1025/month): built-in web tools are
-  the default, Firecrawl is capped at 8 targeted calls per run.
+  the default; the scout may use up to 4 Firecrawl discovery searches per
+  run plus the agent may use the remainder, with at most 8 Firecrawl calls
+  per run combined. Direct feed/API polling in `scripts/scout-sources.py`
+  is free. Machine source registry: `/sources.json` plus
+  `src/data/source-feeds.json`.
 - Blast radius: the agent runs with `persist-credentials: false`; the
   workflow token is attached only afterwards to push one commit directly
   to `main`. This repo is public documentation collation, not product

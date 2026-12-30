@@ -1,17 +1,19 @@
 # PQC - Readiness, Where We Are
 
-Vendor-neutral public collation of post-quantum cryptography (PQC) sources: standards, deadlines, deployment guidance, plus evidence with primary-source links.
+One-stop, vendor-neutral hub for post-quantum cryptography (PQC): what PQC is, why it exists, NIST standards, migration guidance plus research materials for engineers, security, network, infrastructure plus leadership teams. Every claim links to a primary source.
 
 **Live site:** https://psadi.github.io/pqc-research/
 
-Bottom line: RSA-2048 is not broken. Data encrypted today can be recorded now plus decrypted later.
-Migration target: 2030-2035.
+Migration target: 2030-2035. RSA-2048 is not broken today; data encrypted now can be recorded plus decrypted later. The December 2026 RSA scare is one worked example, not the site's main subject.
 
 ## Contents
 
 | Page | What it is |
 |---|---|
-| [Industry Guide](https://psadi.github.io/pqc-research/guide/) | Plain-language guide: algorithms, layers, rollout checklists, annotated videos |
+| [PQC Fundamentals](https://psadi.github.io/pqc-research/learn/) | What PQC is, why it exists, standards plus five practical moves |
+| [Role Playbooks](https://psadi.github.io/pqc-research/roles/) | Playbooks for engineers, security, network, infrastructure plus leadership |
+| [Industry Guide](https://psadi.github.io/pqc-research/guide/) | Plain-language guide: algorithms, layers, rollout checklists, videos |
+| [Source Ecosystem](https://psadi.github.io/pqc-research/ecosystem/) | Every monitored standards, vendor, research plus news source (`/sources.json`) |
 | [Evidence Analysis](https://psadi.github.io/pqc-research/analysis/) | Claim-by-claim fact check: verified vs reported vs debunked |
 | [References](https://psadi.github.io/pqc-research/references/) | Timeline plus full bibliography ([S1]-[S45], [A1]-[A51]) |
 | [Knowledge Graph](https://psadi.github.io/pqc-research/graph/) | Concepts plus sources as traversable data (`/graph.json`) |
@@ -22,7 +24,7 @@ Source files: `src/pages/guide.mdx`, `post-quantum-cryptography-analysis.md`,
 
 ## Run locally
 
-Tools are pinned in `mise.toml` (Node 22, Python 3.13, OpenCode 2.4.6).
+Tools are pinned in `mise.toml` (Node 24, Python 3.13, OpenCode 2.4.6).
 
 ```bash
 mise install
@@ -32,7 +34,7 @@ mise run pdf     # rebuild all three PDFs
 mise run check   # build plus style greps
 ```
 
-No mise? `npm install && npm run dev` works the same on Node 22+.
+No mise? `npm install && npm run dev` works the same on Node 24+.
 
 ## Deploy
 
@@ -50,6 +52,7 @@ directly to `main`. Guardrails: `AGENTS.md`. Decisions history: `context/`.
 - Optional: variable `OPENCODE_MODEL` (default `opencode/deepseek-v4.1-flash-free`,
   free OpenCode provider model; keyless), `OPENCODE_FALLBACK_MODEL` for the one-retry
   fallback, secret `FIRECRAWL_API_KEY` (CI-only, capped credit budget).
+- Source discovery: `src/data/source-feeds.json` lists 35+ feeds/APIs; `scripts/scout-sources.py` polls them plus up to 4 Firecrawl discovery searches (combined run cap 8) and writes `.scout-digest.md` for the agent. Offline fixture test: `mise run scout-fixture` or `python3 scripts/scout-sources.py --offline scripts/fixtures/scout --out-dir /tmp/scout-test`.
 - Safety: no credentials during research, allow-listed paths only, failed
   gates block the push.
 - Code health: Desloppify runs locally only (`mise run desloppify`), never in CI.
@@ -66,7 +69,7 @@ to enable it. Unset ships no tracking scripts.
 ## Machine entry points
 
 Start at `public/llms.txt`. Also: `robots.txt`, sitemap, `/search-index.json`,
-`/graph.json`, raw sources on GitHub.
+`/sources.json`, `/graph.json`, `/rss.xml`, raw sources on GitHub.
 
 ## Related projects (GitHub only)
 

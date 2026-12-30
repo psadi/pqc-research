@@ -22,3 +22,5 @@ public/post-quantum-cryptography-analysis.pdf
 context/*.md
 context/runs.md
 README.md
+src/pages/roles/*.mdx
+src/data/source-feeds.json

@@ -1,6 +1,6 @@
 # PQC - Readiness, Where We Are
 
-> Vendor-neutral, fully referenced research on post-quantum cryptography (PQC): the December 2026 RSA scare fact-checked against primary sources, NIST-standard algorithms (ML-KEM, ML-DSA, SLH-DSA, HQC, FN-DSA), official 2030-2035 migration deadlines, annotated videos, and layer-by-layer enablement guidance for applications, TLS/SSH transport, IPsec/VPN, PKI, OS/kernel, and hardware/firmware.
+> One-stop, vendor-neutral, fully referenced hub for post-quantum cryptography (PQC): what PQC is, why it exists, NIST (National Institute of Standards and Technology) standards (ML-KEM, ML-DSA, SLH-DSA, HQC, FN-DSA), official 2030-2035 deadlines, role playbooks for engineers, security, network plus infrastructure teams, plus every monitored source. The December 2026 RSA scare is one worked example of the evidence method, not the main subject.
 
 ## How to use this file
 
@@ -11,7 +11,10 @@ verified, reported and debunked material - preserve those labels when quoting.
 
 ## Primary pages
 
-- [Home](https://psadi.github.io/pqc-research/): landing page with entry points to the guide, evidence analysis, videos and PDFs.
+- [Home](https://psadi.github.io/pqc-research/): landing page with entry points to fundamentals, role playbooks, the Industry Guide, source ecosystem, evidence analysis plus PDFs.
+- [PQC Fundamentals](https://psadi.github.io/pqc-research/learn/): what PQC is, why the quantum threat exists, the standards plus the five practical moves in plain language.
+- [Role Playbooks](https://psadi.github.io/pqc-research/roles/): practical guidance plus research materials by job function - engineers, security teams, network teams, infrastructure teams plus leadership.
+- [Source Ecosystem](https://psadi.github.io/pqc-research/ecosystem/): every monitored standards body, vendor, research feed, library plus reporting outlet with authority tiers. Machine-readable registry at /sources.json.
 - [Industry Guide](https://psadi.github.io/pqc-research/guide/): main post - developments, algorithms, layer stack, handshake sizes, enablement steps, network operations, myths vs facts, annotated videos, appendices with rollout checklists, terms and attribution.
 - [Evidence Analysis](https://psadi.github.io/pqc-research/analysis/): claim-by-claim fact check - RSA factoring records (RSA-250/260/896), quantum resource estimates (Gidney 2019/2025), Anthropic/OpenAI December 2026 findings, the harness-claim post-mortem, attack record (Salt Typhoon, implementation CVEs).
 - [References](https://psadi.github.io/pqc-research/references/): full grouped bibliography - guide keys [S1]-[S45] plus evidence-analysis keys [A1]-[A51] on one page, with direct original-source links. Duplicate URLs share one entry.
@@ -28,6 +31,7 @@ verified, reported and debunked material - preserve those labels when quoting.
 
 ## Machine-readable indexes
 
+- [Sources registry JSON](https://psadi.github.io/pqc-research/sources.json): monitored feeds, discovery queries plus authority tiers.
 - [Search index JSON](https://psadi.github.io/pqc-research/search-index.json): 76+ entries (page, heading title, section URL with anchor, excerpt) covering the guide, analysis, references and videos. Built for agent search.
 - [Sitemap](https://psadi.github.io/pqc-research/sitemap-index.xml)
 - [Knowledge graph JSON](https://psadi.github.io/pqc-research/graph.json): nodes (concepts, algorithms, sources, events, verdicts) plus labelled edges (breaks, replaces, standardised by, assessed, mitigated by). Start here for machine traversal of the whole site.
@@ -35,6 +39,9 @@ verified, reported and debunked material - preserve those labels when quoting.
 
 ## Raw Markdown sources (GitHub)
 
+- [PQC Fundamentals source](https://raw.githubusercontent.com/psadi/pqc-research/main/src/pages/learn.mdx)
+- [Source Ecosystem source](https://raw.githubusercontent.com/psadi/pqc-research/main/src/pages/ecosystem.mdx)
+- [Role Playbooks source](https://raw.githubusercontent.com/psadi/pqc-research/main/src/pages/roles/index.mdx)
 - [Guide MDX source](https://raw.githubusercontent.com/psadi/pqc-research/main/src/pages/guide.mdx)
 - [Evidence Analysis Markdown source](https://raw.githubusercontent.com/psadi/pqc-research/main/post-quantum-cryptography-analysis.md)
 - [References MDX source](https://raw.githubusercontent.com/psadi/pqc-research/main/src/pages/references.mdx)

@@ -1,0 +1,91 @@
+---
+layout: ../layouts/BaseLayout.astro
+title: "PQC Source Ecosystem - All Monitored Standards, Vendor, Research plus News Sources"
+description: "Directory of post-quantum cryptography (PQC) sources: standards bodies, government bodies, vendors, research feeds, libraries plus reporting monitored by the weekly scout plus linked in References."
+---
+
+# PQC Source Ecosystem
+
+This is the one-stop directory of sources the site monitors for post-quantum cryptography (PQC) research. It sits beside [References](/pqc-research/references/): References holds the numbered citations `[S#]` plus `[A#]` for claims in the guide plus evidence analysis, while this page plus the machine-readable `/sources.json` list the feeds, APIs plus pages the weekly scout watches for new material. Every entry carries an authority tier: tier 1 standards plus government, tier 2 company primary, tier 3 peer-reviewed or preprint research, tier 4 reporting. Reporting plus unverified posts are never upgraded to verified claims; see [About plus method](/pqc-research/about/).
+
+The source registry lives at [src/data/source-feeds.json](https://github.com/psadi/pqc-research/blob/main/src/data/source-feeds.json) plus is exposed as [`/sources.json`](/pqc-research/sources.json). A weekly scout polls these feeds plus runs capped Firecrawl discovery searches to find new sources outside the list; the agent verifies candidates against primary documents before citing them. Want to suggest a feed? Open an issue via the GitHub menu or the [source suggestion issue](https://github.com/psadi/pqc-research/issues/new).
+
+## How the source list is ranked
+
+Authority follows the evidence hierarchy used across the site: standards plus government first, company primary statements next, peer-reviewed or formal research third, reputable reporting fourth, videos plus social posts only as discovery aids. Every feed below is polled directly; the crawler never executes fetched content.
+
+## Standards plus government
+
+Official standards bodies, regulators plus public-sector guidance (authority tier 1).
+
+- [CISA cybersecurity advisories](https://www.cisa.gov/cybersecurity-advisories/all.xml) - tier 1 - CISA advisories plus guidance; keyword filtered.
+- [Federal Register PQC documents](https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22post-quantum%22&per_page=20&order=newest) - tier 1 - Federal Register API search for PQC rules, notices plus requests; newest first.
+- [IETF CFRG drafts](https://datatracker.ietf.org/api/v1/doc/document/?name__startswith=draft-irtf-cfrg-&time__gte=2025-01-01&limit=200&format=json) - tier 1 - Crypto Forum research group drafts; keyword filtered.
+- [IETF IPsecME working group drafts](https://datatracker.ietf.org/api/v1/doc/document/?name__startswith=draft-ietf-ipsecme-&time__gte=2025-01-01&limit=200&format=json) - tier 1 - IKEv2 plus IPsec PQC work including ML-KEM key exchange.
+- [IETF LAMPS working group drafts](https://datatracker.ietf.org/api/v1/doc/document/?name__startswith=draft-ietf-lamps-&time__gte=2025-01-01&limit=200&format=json) - tier 1 - Certificate plus PKI drafts including ML-DSA plus composite profiles.
+- [IETF PQUIP working group drafts](https://datatracker.ietf.org/api/v1/doc/document/?name__startswith=draft-ietf-pquip-&time__gte=2025-01-01&limit=200&format=json) - tier 1 - Post-Quantum Use In Protocols guidance plus operational drafts.
+- [IETF QUIC working group drafts](https://datatracker.ietf.org/api/v1/doc/document/?name__startswith=draft-ietf-quic-&time__gte=2025-01-01&limit=200&format=json) - tier 1 - QUIC drafts; keyword filtered for TLS/PQC items.
+- [IETF TLS working group drafts](https://datatracker.ietf.org/api/v1/doc/document/?name__startswith=draft-ietf-tls-&time__gte=2025-01-01&limit=200&format=json) - tier 1 - IETF datatracker JSON; PQC TLS drafts filtered by keywords.
+- [NIST CSRC PQC project](https://csrc.nist.gov/Projects/Post-Quantum-Cryptography) - tier 1 - CSRC project page for FIPS plus transition news; page-hash change detection.
+- [NIST News](https://www.nist.gov/news-events/news/rss.xml) - tier 1 - NIST press releases plus announcements; filter keeps PQC or cryptography items only.
+- [NIST PQC hub](https://www.nist.gov/pqc) - tier 1 - PQC project landing page; page-hash change detection only.
+- [UK government PQC publications](https://www.gov.uk/search/news-and-communications.atom?keywords=post-quantum) - tier 1 - UK government news plus guidance search feed for post-quantum.
+- [UK NCSC news](https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml) - tier 1 - UK National Cyber Security Centre news feed.
+- [UK NCSC PQC migration timelines](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines) - tier 1 - NCSC 2028/2031/2035 timelines guidance; page-hash change detection.
+
+## Research plus preprints
+
+Academic preprints plus cryptography research feeds (authority tier 3; label preprints as preprint whenever cited).
+
+- [arXiv cs.CR recent](https://export.arxiv.org/api/query?search_query=cat:cs.CR&sortBy=submittedDate&sortOrder=descending&max_results=40) - tier 3 - Cryptography plus security papers; keyword filtered to PQC.
+- [arXiv post-quantum search](https://export.arxiv.org/api/query?search_query=all:%22post-quantum%22&sortBy=submittedDate&sortOrder=descending&max_results=40) - tier 3 - arXiv API search for post-quantum papers, newest first.
+- [IACR ePrint Archive](https://eprint.iacr.org/rss/rss.xml) - tier 3 - Cryptography preprints; keyword filtered.
+
+## Company plus vendor primary sources
+
+Vendor engineering blogs plus product announcements (authority tier 2; vendor claims are labelled examples, never endorsements).
+
+- [AWS Security Blog](https://aws.amazon.com/blogs/security/feed/) - tier 2 - Cloud vendor primary security guidance.
+- [Cloudflare Blog](https://blog.cloudflare.com/rss/) - tier 2 - Vendor primary engineering blog; keyword filtered.
+- [DigiCert blog](https://www.digicert.com/blog/feed) - tier 2 - PKI plus certificate vendor posts; keyword filtered.
+- [Google Security Blog](https://security.googleblog.com/feeds/posts/default) - tier 2 - Google primary security plus cryptography posts.
+- [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/feed/) - tier 2 - Microsoft primary security blog.
+- [PQShield news](https://pqshield.com/feed/) - tier 2 - PQC vendor blog; labelled vendor source only.
+- [wolfSSL news](https://www.wolfssl.com/feed/) - tier 2 - Library vendor primary announcements; keyword filtered.
+
+## Reporting plus news
+
+Industry plus technology reporting (authority tier 4; used as attributed reporting, never upgraded to verified).
+
+- [BleepingComputer](https://www.bleepingcomputer.com/feed/) - tier 4 - Security news; keyword filtered plus covered as reporting only.
+- [CyberScoop](https://cyberscoop.com/feed/) - tier 4 - Cybersecurity reporting; keyword filtered.
+- [Quantum Computing Report](https://quantumcomputingreport.com/feed/) - tier 4 - Industry reporting; keyword filtered.
+- [Quantum Zeitgeist](https://quantumzeitgeist.com/feed/) - tier 4 - Reporting outlet; keyword filtered, covered as reporting only.
+- [The Quantum Insider](https://thequantuminsider.com/feed/) - tier 4 - Reporting outlet; keyword filtered.
+- [The Verge](https://www.theverge.com/rss/index.xml) - tier 4 - General tech reporting; keyword filtered plus labelled reporting.
+
+## Community, libraries plus projects
+
+Open-source libraries, release feeds plus community projects.
+
+- [liboqs releases](https://github.com/open-quantum-safe/liboqs/releases.atom) - tier 2 - Open Quantum Safe library releases.
+- [OpenSSH commits](https://github.com/openssh/openssh-portable/commits/master.atom) - tier 2 - OpenSSH portable commit feed; keyword filtered.
+- [OpenSSL releases](https://github.com/openssl/openssl/releases.atom) - tier 2 - GitHub release feed for OpenSSL, library implementation reference.
+- [PQCA blog](https://pqca.org/blog/feed/) - tier 2 - Post-Quantum Cryptography Alliance blog plus news.
+- [PQClean commits](https://github.com/PQClean/PQClean/commits/master.atom) - tier 2 - Clean implementations repo commit feed.
+
+## Firecrawl discovery queries
+
+Outside the registered feeds, the weekly scout runs four budgeted Firecrawl search queries (capped calls per run plus a 1025-credit monthly pool) to surface new announcements, deployments plus research that the registry does not know yet.
+
+- `fq-pqc-news` - "post-quantum cryptography announcement OR migration OR deadline" (window `qdr:m`, limit 8)
+- `fq-pqc-standards` - "NIST OR CISA OR NSA OR IETF post-quantum cryptography update" (window `qdr:m`, limit 8)
+- `fq-pqc-algorithms` - "ML-KEM OR ML-DSA OR SLH-DSA OR HQC OR FN-DSA deployment OR research" (window `qdr:m`, limit 8)
+- `fq-pqc-enterprise` - "post-quantum cryptography migration enterprise OR banking OR cloud OR telecom" (window `qdr:m`, limit 8)
+
+## How to use these sources
+
+- Start with [PQC Fundamentals](/pqc-research/learn/) for what PQC is plus why it exists.
+- Pick your job in the [role playbooks](/pqc-research/roles/) for concrete steps plus research materials.
+- Follow the weekly [changelog](/pqc-research/changelog/) plus [RSS feed](/pqc-research/rss.xml) for newly added sources plus updates.
+- Cite the original linked document, not this directory or the guide; see [References](/pqc-research/references/).

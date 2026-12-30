@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Fixture Atom</title>
+<entry><title>Post-quantum signature benchmarks on embedded devices</title><link rel="alternate" href="https://example.org/papers/pqc-bench"/><updated>2026-12-29T12:00:00Z</updated><summary>ML-DSA plus SLH-DSA on constrained hardware.</summary></entry>
+</feed>

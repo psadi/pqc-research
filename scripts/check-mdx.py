@@ -15,7 +15,7 @@ Hard failures (exit 1, each reported as file:line):
 Only ``.mdx`` files are scanned. Trusted ``.astro`` pages such as
 ``graph.astro`` stay out of scope by design.
 
-Optional arguments replace the default ``src/pages/*.mdx`` scan list.
+Optional arguments replace the default recursive ``src/pages`` ``*.mdx`` scan list.
 Each argument may be a single ``.mdx`` file or a directory, in which case
 ``*.mdx`` files are collected recursively. This keeps break-tests and
 local spot checks off the content tree.
@@ -95,7 +95,7 @@ def import_allowed(path: str) -> bool:
 
 def collect_files(args: list[str]) -> tuple[list[pathlib.Path], list[str]]:
     if not args:
-        return sorted((ROOT / "src/pages").glob("*.mdx")), []
+        return sorted((ROOT / "src" / "pages").rglob("*.mdx")), []
     files: list[pathlib.Path] = []
     errors: list[str] = []
     for arg in args:

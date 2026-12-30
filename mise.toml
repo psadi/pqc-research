@@ -31,10 +31,22 @@ description = "Build plus style greps from AGENTS.md (no em dash in content)"
 run = """
 npm run build
 npx astro check
+python3 scripts/content-index.py --out .content-index.json
+python3 scripts/check-dedupe.py
+python3 scripts/check-mdx.py
+python3 scripts/check-domains.py
 python3 scripts/check-smoke.py
 if grep -rn "—" src post-quantum-cryptography-analysis.md README.md pdf-source/pqc-industry-guide.html; then echo "FAIL: em dash found"; exit 1; fi
 echo "check OK"
 """
+
+[tasks.scout]
+description = "Run the PQC source scout into .scout-digest.md (network; optional FIRECRAWL_API_KEY)"
+run = "python3 scripts/scout-sources.py --state .scout-state/state.json --out-dir ."
+
+[tasks.scout-fixture]
+description = "Run the offline source scout fixture test"
+run = "python3 scripts/scout-sources.py --offline scripts/fixtures/scout --out-dir /tmp/scout-fixture-out --dry-run"
 
 [tasks.desloppify]
 description = "Install desloppify and run a full local scan + status"

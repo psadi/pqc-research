@@ -33,5 +33,9 @@ jobs:
         run: python3 scripts/check-smoke.py
       - name: Dedupe gate
         run: |
-          python3 scripts/content-index.py
+          python3 scripts/content-index.py --out .content-index.json
           python3 scripts/check-dedupe.py
+      - name: MDX plus outbound domain gates
+        run: |
+          python3 scripts/check-mdx.py
+          python3 scripts/check-domains.py

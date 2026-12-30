@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "One-stop-shop hub: PQC Fundamentals, role playbooks, source ecosystem plus all-source discovery scout",
+    "summary": "New /learn/, /roles/ playbooks (engineers, security, network, infrastructure, leadership), /ecosystem/ plus /sources.json; weekly scout polls 35 registered feeds plus budgeted Firecrawl discovery search; home reframed around general PQC industry guidance with RSA as one worked example.",
+    "href": "/learn/"
+  },
+  {
     "date": "2026-12-10",
     "title": "Stack upgrade: Astro 7 plus Node 24 plus astro check (PR #3 merge)",
     "summary": "Astro 7 plus Node 24 plus the astro check type gate merged via PR #3."

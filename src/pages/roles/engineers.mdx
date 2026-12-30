@@ -1,0 +1,48 @@
+---
+layout: ../../layouts/BaseLayout.astro
+title: "PQC Playbook for Engineers - Applications, Libraries plus Signing"
+description: "Post-quantum cryptography (PQC) playbook for application plus product engineers: inventory dependencies, ship hybrid TLS 1.3, prepare ML-DSA signatures, keep libraries crypto-agile plus read the standards."
+---
+
+# PQC Playbook for Engineers
+
+Your job is to make the code you build plus maintain work with post-quantum cryptography (PQC) without breaking users. You will not replace raw maths yourself. You will upgrade libraries, configure protocols plus certificate chains, test larger messages plus plan certificate plus signature changes.
+
+## What engineering owns
+
+- The cryptography used by your applications, APIs plus services: TLS (Transport Layer Security) connections, tokens, stored-key wrapping plus code signing.
+- Third-party dependencies plus language crypto stacks, including their versions plus update paths.
+- Application-level certificate, token plus signature handling: formats, field sizes plus error handling.
+- The evidence for your part of the cryptographic bill of materials (CBOM): owner, algorithm, parameter set, library plus data lifetime.
+
+## Start with the code plus dependencies
+
+Inventory every library plus service that terminates TLS, verifies certificates, signs artefacts or stores keys. Check which algorithms plus versions they support today, and whether updates deliver new algorithms through configuration or need a release. Use [Industry Guide section 6](/pqc-research/guide/#6-how-to-enable-pqc-in-products-practical-steps) plus the [Layer 1 checklist](/pqc-research/guide/#layer-1---applications-and-apis) as the working template.
+
+## Ship hybrid key exchange
+
+Enable TLS 1.3 with hybrid X25519MLKEM768 where your stack supports it. [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024) standardises three hybrid groups; X25519MLKEM768 is the usual default. Hybrid combines classical plus ML-KEM (Module-Lattice-Based Key Encapsulation Mechanism) key shares, so security holds if either half does. Test against real clients, proxies plus middleboxes: bigger ClientHello messages can spill past a single 1,500-byte packet. Pure ML-KEM profiles remain in standardisation; do not hard-code hybrid-only assumptions either.
+
+## Signatures, certificates plus code signing
+
+ML-DSA (Module-Lattice-Based Digital Signature Algorithm, FIPS 204) is the main signature replacement. ML-DSA-65 is the typical general-purpose choice, with 1,952-byte public keys plus 3,309-byte signatures; certificate chains, tokens plus storage need headroom. ML-DSA-44 is smaller plus ML-DSA-87 higher strength. For long-lived roots plus firmware anchors, SLH-DSA (Stateless Hash-Based Digital Signature Algorithm, FIPS 205) trades very large signatures for hash-based assumptions; signing is slow. Composite ML-DSA profiles for X.509 certificates plus CMS signed messages are [RFC 10073](https://www.rfc-editor.org/rfc/rfc10073) plus [RFC 10082](https://www.rfc-editor.org/rfc/rfc10082). For code signing, plan dual-signing during transition plus long-lived verification: see the guide's [code signing guidance](/pqc-research/guide/#layer-5---operating-system-and-kernel).
+
+## Keep the system crypto-agile
+
+Do not hard-code algorithm names, key sizes or signature lengths. Put algorithm choice plus downgrade protection in configuration, use library APIs that negotiate, plus rehearse a swap before you need it (for example ML-KEM to HQC or ML-DSA to FN-DSA for a test service). Keep libraries patched: implementation bugs, not the standard maths, cause most real failures. The [Industry Guide section 6](/pqc-research/guide/#6-how-to-enable-pqc-in-products-practical-steps) covers the sprint board; [NIST SP 800-227](https://csrc.nist.gov/pubs/sp/800/227/final) covers key-encapsulation mechanism usage plus combiners.
+
+## Engineering pitfalls
+
+- Assuming 32-byte keys plus 64-byte signatures; plan for roughly 1 KB plus key exchange shares plus roughly 3 KB signatures.
+- Deploying HQC (a code-based backup key exchange) or FN-DSA (compact lattice signatures) drafts as if they were final. Both are selected but their FIPS publications are pending.
+- Leaving a classical-only fallback path that silently negotiates weaker crypto.
+- Treating key rotation as separate from code release: make rotation plus algorithm config a configuration change, not a rearchitecture.
+- Rolling your own PQC implementation instead of using validated libraries plus tests.
+
+## Engineering research materials
+
+- [FIPS 203](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.203.pdf), [FIPS 204](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf), [FIPS 205](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.205.pdf) - NIST (National Institute of Standards and Technology) standards for ML-KEM, ML-DSA plus SLH-DSA.
+- [NIST SP 800-227](https://csrc.nist.gov/pubs/sp/800/227/final) - recommendations for key-encapsulation mechanisms plus combiners.
+- [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final) - transition rules plus 2030/2035 deadlines.
+- [Industry Guide section 3](/pqc-research/guide/#3-the-new-algorithms-in-plain-words), [section 6](/pqc-research/guide/#6-how-to-enable-pqc-in-products-practical-steps) plus [Appendix B1](/pqc-research/guide/#b1-product--application-team-one-sprint-board) - algorithms, enablement steps plus product checklist.
+- [References](/pqc-research/references/) plus [Source ecosystem](/pqc-research/ecosystem/) - full bibliography plus monitored research feeds.

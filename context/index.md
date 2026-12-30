@@ -36,6 +36,7 @@ stable entry Ids, Type/Status/Evidence headers, rejected alternatives kept.
 ## D
 
 - [design.md](design.md) - Graphite palette, Ghostty-style layout, dark-mode figures, logo wording
+- [discovery.md](discovery.md) - all-source PQC discovery scout, register feeds, capped Firecrawl search, digest rules
 
 ## E
 
@@ -46,6 +47,8 @@ stable entry Ids, Type/Status/Evidence headers, rejected alternatives kept.
 ## H
 
 ## I
+
+- [ia.md](ia.md) - one-stop PQC hub: fundamentals, role playbooks, source ecosystem, RSA as worked example only
 
 ## J
 

@@ -1,0 +1,50 @@
+---
+layout: ../../layouts/BaseLayout.astro
+title: "PQC Playbook for Infrastructure Teams - Cloud, Platform, OS plus Hardware"
+description: "Post-quantum cryptography (PQC) playbook for cloud, platform plus infrastructure teams: inventory keys plus certificates, update operating systems plus hardware roots, protect data at rest plus run crypto-agile rotation."
+---
+
+# PQC Playbook for Infrastructure Teams
+
+Infrastructure teams run the machinery cryptography depends on: cloud accounts, platforms, load balancers, key services, certificate lifecycles, operating systems plus hardware roots of trust. Post-quantum cryptography (PQC) work here is mostly inventory, upgrade paths plus rotation discipline.
+
+## What infrastructure teams own
+
+- Cloud plus data-centre foundations: virtual networks, load balancers, API gateways, container ingress plus service meshes, storage plus backup encryption.
+- Key plus secret services: key management services (KMS), hardware security modules (HSM), secrets managers plus what happens when algorithms change.
+- Certificate lifecycle: private certificate authorities (CAs), ACME (Automated Certificate Management Environment) or other issuance tooling, inventory plus renewal automation.
+- Operating systems, kernels plus boot chain: TLS (Transport Layer Security) offload, kernel crypto modules, Secure Boot keys plus package signing.
+- Hardware plus firmware: serverse hardware roots of trust, TPMs (trusted platform modules), network appliances plus embedded operational technology (OT) devices.
+- The cryptographic bill of materials (CBOM) plus automation that keeps it current.
+
+## Inventory cloud plus platform edges
+
+List every place TLS terminates plus every key store, including cloud-managed services you do not operate directly. For each: owner, algorithm plus parameter set, library or module version, data lifetime plus update path. Use infrastructure-as-code plus cloud inventory exports plus configuration scanning where available; record vendor-managed components too. The [Industry Guide section 6](/pqc-research/guide/#6-how-to-enable-pqc-in-products-practical-steps) gives the record fields plus the [Layer 4 section](/pqc-research/guide/#layer-4---identity-and-pki) covers certificate authority hierarchies plus HSM partitions.
+
+## Keys, data at rest plus backups
+
+Recorded backups plus archives face the same harvest-now-decrypt-later risk as traffic. Re-encrypt long-lived backups plus database keys, or wrap them with hybrid ML-KEM (Module-Lattice-Based Key Encapsulation Mechanism) where your key service supports it; plan a fallback where the service does not. Keep key rotation plus re-encryption runbooks current. The [Industry Guide section 6](/pqc-research/guide/#6-how-to-enable-pqc-in-products-practical-steps) covers data-at-rest steps plus the [Appendix B3 checklist](/pqc-research/guide/#b3-platform--kernel--hardware-team) covers platform work.
+
+## Operating systems, kernels plus hardware
+
+Follow library versions in your OS images plus keep kernel TLS (kTLS) plus IPsec (Internet Protocol Security) offload paths tested with PQC handshakes. Upgrade secure boot plus boot-key chains toward hash-based signatures, for example LMS or XMSS under [NIST SP 800-208](https://csrc.nist.gov/pubs/sp/800/208/final), plus SLH-DSA (Stateless Hash-Based Digital Signature Algorithm, FIPS 205) where verification must last years. Anything with a fixed RSA (the public-key cryptosystem named after Rivest, Shamir, Adleman) or elliptic-curve root of trust, including TPM firmware, secure elements plus industrial controllers, needs an explicit answer: field-updatable, gateway-wrapped or replacement-funded. Hardware lead times are the longest link; start purchase requirements now.
+
+## Rollout plus recovery
+
+Run change management that treats algorithm swap as configuration, not rearchitecture: keep approved algorithm profiles in configuration, test full handshake plus certificate chains in staging, plus rehearse a swap. Validate backups plus restore plus key-rotation recovery before the production cutover. Capture rollback plans: if a new hybrid profile breaks an appliance, what is the safe fallback plus who owns the exception? Keep update paths tested for offline plus embedded sites that cannot pull updates.
+
+## Infrastructure pitfalls
+
+- Treating cloud provider PQC support as automatic: check default profiles, regions, managed services plus backend legs.
+- Missing keys hidden in application configs, container images, CI/CD (continuous integration plus delivery) pipelines plus scripts.
+- Forgetting firmware plus HSMs in the inventory; they have the longest refresh cycles plus weakest update paths.
+- Assuming an HSM or key service will support a new algorithm through firmware; ask the vendor for validated versions plus dates.
+- Storing long-lived data encrypted under classical-only keys while waiting for a platform upgrade.
+
+## Infrastructure research materials
+
+- [Industry Guide sections 4-6](/pqc-research/guide/#4-security-at-every-layer---where-pqc-must-land) - layers from applications to hardware plus enablement steps.
+- [Appendix A1 parameter sizes](/pqc-research/guide/#a1-parameter-sets-and-sizes-bytes) plus [A2 protocol readiness](/pqc-research/guide/#a2-protocol-readiness) - sizing plus status.
+- [Appendix B3](/pqc-research/guide/#b3-platform--kernel--hardware-team) - platform, kernel plus hardware checklist.
+- [NIST SP 800-208](https://csrc.nist.gov/pubs/sp/800/208/final) plus [FIPS 205](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.205.pdf) - stateful plus stateless hash-based signing.
+- [References](/pqc-research/references/) plus [Source ecosystem](/pqc-research/ecosystem/) - standards, vendor plus operations feeds.

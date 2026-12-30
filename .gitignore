@@ -13,3 +13,7 @@ __pycache__/
 AUDIT_REPORT.md
 
 scorecard.png
+.scout-state/
+.scout-digest.md
+.scout-digest.json
+.agentic-prompt-full.txt

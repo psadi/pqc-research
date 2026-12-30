@@ -1,0 +1,52 @@
+---
+layout: ../../layouts/BaseLayout.astro
+title: "PQC Playbook for Network Teams - TLS, IPsec, VPN plus Handshake Sizes"
+description: "Post-quantum cryptography (PQC) playbook for network plus telecom teams: test larger handshakes, enable hybrid TLS 1.3 plus IPsec PPK, plan IKEv2 ML-KEM plus avoid middlebox surprises."
+---
+
+# PQC Playbook for Network Teams
+
+Network teams make the traffic path carry post-quantum cryptography (PQC). The biggest early constraint is not algorithm speed; it is message size: hybrid key exchange makes TLS (Transport Layer Security) plus IPsec (Internet Protocol Security) handshakes bigger, plus old middleboxes, inspection devices plus telemetry may not handle them.
+
+## What network teams own
+
+- TLS terminators plus passthrough paths: load balancers, reverse proxies, web gateways, content delivery networks plus service meshes.
+- IPsec (Internet Protocol Security) plus VPN (virtual private network) tunnels, IKEv2 (Internet Key Exchange version 2) gateways plus remote access.
+- SSH (Secure Shell) access paths, jump hosts plus automation.
+- Firewalls, intrusion detection plus prevention systems, network detection plus response, packet brokers plus capture tools that inspect encrypted traffic.
+- Router, switch plus middlebox firmware upgrade plans plus MTU plus fragmentation behavior.
+
+## Protocol choices by path
+
+- **TLS 1.3 plus QUIC:** hybrid key exchange is standardised in [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024) with X25519MLKEM768, SecP256r1MLKEM768 plus SecP384r1MLKEM1024. X25519MLKEM768 is the default starting point. QUIC inherits TLS 1.3 key exchange. Disable TLS 1.2 and older on sensitive paths where feasible.
+- **IPsec plus IKEv2:** deploy post-quantum pre-shared keys (PPK) per [RFC 8784](https://www.rfc-editor.org/rfc/rfc8784) for interim protection without growing the handshake; plan ML-KEM in IKEv2 when products ship it. For US national security systems, CNSA 2.0 requires pure ML-KEM-1024 profiles; hybrid is not automatically compliant.
+- **SSH:** move servers plus clients to builds supporting hybrid key exchange; inventory classical-only hosts plus automation keys.
+- **Authentication:** certificate chains grow substantially with ML-DSA. Test server plus client certificate size against every gateway limit before rollout; composite ML-DSA profiles are defined in [RFC 10073](https://www.rfc-editor.org/rfc/rfc10073).
+
+## Plan for bigger messages plus telemetry limits
+
+Measure real handshake sizes on your path, not just library defaults. A hybrid ClientHello plus certificate chain may span multiple packets; capture the full exchange plus test from real client networks. Check:
+
+- firewall, load balancer plus proxy buffer plus inspection limits for larger handshakes plus certificate chains;
+- intrusion detection plus network detection systems that lose visibility or misclassify larger encrypted records;
+- MTU, fragmentation plus retransmission behavior plus handshake latency under load;
+- CPU plus memory cost of ML-KEM plus ML-DSA termination at your rate limits.
+
+The [Appendix A2 protocol readiness table](/pqc-research/guide/#a2-protocol-readiness) lists status plus the [handshake size diagram](/pqc-research/guide/#5-why-bigger-handshakes-are-breaking-old-network-gear) shows the size jump. [NCSC TLS guidance](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines) plus the [Guide section 5](/pqc-research/guide/#5-why-bigger-handshakes-are-breaking-old-network-gear) add deployment details.
+
+## Network pitfalls
+
+- Assuming a vendor "supports PQC" means hybrid is enabled plus tested end to end.
+- Forgetting load balancer to backend legs, monitoring probes plus out-of-band paths; inventory every segment plus every TLS-terminating hop.
+- Planning signature migration before key exchange; long-lived recorded traffic is the earlier exposure.
+- Leaving old TLS plus SSH profiles reachable so clients silently negotiate classical-only.
+- Buying inspection hardware plus firmware without asking whether it parses larger PQC handshakes plus certificates.
+
+## Network research materials
+
+- [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024) - hybrid TLS 1.3 key agreement.
+- [RFC 8784](https://www.rfc-editor.org/rfc/rfc8784) - IKEv2 post-quantum pre-shared key.
+- [RFC 10073](https://www.rfc-editor.org/rfc/rfc10073) plus [RFC 10082](https://www.rfc-editor.org/rfc/rfc10082) - composite ML-DSA for X.509 plus CMS (Cryptographic Message Syntax).
+- [Industry Guide sections 4-5](/pqc-research/guide/#4-security-at-every-layer---where-pqc-must-land) plus [Appendix A2](/pqc-research/guide/#a2-protocol-readiness) - layer guidance plus protocol status.
+- [Network plus operations section](/pqc-research/guide/#7-network-security-operations-for-the-pqc-era) plus [Appendix B2](/pqc-research/guide/#b2-network-team) - network checklist.
+- [Source ecosystem](/pqc-research/ecosystem/) - IETF (Internet Engineering Task Force) drafts, vendor blogs plus monitoring feeds.

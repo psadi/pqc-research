@@ -1,0 +1,46 @@
+---
+layout: ../../layouts/BaseLayout.astro
+title: "PQC Playbook for Leadership - Budget, Roadmap plus Board Questions"
+description: "Post-quantum cryptography (PQC) playbook for executives plus programme owners: why now, four funded workstreams, deadlines plus governance, metrics plus questions to ask."
+---
+
+# PQC Playbook for Leadership
+
+Post-quantum cryptography (PQC) is a multi-year migration programme, not a one-off software patch. The quantum computer that breaks RSA (the public-key cryptosystem named after Rivest, Shamir, Adleman) plus elliptic-curve cryptography (ECC) is not here today, but data recorded now can be decrypted later, plus migration lead times span years. Leaders decide scope, funding, sequencing plus ownership.
+
+## The business case in one page
+
+- **The risk is recording plus decrypt first.** An adversary can copy encrypted data or keys today plus hold them until a cryptographically relevant quantum computer can decrypt them. Data with long confidentiality life is exposed first.
+- **Standards exist; implementation is the bottleneck.** [NIST](https://www.nist.gov/pqc) (National Institute of Standards and Technology) finalised ML-KEM (FIPS 203), ML-DSA (FIPS 204) plus SLH-DSA (FIPS 205) in 2024; two more algorithms are selected but not yet final. Migration is engineering plus governance, not a research wait.
+- **Deadlines are already scheduled.** [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final) deprecates quantum-vulnerable public-key algorithms after 2030 plus disallows them after 2035. US federal high-impact systems face 2030 for key establishment plus 2031 for signatures under [Executive Order 14412](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/), plus national security systems follow [NSA (National Security Agency) CNSA 2.0](https://www.nsa.gov/Resources/CNSA-Suite/). UK [NCSC](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines) plus EU plus other regimes publish comparable endpoints.
+
+The December 2026 RSA scare was a rumour-driven episode; it is useful as a worked example of verifying claims against primary sources, not as the core reason for the programme. The [Evidence Analysis](/pqc-research/analysis/) holds the receipts.
+
+## Fund these four workstreams
+
+1. **Discovery plus inventory.** Build plus maintain a cryptographic bill of materials (CBOM) across applications, networks, cloud plus hardware. Fund tooling plus owner time; an incomplete inventory blocks every later decision.
+2. **Key exchange for long-lived data.** Enable hybrid TLS (Transport Layer Security) 1.3 plus IPsec (Internet Protocol Security) paths using hybrid ML-KEM plus classical key exchange. This reduces harvest-now-decrypt-later exposure plus buys time for signatures.
+3. **Signatures, PKI plus firmware.** Plan certificate authority (CA) plus certificate re-issue, code signing plus firmware signing with ML-DSA or SLH-DSA. These have the longest lead times plus touch partners plus auditors. The [Industry Guide section 4](/pqc-research/guide/#4-security-at-every-layer---where-pqc-must-land) maps who owns each layer.
+4. **Crypto-agility plus supplier leverage.** Require algorithm swap by configuration, supplier roadmaps plus update paths in contracts, plus current hardware purchase requirements. The [Industry Guide section 8](/pqc-research/guide/#8-what-industry-should-do-next---by-role) lists actions by role.
+
+## Deadlines plus governance
+
+Set one accountable programme owner plus a cross-functional steering group covering engineering, security, network, infrastructure, procurement plus legal. Map each system to the regime that binds it, record exceptions with dates, plus report progress regularly. Provide budget for hardware refresh cycles that cannot be updated in place; the [Appendix B](/pqc-research/guide/#appendix-b---layer-by-layer-rollout-checklists) checklists give teams an actionable starting point. Use the [roles hub](/pqc-research/roles/) to route each team.
+
+## Metrics plus board questions
+
+Track concrete indicators: percentage of systems inventoried, percentage of externally exposed plus long-lived traffic on hybrid key exchange, certificate authority plus signing readiness, hardware plus firmware update coverage, plus number of overdue exceptions. Ask management regularly:
+
+- Which systems still rely on classical-only key exchange plus what is the removal date?
+- What is our crypto-agility evidence: can we swap algorithm by configuration plus have we rehearsed it?
+- Which supplier commitments are dated plus verifiable, plus what happens if a vendor misses them?
+- How many hardware plus firmware assets cannot be updated plus what is the replacement budget?
+
+## Leadership research materials
+
+- [PQC Fundamentals](/pqc-research/learn/) - the short plain-language brief for your organisation.
+- [Industry Guide section 1](/pqc-research/guide/#1-the-short-version---decisions-for-leadership) - one-page decisions for leadership.
+- [Industry Guide section 8](/pqc-research/guide/#8-what-industry-should-do-next---by-role) - actions by role.
+- [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final) - deprecation plus transition deadlines.
+- [References](/pqc-research/references/) - primary sources behind every claim.
+- [Source ecosystem](/pqc-research/ecosystem/) - standards, vendor plus reporting feeds to monitor.

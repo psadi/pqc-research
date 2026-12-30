@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "description": "Offline scout fixtures for scripts/scout-sources.py --offline.",
+  "limits": {"maxEnabledFeeds": 80, "maxFirecrawlCallsPerScout": 0, "windowDays": 21, "maxDigestItems": 60},
+  "discovery_queries": [],
+  "feeds": [
+    {"id": "fixture-rss", "name": "Fixture RSS", "type": "rss", "url": "https://example.org/rss.xml", "file": "sample-rss.xml", "category": "standards-gov", "authorityTier": 1, "enabled": true, "addedBy": "fixture", "addedDate": "2026-12-31", "notes": "valid RSS"},
+    {"id": "fixture-atom", "name": "Fixture Atom", "type": "atom", "url": "https://example.org/atom.xml", "file": "sample-atom.xml", "category": "research", "authorityTier": 3, "enabled": true, "addedBy": "fixture", "addedDate": "2026-12-31", "notes": "valid Atom"},
+    {"id": "fixture-json", "name": "Fixture JSON", "type": "json", "url": "https://example.org/results.json", "file": "sample-json.json", "category": "standards-gov", "authorityTier": 1, "enabled": true, "addedBy": "fixture", "addedDate": "2026-12-31", "notes": "valid JSON"},
+    {"id": "fixture-bad", "name": "Fixture Bad XML", "type": "rss", "url": "https://example.org/bad.xml", "file": "bad.xml", "category": "news", "authorityTier": 4, "enabled": true, "addedBy": "fixture", "addedDate": "2026-12-31", "notes": "malformed XML must not crash"},
+    {"id": "fixture-page", "name": "Fixture Page", "type": "page", "url": "https://example.org/page.html", "file": "sample-page.html", "category": "standards-gov", "authorityTier": 1, "enabled": true, "addedBy": "fixture", "addedDate": "2026-12-31", "notes": "HTML baseline"}
+  ]
+}

@@ -31,11 +31,13 @@ function indexFile(page: string, route: string, relPath: string, fallbackTitle: 
   // resolve candidate paths from the project root (cwd during build). Pick
   // the first candidate that exists, then read it exactly once.
   const base = relPath.split('/').pop() ?? relPath;
+  const strippedRel = relPath.replace(/^\.\.\/\.\.\//, '').replace(/^\.\//, '');
   const candidates = [
     fileURLToPath(new URL(relPath, import.meta.url)),
+    join(process.cwd(), 'src/pages', relPath.replace(/^\.\//, '').replace(/^\.\.\/\.\.\//, '')),
     join(process.cwd(), 'src/pages', base),
     join(process.cwd(), base),
-    join(process.cwd(), relPath.replace(/^\.\.\/\.\.\//, '').replace(/^\.\//, '')),
+    join(process.cwd(), strippedRel),
   ];
   const found = candidates.find((c) => existsSync(c));
   if (found) {
