@@ -86,3 +86,29 @@ AGENT_SUMMARY.md plus passing gates as completion evidence.
 Right instinct for code, wrong ceremony for docs collation. Revisit if
 the repo grows executable product code, or if an agent error reaches the
 live site and a human gate would plausibly have caught it.
+
+## Allowlist caps raised to 24 files / 500 lines for broad scout updates
+
+**Id:** 08a9d630-ec96-4179-afe8-0ec810812405
+**Type:** platform
+**Status:** active
+**Evidence:** confirmed
+**Source:** first full all-source scout run 31 Dec 2026 (run 52846799540): 19 changed files, 366 lines, all build/dedupe/MDX/domain/PDF gates passed, blocked only by 12-file cap
+**Revisit when:** a normal update routinely exceeds 24 files or 500 lines, or agent output quality degrades
+
+**Decision:** allowlist gate caps move from 12 files / 400 lines to
+24 files / 500 lines per run. The allowlisted path set is unchanged.
+
+**Reason:** the new one-stop hub spans fundamentals, role playbooks,
+ecosystem, guide, analysis, references, graph plus the source registry, and
+the scout-led refresh legitimately touches many of them in one pass. 19
+files / 366 lines published nothing only because the old file cap assumed
+a single-page weekly diff. All safety gates (protected restore, allowlist
+paths, build, dedupe, MDX, domain, PDF churn guard) still enforce.
+
+**Rejected alternative:** keep 12 files. It forces agents to split one
+coherent update across multiple runs or drop valid role-page changes.
+
+**Rejected alternative:** remove caps entirely. Caps bound blast radius
+plus make runaway edits visible in the job log.
+

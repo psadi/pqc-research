@@ -2,7 +2,7 @@
 
 Purpose: one row per run of the agentic content update workflow
 (`.github/workflows/agentic-update.yml`). This file is the dataset for
-allowlist caps (audit C2: 12 files / 400 lines per run) plus kill-switch
+allowlist caps (audit C2, tuned after first broad scout run: 24 files / 500 lines per run) plus kill-switch
 thresholds (audit C6).
 
 Who writes it:

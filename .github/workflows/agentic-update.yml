@@ -279,15 +279,15 @@ jobs:
       # Allowlist gate (audit C2/H2) - plain git/shell only, executes no agent
       # code. Protected paths were restored above, so scripts/ plus tooling
       # used here are pristine. Fails the run when any changed path is outside
-      # .github/agent-allowlist.txt, or when caps are exceeded (12 files /
-      # 400 changed lines per run - tune from context/runs.md data). Changed
+      # .github/agent-allowlist.txt, or when caps are exceeded (24 files /
+      # 500 changed lines per run - raised from 12/400 after the first broad scout run touched 19 files / 366 lines). Changed
       # files are the union of worktree-vs-base, index-vs-base, base...HEAD
       # (covers an agent that committed locally) plus untracked files.
       # Scratch artifacts that are never committed (AGENT_SUMMARY.md,
       # brief.txt, .agentic-prompt.txt, .content-index.json, generated MCP
       # config) are excluded. The PDF churn guard runs first here so that
       # regenerated PDF binaries count only when a PDF source changed.
-      - name: Allowlist gate (paths in .github/agent-allowlist.txt, caps 12 files / 400 lines)
+      - name: Allowlist gate (paths in .github/agent-allowlist.txt, caps 24 files / 500 lines)
         env:
           BASE_SHA: ${{ github.sha }}
         run: |
@@ -342,13 +342,13 @@ jobs:
             n=$(wc -l < "$f" 2>/dev/null || echo 0)
             line_count=$(( line_count + n ))
           done < <(git ls-files --others --exclude-standard)
-          echo "Allowlist gate: $file_count changed file(s), $line_count changed line(s) (caps: 12 files, 400 lines)."
-          if [ "$file_count" -gt 12 ]; then
-            echo "::error::Changed-file count $file_count exceeds cap of 12."
+          echo "Allowlist gate: $file_count changed file(s), $line_count changed line(s) (caps: 24 files, 500 lines)."
+          if [ "$file_count" -gt 24 ]; then
+            echo "::error::Changed-file count $file_count exceeds cap of 24."
             fail=1
           fi
-          if [ "$line_count" -gt 400 ]; then
-            echo "::error::Changed-line count $line_count exceeds cap of 400."
+          if [ "$line_count" -gt 500 ]; then
+            echo "::error::Changed-line count $line_count exceeds cap of 500."
             fail=1
           fi
           if [ "$fail" -ne 0 ]; then
