@@ -185,3 +185,18 @@ shareable print artefact.
 **Rejected alternative:** keep repo-root duplicate PDFs. GitHub blob views
 of the root copies were the only benefit, outweighed by doubled binary
 churn on every rebuild.
+
+## NIST transition page supersedes IR 8547 dates; federal targets stay separate
+
+**Id:** 5f2215b4-9e89-43b7-929e-c5a7e62cfe86
+**Type:** decision
+**Status:** active
+**Evidence:** confirmed
+**Source:** NIST CSRC Cryptographic Algorithm Transitions page (created 23 Dec 2026, updated 30 Dec 2026) plus NIST/USG follow-up joint statement (30 Dec 2026) plus NCSC response (30 Dec 2026), verified directly in the 31 Dec 2026 cycle
+**Revisit when:** NIST updates the transition page, or OMB/EO 14412 federal dates change
+
+**Decision:** use the NIST CSRC Cryptographic Algorithm Transitions page as the current source for NIST algorithm status plus dates: smaller curves including P-256 plus Ed25519 deprecated now and disallowed after 31 Dec 2027; RSA plus curves of 384 bits or more deprecated after 31 Dec 2028; planned general disallowance after 31 Dec 2032. Note IR 8547 as superseded for those transition dates while retaining its historical entry. Keep US federal 2030/2031 targets, CNSA 2.0 2027/2030/2031 milestones, UK 2028/2031/2035 plus EU 2030/2035 dates stated separately. Label the USCC 24-month proposal as a Commission recommendation, not law.
+
+**Reason:** the page explicitly states its statuses plus dates supersede SP 800-131A plus NIST IR 8547. The 30 Dec joint follow-up names Digital Signature Algorithm (DSA), deprecated Diffie-Hellman groups, pairing-based crypto plus prime-field ECC other than P-384/P-521 as priorities, while NCSC said the US update does not change its UK timelines. Treating all dates as one "2030/2035" deadline misled readers about the 2027 smaller-curve cutoff and concealed the separate statutory federal targets.
+
+**Rejected alternative:** leave 2030/2035 as the only deadline pair. Simpler, but stale against a tier-1 primary page plus misses the 2027 smaller-curve cutoff. Also rejected: describe P-256 or Ed25519 as broken. Deprecated status is a migration deadline, not a cryptanalytic result.

@@ -76,6 +76,18 @@
       "notes": "CSRC project page for FIPS plus transition news; page-hash change detection."
     },
     {
+      "id": "nist-crypto-transitions",
+      "name": "NIST Cryptographic Algorithm Transitions",
+      "type": "page",
+      "url": "https://csrc.nist.gov/projects/crypto-transitions",
+      "category": "standards-gov",
+      "authorityTier": 1,
+      "enabled": true,
+      "addedBy": "agent",
+      "addedDate": "2026-12-31",
+      "notes": "NIST algorithm status plus transition dates; states it supersedes SP 800-131A plus IR 8547 dates. Page-hash change detection."
+    },
+    {
       "id": "cisa-advisories",
       "name": "CISA cybersecurity advisories",
       "type": "rss",

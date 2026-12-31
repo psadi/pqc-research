@@ -4,7 +4,7 @@ One-stop, vendor-neutral hub for post-quantum cryptography (PQC): what PQC is, w
 
 **Live site:** https://psadi.github.io/pqc-research/
 
-Migration target: 2030-2035. RSA-2048 is not broken today; data encrypted now can be recorded plus decrypted later. The December 2026 RSA scare is one worked example, not the site's main subject.
+Migration target: NIST transition milestones run from 31 Dec 2027 to 31 Dec 2032, alongside 2030-2035 national targets. RSA-2048 is not broken today; data encrypted now can be recorded plus decrypted later. The December 2026 RSA scare is one worked example, not the site's main subject.
 
 ## Contents
 
@@ -15,7 +15,7 @@ Migration target: 2030-2035. RSA-2048 is not broken today; data encrypted now ca
 | [Industry Guide](https://psadi.github.io/pqc-research/guide/) | Plain-language guide: algorithms, layers, rollout checklists, videos |
 | [Source Ecosystem](https://psadi.github.io/pqc-research/ecosystem/) | Every monitored standards, vendor, research plus news source (`/sources.json`) |
 | [Evidence Analysis](https://psadi.github.io/pqc-research/analysis/) | Claim-by-claim fact check: verified vs reported vs debunked |
-| [References](https://psadi.github.io/pqc-research/references/) | Timeline plus full bibliography ([S1]-[S45], [A1]-[A51]) |
+| [References](https://psadi.github.io/pqc-research/references/) | Timeline plus full bibliography ([S1]-[S60], [A1]-[A51]) |
 | [Knowledge Graph](https://psadi.github.io/pqc-research/graph/) | Concepts plus sources as traversable data (`/graph.json`) |
 | [PDF editions](https://psadi.github.io/pqc-research/) | Industry Guide, Executive Brief, Evidence Analysis (Download menu) |
 

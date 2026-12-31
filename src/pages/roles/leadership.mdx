@@ -12,7 +12,7 @@ Post-quantum cryptography (PQC) is a multi-year migration programme, not a one-o
 
 - **The risk is recording plus decrypt first.** An adversary can copy encrypted data or keys today plus hold them until a cryptographically relevant quantum computer can decrypt them. Data with long confidentiality life is exposed first.
 - **Standards exist; implementation is the bottleneck.** [NIST](https://www.nist.gov/pqc) (National Institute of Standards and Technology) finalised ML-KEM (FIPS 203), ML-DSA (FIPS 204) plus SLH-DSA (FIPS 205) in 2024; two more algorithms are selected but not yet final. Migration is engineering plus governance, not a research wait.
-- **Deadlines are already scheduled.** [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final) deprecates quantum-vulnerable public-key algorithms after 2030 plus disallows them after 2035. US federal high-impact systems face 2030 for key establishment plus 2031 for signatures under [Executive Order 14412](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/), plus national security systems follow [NSA (National Security Agency) CNSA 2.0](https://www.nsa.gov/Resources/CNSA-Suite/). UK [NCSC](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines) plus EU plus other regimes publish comparable endpoints.
+- **Deadlines are already scheduled.** NIST's [Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions) page (updated 30 Dec 2026) deprecates curves smaller than 384 bits including P-256 plus Ed25519 now plus disallows them after 31 Dec 2027, deprecates RSA plus larger curves after 31 Dec 2028, plus plans general disallowance after 31 Dec 2032; these dates supersede NIST IR 8547. US federal high-impact systems face 2030 for key establishment plus 2031 for signatures under [Executive Order 14412](https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/), plus national security systems follow [NSA (National Security Agency) CNSA 2.0](https://www.nsa.gov/Resources/CNSA-Suite/). UK [NCSC](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines) plus EU plus other regimes publish comparable endpoints.
 
 The December 2026 RSA scare was a rumour-driven episode; it is useful as a worked example of verifying claims against primary sources, not as the core reason for the programme. The [Evidence Analysis](/pqc-research/analysis/) holds the receipts.
 
@@ -41,6 +41,6 @@ Track concrete indicators: percentage of systems inventoried, percentage of exte
 - [PQC Fundamentals](/pqc-research/learn/) - the short plain-language brief for your organisation.
 - [Industry Guide section 1](/pqc-research/guide/#1-the-short-version---decisions-for-leadership) - one-page decisions for leadership.
 - [Industry Guide section 8](/pqc-research/guide/#8-what-industry-should-do-next---by-role) - actions by role.
-- [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final) - deprecation plus transition deadlines.
+- [NIST Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions) - current deprecation plus transition deadlines.
 - [References](/pqc-research/references/) - primary sources behind every claim.
 - [Source ecosystem](/pqc-research/ecosystem/) - standards, vendor plus reporting feeds to monitor.

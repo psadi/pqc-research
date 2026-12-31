@@ -30,7 +30,7 @@ ul { margin: 2pt 0 8pt 14pt; padding: 0; } li { margin-bottom: 4pt; }
   <p>December 2026 · Companion to the Industry Guide (21 pp.) plus the Evidence Analysis. Web edition: https://psadi.github.io/pqc-research/</p>
 </div>
 
-<div class="callout"><strong>Bottom line:</strong> RSA-2048 has not been broken. Recorded traffic is still exposed to future decryption. Official deadlines land in 2030-2035. Fund inventory plus hybrid TLS now.</div>
+<div class="callout"><strong>Bottom line:</strong> RSA-2048 has not been broken. Recorded traffic is still exposed to future decryption. NIST's 30 Dec 2026 transition milestones run from 31 Dec 2027 for smaller curves to planned general disallowance after 31 Dec 2032, alongside 2030-2035 national targets. Fund inventory plus hybrid TLS now.</div>
 
 <h2>What happened</h2>
 <table>
@@ -46,10 +46,13 @@ ul { margin: 2pt 0 8pt 14pt; padding: 0; } li { margin-bottom: 4pt; }
 <tr><th>Date</th><th>Milestone</th></tr>
 <tr><td>Aug 2024 ✓</td><td>NIST FIPS 203 (ML-KEM), 204 (ML-DSA), 205 (SLH-DSA) final</td></tr>
 <tr><td>1 Jan 2027</td><td>CNSA 2.0 required in new US national security acquisitions</td></tr>
+<tr><td>After 31 Dec 2027</td><td>NIST transition page: curves smaller than 384 bits including P-256 plus Ed25519 disallowed (legacy verification excepted).</td></tr>
 <tr><td>2028 / 2031</td><td>UK NCSC: complete discovery by 2028; highest-priority migration by 2031</td></tr>
-<tr><td>31 Dec 2030</td><td>Quantum-vulnerable public-key crypto deprecated (NIST IR 8547). US federal key establishment complete. EU high-risk transition complete.</td></tr>
+<tr><td>After 31 Dec 2028</td><td>NIST transition page: RSA plus curves of 384 bits or more deprecated.</td></tr>
+<tr><td>31 Dec 2030</td><td>US federal key establishment complete. EU high-risk transition complete.</td></tr>
 <tr><td>31 Dec 2031</td><td>US federal PQC signatures for high-impact systems. CNSA 2.0 mandated for NSS.</td></tr>
-<tr><td>2035</td><td>Classical public-key algorithms disallowed under NIST standards. Full migration target in US, UK plus EU roadmaps.</td></tr>
+<tr><td>After 31 Dec 2032</td><td>NIST transition page: quantum-vulnerable public-key algorithms planned to be generally disallowed.</td></tr>
+<tr><td>2035</td><td>Full migration target in UK plus EU roadmaps; NIST general disallowance is planned after 31 Dec 2032.</td></tr>
 </table>
 
 <h2>Algorithms in one line each</h2>
@@ -64,7 +67,7 @@ ul { margin: 2pt 0 8pt 14pt; padding: 0; } li { margin-bottom: 4pt; }
 
 <h2>Do this year</h2>
 <ul>
-<li>✓ Assign a named PQC owner plus a dated programme plan tied to 2030/2031/2035.</li>
+<li>✓ Assign a named PQC owner plus a dated programme plan tied to NIST's 2027-2032 milestones plus 2030/2031/2035 national deadlines.</li>
 <li>✓ Build the crypto inventory (CBOM) from code scans, certificate stores, HSMs plus wire observation of negotiated algorithms.</li>
 <li>✓ Turn on hybrid TLS 1.3 for long-lived data at load balancers plus API gateways. Keep classical-only paths off sensitive traffic.</li>
 <li>✓ Add IPsec PPK (RFC 8784) to branch plus site tunnels; log negotiated crypto per session into the SIEM.</li>
@@ -80,6 +83,6 @@ ul { margin: 2pt 0 8pt 14pt; padding: 0; } li { margin-bottom: 4pt; }
 <li><strong>Web guide plus videos:</strong> https://psadi.github.io/pqc-research/guide/</li>
 <li><strong>References tab:</strong> https://psadi.github.io/pqc-research/references/</li>
 </ul>
-<p class="small">General information, not compliance advice. Confirm deadlines plus algorithm profiles against NIST IR 8547, CNSA 2.0, plus your sector regulator. Originals win over this summary - follow the linked sources.</p>
+<p class="small">General information, not compliance advice. Confirm deadlines plus algorithm profiles against the NIST Cryptographic Algorithm Transitions page, CNSA 2.0, plus your sector regulator. Originals win over this summary - follow the linked sources.</p>
 </body>
 </html>

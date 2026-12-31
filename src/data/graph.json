@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30",
+  "generated": "2026-12-31",
   "description": "Knowledge graph for PQC - Issues, Readiness (psadi.github.io/pqc-research). Nodes are concepts, algorithms, sources, events and verdicts. Edges are labelled with the relationship (the why) between them. Every node links to the guide section or source that substantiates it.",
   "nodes": [
     {
@@ -112,14 +112,14 @@
       "label": "Hybrid TLS 1.3 (RFC 10024)",
       "type": "concept",
       "url": "/pqc-research/guide/#layer-2---transport-tls-quic-ssh",
-      "desc": "Standardised hybrid groups X25519MLKEM768 plus SecP256r1MLKEM768 plus SecP384r1MLKEM1024 for TLS 1.3 plus QUIC, finalised Aug 2026 [S3]. Pure MLKEM768 pending final RFC [S37]."
+      "desc": "Standardised hybrid groups X25519MLKEM768 plus SecP256r1MLKEM768 plus SecP384r1MLKEM1024 for TLS 1.3 plus QUIC, finalised Aug 2026 [S3]. Pure MLKEM768 pending final RFC [S37]; pure ML-DSA TLS draft-ietf-tls-mldsa-06 in RFC Editor queue [S53]."
     },
     {
       "id": "compositemldsa",
       "label": "Composite ML-DSA (RFC 10073)",
       "type": "concept",
       "url": "/pqc-research/guide/#layer-4---identity-and-pki",
-      "desc": "Hybrid signature algorithms combining ML-DSA with classical RSA, ECDSA, Ed25519 or Ed448 in one X.509 certificate signature (RFC 10073, Nov 2026), with signed-message conventions in RFC 10082 [S40][S41]. TLS 1.3 authentication code points entered working-group last call on 21 Dec 2026 [S43]."
+      "desc": "Hybrid signature algorithms combining ML-DSA with classical RSA, ECDSA, Ed25519 or Ed448 in one X.509 certificate signature (RFC 10073, Nov 2026), with signed-message conventions in RFC 10082 [S40][S41]. TLS 1.3 authentication code points entered working-group last call on 21 Dec 2026 [S43]; separate pure ML-DSA TLS draft in RFC Editor queue [S53]."
     },
     {
       "id": "ipsec",
@@ -165,10 +165,10 @@
     },
     {
       "id": "ir8547",
-      "label": "NIST IR 8547 deadlines",
+      "label": "NIST IR 8547 (transition dates superseded)",
       "type": "event",
       "url": "/pqc-research/guide/#a4-timeline-to-2035",
-      "desc": "Final Oct 2026: quantum-vulnerable public-key crypto deprecated after 2030, disallowed after 2035, at every key size."
+      "desc": "Final Oct 2026: quantum-vulnerable public-key crypto deprecated after 2030, disallowed after 2035, at every key size. Transition dates superseded by NIST Cryptographic Algorithm Transitions page on 30 Dec 2026 [S46]."
     },
     {
       "id": "qhardware",
@@ -182,21 +182,21 @@
       "label": "NIST",
       "type": "source",
       "url": "/pqc-research/references/",
-      "desc": "Standards author: FIPS 203/204/205 (Aug 2024), HQC selection (Mar 2025), IR 8547 (Oct 2026), Dec 2026 statement."
+      "desc": "Standards author: FIPS 203/204/205 (Aug 2024), HQC selection (Mar 2025), IR 8547 (Oct 2026), 3 Dec 2026 statement, 30 Dec 2026 Cryptographic Algorithm Transitions page plus joint follow-up statement [S11][S46][S47]."
     },
     {
       "id": "nsa",
       "label": "NSA · CISA · ONCD",
       "type": "source",
       "url": "/pqc-research/references/",
-      "desc": "US agencies behind the 2 Dec 2026 joint statement plus CNSA 2.0 migration deadlines. Co-authors of joint vendor-readiness questions, last reviewed 5 Nov 2026 [S39]."
+      "desc": "US agencies behind the 2 Dec 2026 joint statement plus CNSA 2.0 migration deadlines. Co-authors of joint vendor-readiness questions, last reviewed 5 Nov 2026 [S39]; co-issued 30 Dec 2026 follow-up statement naming DSA, deprecated Diffie-Hellman groups, pairing-based crypto plus smaller-curve ECC as priorities [S47]."
     },
     {
       "id": "ietf",
       "label": "IETF",
       "type": "source",
       "url": "/pqc-research/references/",
-      "desc": "Protocol standardisation: RFC 10024 hybrid TLS, RFC 8784 IKEv2 PPK, RFC 9980 OpenPGP PQC, RFC 10073 plus RFC 10082 Composite ML-DSA. TLS composite ML-DSA draft in working-group last call and pure ML-KEM plus ML-DSA TLS drafts in RFC Editor queue [S43][S44]."
+      "desc": "Protocol standardisation: RFC 10024 hybrid TLS, RFC 8784 IKEv2 PPK, RFC 9980 OpenPGP PQC, RFC 10073 plus RFC 10082 Composite ML-DSA. TLS composite ML-DSA draft in working-group last call and pure ML-KEM plus ML-DSA TLS drafts in RFC Editor queue; draft-ietf-tls-mldsa-06 defines pure ML-DSA signature schemes for ML-DSA-44/65/87 [S43][S44][S53]."
     },
     {
       "id": "anthropic",
@@ -308,7 +308,7 @@
       "label": "NCSC (UK)",
       "type": "source",
       "url": "/pqc-research/guide/#a3-regional-regimes-differ---document-yours-per-system",
-      "desc": "UK timelines guidance: discovery by 2028, priority migration by 2031, complete by 2035 [A11]. TLS PQC profiles 15 Oct 2026 [S37] plus crypto-agility guidance 3 Dec 2026 [S38]."
+      "desc": "UK timelines guidance: discovery by 2028, priority migration by 2031, complete by 2035 [A11]. TLS PQC profiles 15 Oct 2026 [S37] plus crypto-agility guidance 3 Dec 2026 [S38]. 30 Dec 2026 statement says US update does not change its timelines, focus highest-priority actions by 1 Jan 2031; 16 Dec blog promises early-2027 no-regret plus supplier guidance [S48][S49]."
     },
     {
       "id": "csa",
@@ -322,7 +322,7 @@
       "label": "AWS Security Blog",
       "type": "source",
       "url": "/pqc-research/guide/#2-what-is-going-on-in-the-industry-right-now",
-      "desc": "CISO guide to global PQC mandates plus migration scoping. Vendor primary guidance. [S33]"
+      "desc": "CISO guide to global PQC mandates plus migration scoping [S33]. 16 Dec 2026 update: 90% of services support post-quantum key exchange on public endpoints, target March 2027 for all public TLS endpoints plus protocols, ML-DSA in KMS plus Private CA, ACM certificate target 31 Dec 2027 plus MTC test infrastructure early 2027 [S50]."
     },
     {
       "id": "nviso",
@@ -344,6 +344,90 @@
       "type": "source",
       "url": "/pqc-research/guide/#6-how-to-enable-pqc-in-products-practical-steps",
       "desc": "Inventory tooling example for continuous cryptographic discovery. Vendor material. [S36]"
+    },
+    {
+      "id": "transitions2026",
+      "label": "NIST transition milestones (30 Dec 2026)",
+      "type": "event",
+      "url": "/pqc-research/guide/#a4-timeline-to-2035",
+      "desc": "NIST Cryptographic Algorithm Transitions page: smaller curves including P-256 plus Ed25519 deprecated now, disallowed after 31 Dec 2027; RSA plus curves of 384 bits or more deprecated after 31 Dec 2028; planned general disallowance after 31 Dec 2032. Supersedes SP 800-131A plus IR 8547 transition dates [S46]. Joint follow-up statement same day names DSA, deprecated DH groups, pairing-based plus smaller-curve ECC priorities [S47]."
+    },
+    {
+      "id": "mtc",
+      "label": "Merkle Tree Certificates",
+      "type": "concept",
+      "url": "/pqc-research/guide/#layer-4---identity-and-pki",
+      "desc": "Hash-tree certificate proof alternative to per-certificate post-quantum signatures. No publicly trusted PQC CAs as of Dec 2026; AWS plans test infrastructure early 2027; DigiCert reports Chrome test-store certificates plus mid-2027 GA target subject to root programmes [S50][S51]."
+    },
+    {
+      "id": "digicert",
+      "label": "DigiCert MTC guidance (vendor)",
+      "type": "source",
+      "url": "/pqc-research/references/",
+      "desc": "17 Dec 2026 vendor blog: no publicly trusted PQC CAs, Chrome test store, TrustCore SDK MTC support Jan 2027, GA mid-2027, reported Chrome P-256 CA-chain block from 15 Mar 2027. Vendor statement; root programmes authoritative [S51]."
+    },
+    {
+      "id": "uscc",
+      "label": "US-China Economic and Security Review Commission",
+      "type": "source",
+      "url": "/pqc-research/references/",
+      "desc": "21 Dec 2026 issue brief plus 2026 Annual Report recommendation urging Congress to require agencies move high-value assets, high-impact systems plus PKI to NIST-approved PQC within 24 months of enactment [S52]."
+    },
+    {
+      "id": "usccrec",
+      "label": "USCC 24-month federal PQC recommendation",
+      "type": "event",
+      "url": "/pqc-research/references/#timeline---how-the-story-unfolded",
+      "desc": "Recommendation to Congress, not enacted law: 24-month deadline after enactment, dedicated funding, six-month progress reports plus procurement conditions; cites Oct 2026 GAO audit finding none of 24 major agencies reviewed completed all three preparatory practices [S52]."
+    },
+    {
+      "id": "bench2026",
+      "label": "Additional-signature benchmark preprint (Dec 2026)",
+      "type": "event",
+      "url": "/pqc-research/guide/#3-the-new-algorithms-in-plain-words",
+      "desc": "Preprint benchmark of 293 parameter sets across 12 signature families: ML-DSA-44 lowest mean keygen, ML-DSA-44-extmu lowest mean signing, Falcon-512 lowest mean verification; MAYO-2 best among eight Round 3 candidates. Preprint, not standardisation [S54]."
+    },
+    {
+      "id": "mask2026",
+      "label": "Masked ML-KEM side-channel preprint (Dec 2026)",
+      "type": "event",
+      "url": "/pqc-research/guide/#layer-6---hardware-firmware-and-otiot",
+      "desc": "Preprint: no first-order leakage in one first-order masked research design, but second-order leakage in masked Keccak absorption during decapsulation; 9M traces plus key enumeration recovered ML-KEM-768 key. Countermeasure proposed; one research implementation [S55]."
+    },
+    {
+      "id": "codegen2026",
+      "label": "AI-generated cryptography constant-time preprint (Dec 2026)",
+      "type": "event",
+      "url": "/pqc-research/guide/#layer-1---applications-and-apis",
+      "desc": "Preprint benchmark of 780 AI-generated ML-KEM plus Ascon C implementations across 13 model configurations: 48.8% of correct ML-KEM samples at -Os on emulated Cortex-M0 had input-dependent cycle counts; 46.3% kept divide on secret there vs 1.7% on x86-64 [S56]."
+    },
+    {
+      "id": "platform2026",
+      "label": "Small-platform PQC migration case study (preprint, Dec 2026)",
+      "type": "event",
+      "url": "/pqc-research/guide/#layer-2---transport-tls-quic-ssh",
+      "desc": "Preprint: all six service endpoints selected X25519MLKEM768 and 11 of 12 completed TLS 1.3 handshakes used it, but own edge runtime negotiated only X25519 plus public-key auth stayed classical; ML-DSA-65 attestations used synthetic records [S57]."
+    },
+    {
+      "id": "liboqs17",
+      "label": "liboqs 0.17.0 (9 Dec 2026)",
+      "type": "event",
+      "url": "/pqc-research/guide/#3-the-new-algorithms-in-plain-words",
+      "desc": "Open Quantum Safe prototype library disabled Classic McEliece by default with removal planned in 0.18.0, citing BSI guidance plus cryptanalysis; added four additional-signature schemes, ML-DSA External-μ, security fixes plus constant-time tooling [S58]."
+    },
+    {
+      "id": "pqshield",
+      "label": "PQShield vendor engineering explainers (Dec 2026)",
+      "type": "source",
+      "url": "/pqc-research/guide/#layer-6---hardware-firmware-otiot",
+      "desc": "Vendor explainers on embedded PQC migration without hardware redesign (29 Dec 2026) plus ETSI standards guidance (22 Dec 2026); cited as vendor material and generalised in prose [S59][S60]."
+    },
+    {
+      "id": "etsi",
+      "label": "ETSI quantum-safe guidance (vendor-reported)",
+      "type": "source",
+      "url": "/pqc-research/guide/#a3-regional-regimes-differ---document-yours-per-system",
+      "desc": "European Telecommunications Standards Institute reports on migration frameworks, hybrid key establishment (TS 103 744) plus secure ML-KEM/ML-DSA implementation (TR 104 239 series), as summarised by a vendor explainer [S60]."
     }
   ],
   "edges": [
@@ -656,6 +740,106 @@
       "source": "ncsc",
       "target": "agility",
       "label": "published agility guidance Dec 2026"
+    },
+    {
+      "source": "nist",
+      "target": "transitions2026",
+      "label": "published 30 Dec 2026"
+    },
+    {
+      "source": "nsa",
+      "target": "transitions2026",
+      "label": "co-issued follow-up naming priorities"
+    },
+    {
+      "source": "transitions2026",
+      "target": "ir8547",
+      "label": "supersedes transition dates"
+    },
+    {
+      "source": "transitions2026",
+      "target": "ecc",
+      "label": "deprecates smaller curves now, disallows after 2027"
+    },
+    {
+      "source": "transitions2026",
+      "target": "rsa",
+      "label": "deprecates after 2028, general disallowance planned 2032"
+    },
+    {
+      "source": "ncsc",
+      "target": "transitions2026",
+      "label": "responded 30 Dec, timelines unchanged"
+    },
+    {
+      "source": "aws",
+      "target": "mtc",
+      "label": "plans test infrastructure early 2027 (vendor)"
+    },
+    {
+      "source": "aws",
+      "target": "mldsa",
+      "label": "KMS plus Private CA support (vendor)"
+    },
+    {
+      "source": "digicert",
+      "target": "mtc",
+      "label": "reports test certificates plus mid-2027 plan (vendor)"
+    },
+    {
+      "source": "ietf",
+      "target": "mldsa",
+      "label": "pure ML-DSA TLS draft in RFC Editor queue"
+    },
+    {
+      "source": "uscc",
+      "target": "usccrec",
+      "label": "published 21 Dec 2026"
+    },
+    {
+      "source": "usccrec",
+      "target": "transitions2026",
+      "label": "urges faster federal action alongside"
+    },
+    {
+      "source": "bench2026",
+      "target": "mldsa",
+      "label": "benchmarked signature alternatives (preprint)"
+    },
+    {
+      "source": "mask2026",
+      "target": "mlkem",
+      "label": "second-order leakage in one masked implementation (preprint)"
+    },
+    {
+      "source": "codegen2026",
+      "target": "mlkem",
+      "label": "timing defects found in generated implementations (preprint)"
+    },
+    {
+      "source": "platform2026",
+      "target": "hybridtls",
+      "label": "11 of 12 handshakes chose X25519MLKEM768 (preprint)"
+    },
+    {
+      "source": "liboqs17",
+      "target": "mceliece2026",
+      "label": "disabled Classic McEliece by default, removal planned in 0.18.0"
+    },
+    {
+      "source": "liboqs17",
+      "target": "agility",
+      "label": "added four additional-signature schemes plus ML-DSA External-μ"
+    },
+    {
+      "source": "pqshield",
+      "target": "agility",
+      "label": "embedded migration steps without hardware redesign (vendor)"
+    },
+    {
+      "source": "pqshield",
+      "target": "etsi",
+      "label": "summarises ETSI hybrid plus implementation reports (vendor-reported)"
     }
   ]
 }

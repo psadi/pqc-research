@@ -32,3 +32,4 @@ rows verifiable from git history are seeded below; unknowns stay marked
 | unknown | 48390452624 | workflow_dispatch | no-changes | - | First Firecrawl-token run; summary gate passed |
 | 2026-12-14 | 49373597396 | schedule | completed | - | agentic update |
 | 2026-12-30 | 52707542678 | workflow_dispatch | completed | - | agentic update |
+| 2026-12-31 | 52869443519 | workflow_dispatch | completed | - | agentic update |
