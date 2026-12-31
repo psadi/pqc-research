@@ -39,6 +39,7 @@ www.anthropic.com
 www.bleepingcomputer.com
 www.bsi.bund.de
 www.cisa.gov
+www.cryptrec.go.jp
 www.cyber.gov.au
 www.digicert.com
 www.federalregister.gov
@@ -52,7 +53,9 @@ www.nytimes.com
 www.paloaltonetworks.in
 www.reuters.com
 www.rfc-editor.org
+www.soumu.go.jp
 www.theverge.com
+www.uscc.gov
 www.whitehouse.gov
 www.wolfssl.com
 www.youtube.com
